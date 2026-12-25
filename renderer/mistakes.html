@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>错题集 · 课程随身练</title>
+  <link rel="icon" href="/physiology/app-icon-192.png">
+  <link rel="stylesheet" href="/physiology/themes.css">
+  <link rel="stylesheet" href="/physiology/android.css">
+  <link rel="stylesheet" href="/import/local.css">
+  <link rel="stylesheet" href="/desktop/desktop.css">
+  <script src="/preferences.js"></script>
+  <script defer src="/desktop/desktop-ui.js"></script>
+  <script defer src="/import/local.js?v=3.1.13"></script>
+<link rel="stylesheet" href="/sync.css">
+  <script src="/progress.js"></script><script defer src="/sync.js?v=3.1.13"></script>
+</head>
+<body class="desk-shell d-ap d-hub-page">
+  <main class="desk-main">
+    <div class="d-page">
+      <header class="d-page-head">
+        <div class="d-page-head-copy">
+          <p class="d-eyebrow">Mistake Review</p>
+          <h1>错题集</h1>
+          <p>做错的题会自动记录在这里。重做时先隐藏答案，再对照解析，把真正没掌握的知识点补上。</p>
+        </div>
+        <div class="d-page-head-side">
+          <a class="d-btn d-btn-outline" href="/bank.html">返回题库</a>
+        </div>
+      </header>
+
+      <div class="d-mistake-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 21 19H3z"/><path d="M12 9.5v4.2M12 16.7h.01"/></svg>
+        <div><strong>错题会自动收进这里</strong><p>在题库中只要答错一次，该题就会被标记为错题。做对后是否移出错题集，以题库里的记录为准；建议隔天再重做一次，确认知识点已经掌握。</p></div>
+      </div>
+
+      <section aria-labelledby="builtin-mistakes-title">
+        <div class="d-section-head">
+          <div>
+            <h2 id="builtin-mistakes-title">内置课程错题</h2>
+            <p>选择学科，直接进入错题重做模式。</p>
+          </div>
+        </div>
+        <div class="d-hub-grid two">
+          <article class="d-hub-card phys">
+            <div class="d-hub-card-top">
+              <span class="d-hub-symbol" aria-hidden="true">生</span>
+              <div class="d-hub-title"><h2>生理学错题集</h2><p>Physiology</p></div>
+            </div>
+            <p>集中重做生理学题库中标记为错的题目；练习记录跨章节汇总，方便回看薄弱环节。</p>
+            <div class="d-hub-stats"><span class="d-hub-stat">生理学题库</span><span class="d-hub-stat">错题重做</span></div>
+            <div class="d-hub-foot">
+              <a class="d-btn d-btn-primary" href="/physiology/%E7%94%9F%E7%90%86%E5%AD%A6%E9%A2%98%E5%BA%93.html?mode=wrong&amp;map=1">重做错题</a>
+              <a class="d-btn d-btn-ghost" href="/physiology/%E7%94%9F%E7%90%86%E5%AD%A6%E9%A2%98%E5%BA%93.html?map=1">去刷题 →</a>
+            </div>
+          </article>
+          <article class="d-hub-card psych">
+            <div class="d-hub-card-top">
+              <span class="d-hub-symbol" aria-hidden="true">心</span>
+              <div class="d-hub-title"><h2>医学心理学错题集</h2><p>Medical Psychology</p></div>
+            </div>
+            <p>把医学心理学题库的错题单独抽出来重做，覆盖 11 个章节中的易错知识点。</p>
+            <div class="d-hub-stats"><span class="d-hub-stat">273 道题库</span><span class="d-hub-stat">错题重做</span></div>
+            <div class="d-hub-foot">
+              <a class="d-btn d-btn-primary" href="/medpsych/bank.html?mode=mistakes">重做错题</a>
+              <a class="d-btn d-btn-ghost" href="/medpsych/bank.html">去刷题 →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="d-local-section" aria-labelledby="local-mistakes-title">
+        <div class="d-section-head">
+          <div>
+            <h2 id="local-mistakes-title">本地题库错题</h2>
+            <p>从电脑导入的题库中，做错的题目同样会收进这里。</p>
+          </div>
+          <a class="d-text-link" href="/bank.html#local-banks">管理本地题库 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+        </div>
+        <div id="library"></div>
+        <div class="d-library-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a2 2 0 0 1 2 2v13H6.8a1.8 1.8 0 0 1-1.8-1.8z"/><path d="m9 10 4 4M13 10l-4 4"/></svg>
+          <p><strong>还没有本地错题</strong><br>在本地题库中做错的题会自动出现在这里。也可以先导入一份自己的题库。</p>
+          <a class="d-btn d-btn-soft" href="/bank.html#local-banks">查看本地题库</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

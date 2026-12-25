@@ -1,0 +1,6 @@
+PaddleOCR PP-OCRv4 mobile Chinese text detection and recognition models
+https://github.com/PaddlePaddle/PaddleOCR
+ONNX exports from rapidocr-onnxruntime 1.4.4, https://github.com/RapidAI/RapidOCR
+keys.txt is the embedded recognition character list. See PaddleOCR-LICENSE.txt.
+ONNX Runtime Web 1.20.1 (WebAssembly CPU, single thread)
+https://github.com/microsoft/onnxruntime  See ORT-LICENSE.txt.

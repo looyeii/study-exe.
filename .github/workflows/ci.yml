@@ -1,0 +1,25 @@
+name: Syntax & Sanity Check
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JS syntax
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem -Recurse -Include *.js,*.cjs | Where-Object { $_.FullName -notmatch '\\(node_modules|dist)\\' -and $_.Name -notlike '*.min.js' }
+          foreach ($f in $files) {
+            node --check $f.FullName
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          Write-Host "Checked $($files.Count) JS files OK."

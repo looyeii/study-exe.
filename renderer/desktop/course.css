@@ -1,0 +1,3115 @@
+/* ==========================================================================
+   课程随身练 · 内置课程页桌面样式
+   Physiology / Medical Psychology / Medical Genetics
+   Loaded after desktop.css (and after the legacy page styles) on the six
+   embedded course pages only. Scope: study maps, checklists, question banks,
+   the genetics reader, sticky rails, pager docks, dialogs and theme tokens.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. Tokens, base & shell integration
+   -------------------------------------------------------------------------- */
+body {
+  --cs-accent: var(--course-phys, var(--accent, #2b7060));
+  --cs-soft: var(--course-phys-soft, var(--soft, #e0f0ea));
+  --cs-line: var(--course-phys-line, var(--strong-line, #b9d6ca));
+  --cs-pad-x: clamp(20px, 2.8vw, 44px);
+  --cs-rail-w: 216px;
+  --cs-gap: 24px;
+  --cs-main-max: 880px;
+  --cs-shell-max: 1120px;
+  --cs-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 5%, transparent),
+               0 10px 28px color-mix(in srgb, var(--ink) 7%, transparent);
+  --cs-bar-bg: color-mix(in srgb, var(--paper) 93%, transparent);
+}
+body:not(.android-app) {
+  --cs-accent: var(--course-psych, var(--accent, #4b6298));
+  --cs-soft: var(--course-psych-soft, var(--soft, #e9edf8));
+  --cs-line: var(--course-psych-line, var(--strong-line, #c5d0e8));
+}
+body.genetics {
+  --cs-accent: var(--course-gene, var(--accent, #955737));
+  --cs-soft: var(--course-gene-soft, var(--soft, #f7ebe2));
+  --cs-line: var(--course-gene-line, var(--strong-line, #e3c7b5));
+}
+
+/* The shell base rule owns viewport padding; embedded course pages add their
+   own horizontal breathing room while keeping the sidebar/topbar vars live. */
+body.desk-shell.desk-course {
+  padding: var(--desk-topbar-h, 0px) var(--cs-pad-x) 0
+           calc(var(--desk-sidebar-w, 0px) + var(--cs-pad-x)) !important;
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 16px;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Legacy `.checklist-app > aside { display:none }` also matches the shell
+   sidebar (a direct child of body). Re-show only the real shell sidebar. */
+body.desk-shell > aside.desk-sidebar { display: flex !important; }
+
+body.desk-course :is(main, .layout, .reader, .course-rail, .chapter-rail, .bank-navigation,
+  dialog:not(.desk-cmdk), .study-map) a { text-underline-offset: 3px; }
+body.desk-course :is(main, .layout, .reader, .course-rail, .chapter-rail, .bank-navigation,
+  dialog:not(.desk-cmdk), .study-map) :is(a, button, summary, select, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+body.desk-course img { max-width: 100%; }
+body.desk-course [hidden] { display: none !important; }
+body.desk-course ::selection { background: var(--selection-bg, var(--cs-line)); color: var(--ink); }
+
+/* Comfortable inner scrollbars for rails, filters, dialogs. */
+body.desk-course :is(.rail-body, .chapter-rail-links, .filter-options, .course-pages,
+  .dialog-image, .image-viewport, .reader > nav, .course-rail, .bank-navigation) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, var(--strong-line)) transparent;
+  overscroll-behavior: contain;
+}
+
+/* --------------------------------------------------------------------------
+   1. Study map (map view + chapter map for physiology / medical psychology)
+   -------------------------------------------------------------------------- */
+body.desk-course .study-map {
+  width: 100%;
+  max-width: var(--cs-main-max);
+  margin-inline: auto;
+  --branch: var(--cs-line);
+}
+body.desk-course[data-view=map] .study-map { max-width: var(--cs-shell-max); }
+
+body.desk-course .map-root {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 25px 30px 24px 32px;
+  text-align: left;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    linear-gradient(112deg, var(--cs-soft) 0%,
+      color-mix(in srgb, var(--cs-soft) 48%, var(--paper)) 48%,
+      var(--paper) 100%);
+  border: 1px solid var(--cs-line);
+  border-radius: 18px;
+  box-shadow: none;
+}
+body.desk-course .map-root::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 26px;
+  bottom: 26px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--cs-accent);
+}
+body.desk-course .map-root::after {
+  content: "";
+  position: absolute;
+  right: -44px;
+  top: -70px;
+  z-index: -1;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  border: 1px solid var(--cs-line);
+  background: radial-gradient(circle at 40% 40%,
+    color-mix(in srgb, var(--cs-soft) 85%, transparent), transparent 68%);
+  pointer-events: none;
+}
+body.desk-course .map-root h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: clamp(25px, 2.2vw, 32px);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: .015em;
+}
+body.desk-course .map-root p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: .02em;
+}
+body.desk-course .map-root p:empty { display: none; }
+
+body.desk-course .map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+}
+body.desk-course .map-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 13px/1.4 var(--ui-font, "Microsoft YaHei", sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+body.desk-course .map-actions :is(a, button):hover {
+  border-color: var(--cs-line);
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+body.desk-course .map-actions .map-primary {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+body.desk-course .map-actions .map-primary:hover {
+  background: color-mix(in srgb, var(--cs-accent) 86%, var(--ink));
+  border-color: transparent;
+  color: var(--on-brand, #fff);
+}
+body.desk-course .map-actions :is(#reset-practice, [data-reset-practice]) { color: var(--warm); }
+body.desk-course .map-actions :is(#reset-practice, [data-reset-practice]):hover {
+  background: color-mix(in srgb, var(--warm) 12%, var(--paper));
+  border-color: color-mix(in srgb, var(--warm) 35%, var(--line));
+  color: var(--warm);
+}
+body.desk-course .reset-notice {
+  margin: 8px 0 0;
+  text-align: left;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+body.desk-course .map-empty { color: var(--muted); text-align: left; font-size: 13px; }
+
+/* Desktop map: card grid instead of a phone tree. */
+body.desk-course .study-map .branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1320px) {
+  body.desk-course[data-view=map] .study-map .branches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+body.desk-course .study-map .branches::before,
+body.desk-course .study-map .branches li::before,
+body.desk-course .study-map .branches li::after {
+  content: none !important;
+  display: none !important;
+}
+body.desk-course .study-map .branches li { min-width: 0; }
+
+body.desk-course .study-map .map-node {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  min-height: 66px;
+  padding: 13px 15px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  text-decoration: none;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+body.desk-course .study-map .map-node:hover,
+body.desk-course .study-map .map-node:focus-visible {
+  border-color: var(--cs-accent);
+  background: color-mix(in srgb, var(--cs-soft) 36%, var(--paper));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 9%, transparent);
+  transform: translateY(-1px);
+}
+body.desk-course .study-map .map-node:active { transform: translateY(0); }
+body.desk-course .study-map .map-node::after {
+  content: "›";
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  transition: color .15s ease, transform .15s ease;
+}
+body.desk-course .study-map .map-node:hover::after { color: var(--cs-accent); transform: translateX(2px); }
+body.desk-course .study-map .node-index {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: auto;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 7px;
+  border-radius: 10px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+body.desk-course .study-map .node-body { display: grid; gap: 2px; flex: 1; min-width: 0; }
+body.desk-course .study-map .node-body strong {
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+body.desk-course .study-map .node-body small {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+body.desk-course .map-root.has-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+body.desk-course .study-map .bank-pie {
+  --pie-fill: var(--cs-accent);
+  --pie-track: var(--cs-soft);
+  --pie-ring: var(--cs-line);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cs-soft) 45%, var(--paper));
+  border: 1px solid var(--cs-line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+body.desk-course .study-map .bank-pie.has-progress {
+  color: var(--cs-accent);
+}
+body.desk-course .study-map .bank-pie.is-complete {
+  --pie-fill: var(--good-line);
+  --pie-ring: var(--good-line);
+  color: var(--good-ink);
+  background: var(--good-bg);
+  border-color: var(--good-line);
+}
+body.desk-course .study-map .bank-pie-chart {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: block;
+  overflow: visible;
+}
+body.desk-course .study-map .bank-pie-bg { fill: var(--pie-track); }
+body.desk-course .study-map .bank-pie-slice { fill: none; stroke: var(--pie-fill); }
+body.desk-course .study-map .bank-pie-ring { fill: none; stroke: var(--pie-ring); stroke-width: 1.15; opacity: .65; }
+body.desk-course .study-map .bank-pie.is-complete .bank-pie-ring { opacity: .85; }
+body.desk-course .study-map .bank-pie-pct { min-width: 2.75em; text-align: right; letter-spacing: -.01em; }
+body.desk-course .study-map .map-pie {
+  padding: 5px 12px 5px 7px;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+}
+body.desk-course .study-map .map-pie .bank-pie-chart { width: 22px; height: 22px; }
+body.desk-course .study-map .map-node.has-pie .node-pie { margin-left: auto; }
+body.desk-course .study-map .map-node.has-pie::after { margin-left: 4px; }
+:root[data-progress-pie="off"] .bank-pie { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   2. Shared desktop controls: filter dropdowns, inputs, details
+   -------------------------------------------------------------------------- */
+body.desk-course .filter-choice { position: relative; margin: 0; min-width: 0; }
+body.desk-course .filter-choice > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 7px 12px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color .14s ease, background .14s ease;
+}
+body.desk-course .filter-choice > summary::-webkit-details-marker,
+body.desk-course .filter-choice > summary::marker { display: none; content: ""; }
+body.desk-course .filter-choice > summary:hover { border-color: var(--strong-line); background: var(--paper); }
+body.desk-course .filter-choice[open] > summary { border-color: var(--cs-accent); background: var(--paper); }
+body.desk-course .filter-choice > summary::after {
+  content: "▾";
+  flex: none;
+  color: var(--cs-accent);
+  font-size: 12px;
+  line-height: 1;
+  transition: transform .15s ease;
+}
+body.desk-course .filter-choice[open] > summary::after { transform: rotate(180deg); }
+body.desk-course .filter-choice .filter-selection {
+  flex: 1;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.desk-course .filter-choice .filter-panel {
+  margin-top: 6px;
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md, 0 8px 22px rgb(0 0 0 / .12));
+  color: var(--ink);
+}
+body.desk-course .filter-tools { display: flex; gap: 6px; margin-bottom: 8px; }
+body.desk-course .filter-tools button {
+  min-height: 30px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--cs-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-course .filter-tools button:hover { background: var(--cs-soft); border-color: var(--cs-line); }
+body.desk-course .filter-options {
+  max-height: min(44vh, 300px);
+  overflow: auto;
+  padding-right: 2px;
+}
+body.desk-course .filter-options fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+body.desk-course .filter-options legend {
+  padding: 5px 6px 3px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+body.desk-course .filter-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+body.desk-course .filter-options label:hover { background: var(--cs-soft); }
+body.desk-course .filter-options input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--cs-accent);
+}
+
+body.desk-course input[type=search],
+body.desk-course input[type=number],
+body.desk-course select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+body.desk-course input[type=search]::placeholder { color: var(--muted); opacity: .85; }
+body.desk-course input[type=search]:hover,
+body.desk-course select:hover { border-color: var(--strong-line); }
+body.desk-course input[type=checkbox],
+body.desk-course input[type=radio] { accent-color: var(--cs-accent); }
+
+/* Generic compact details used inside cards (answer, source, question tools). */
+body.desk-course .q details > summary { cursor: pointer; }
+body.desk-course .q details > summary::marker { color: var(--muted); }
+
+/* --------------------------------------------------------------------------
+   3. Fixed pager docks — always inside the content area (never under sidebar)
+   -------------------------------------------------------------------------- */
+body.desk-course :is(.topic-pages, .practice-pages, .turn) {
+  z-index: 50;
+}
+body.desk-course .topic-pages {
+  position: fixed;
+  left: var(--desk-sidebar-w, 0px);
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px max(var(--cs-pad-x),
+    calc((100vw - 11px - var(--desk-sidebar-w, 0px) - var(--cs-shell-max)) / 2 + var(--cs-pad-x)));
+  background: var(--cs-bar-bg);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 18px color-mix(in srgb, var(--ink) 6%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+body.desk-course .topic-pages a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+body.desk-course .topic-pages a:hover:not([aria-disabled=true]) {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+}
+body.desk-course .topic-pages a[aria-disabled=true] { opacity: .38; pointer-events: none; }
+body.desk-course .topic-pages a:first-child { justify-self: start; }
+body.desk-course .topic-pages a:nth-child(2) { justify-self: center; color: var(--muted); font-weight: 500; }
+body.desk-course .topic-pages a:nth-child(2):hover { color: var(--cs-accent); }
+body.desk-course .topic-pages a:last-child { justify-self: end; }
+
+/* Question pager dock (physiology + medical psychology practice). */
+body.desk-course .practice-pages {
+  position: fixed;
+  left: var(--desk-sidebar-w, 0px);
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px max(var(--cs-pad-x),
+    calc((100vw - 11px - var(--desk-sidebar-w, 0px) - var(--cs-shell-max)) / 2 + var(--cs-pad-x)));
+  background: var(--cs-bar-bg);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 18px color-mix(in srgb, var(--ink) 6%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+body.desk-course .practice-scope .course-favorite {
+  margin-left: auto;
+  padding: 5px 10px;
+  background: transparent;
+  color: var(--cs-accent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.desk-course .practice-pages #prev { justify-self: start; }
+body.desk-course .practice-pages #next { justify-self: end; }
+body.desk-course .practice-pages button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+body.desk-course .practice-pages button:hover:not(:disabled) {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+}
+body.desk-course .practice-pages button:disabled { opacity: .38; cursor: default; }
+body.desk-course .practice-pages select {
+  justify-self: center;
+  width: min(320px, 60vw);
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--ink);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+}
+body.desk-course .practice-pages select:hover { border-color: var(--strong-line); }
+
+/* --------------------------------------------------------------------------
+   4. Dialogs (image viewer / reset / mobile zoom) — top layer, above shell
+   -------------------------------------------------------------------------- */
+body.desk-course dialog:not(.desk-cmdk) {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--strong-line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg, 0 20px 60px rgb(0 0 0 / .32));
+}
+body.desk-course dialog:not(.desk-cmdk)::backdrop {
+  background: var(--backdrop, rgb(0 0 0 / .5));
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+body.desk-course dialog:not(.desk-cmdk) .dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 9px 11px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+body.desk-course dialog:not(.desk-cmdk) .dialog-actions button {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-course dialog:not(.desk-cmdk) .dialog-actions button:hover {
+  border-color: var(--cs-line);
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+
+body.desk-course .reset-practice {
+  width: min(430px, calc(100vw - 32px));
+  max-width: none;
+  padding: 22px 24px 18px;
+  margin: auto;
+  border-radius: 16px;
+}
+body.desk-course .reset-practice h2 { margin: 0 0 8px; color: var(--ink); font-size: 19px; line-height: 1.4; }
+body.desk-course .reset-practice p { margin: 8px 0; color: var(--ink); font-size: 14px; line-height: 1.7; }
+body.desk-course .reset-practice #reset-effect { color: var(--muted); font-size: 12.5px; }
+body.desk-course .reset-practice .dialog-actions { padding: 0; margin-top: 16px; background: transparent; border-top: 0; }
+body.desk-course .reset-practice .dialog-actions button { min-height: 38px; padding: 6px 15px; font-size: 13px; }
+body.desk-course .reset-practice #confirm-reset,
+body.desk-course .reset-practice [data-confirm-reset] {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+body.desk-course .reset-practice #confirm-reset:hover,
+body.desk-course .reset-practice [data-confirm-reset]:hover {
+  background: color-mix(in srgb, var(--cs-accent) 86%, var(--ink));
+  border-color: transparent;
+  color: var(--on-brand, #fff);
+}
+
+/* Physiology image viewer */
+body.desk-course .image-viewer {
+  width: min(920px, calc(100vw - 48px));
+  max-width: none;
+  max-height: 90vh;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 16px;
+}
+body.desk-course .image-viewer[open] { display: flex; flex-direction: column; }
+body.desk-course .image-viewer .image-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(90vh - 60px);
+  overflow: auto;
+  background: var(--field);
+  padding: 10px;
+}
+body.desk-course .image-viewer .image-viewport img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 8px;
+}
+body.desk-course .image-viewer .dialog-actions { flex: none; border-top: 1px solid var(--line); }
+body.desk-course .image-viewer [data-zoom=reset] { min-width: 64px; font-variant-numeric: tabular-nums; }
+
+/* Medical psychology zoom dialog (JS sets a px width on the image) */
+body.desk-course .mobile-zoom {
+  width: min(920px, calc(100vw - 48px));
+  max-width: none;
+  max-height: 90vh;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  background: var(--paper);
+  border-radius: 16px;
+}
+body.desk-course .mobile-zoom[open] { display: flex; flex-direction: column; }
+body.desk-course .mobile-zoom .dialog-actions {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--paper);
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
+body.desk-course .mobile-zoom #zoom-fit { min-width: 68px; background: var(--cs-soft); color: var(--cs-accent); font-variant-numeric: tabular-nums; }
+body.desk-course .mobile-zoom .dialog-image {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: calc(90vh - 58px);
+  width: 100%;
+  overflow: auto;
+  padding: 8px;
+  background: var(--field);
+  border-radius: 0 0 16px 16px;
+}
+body.desk-course .mobile-zoom .dialog-image img {
+  display: block;
+  max-width: none;
+  height: auto;
+  margin-inline: auto;
+  background: var(--paper);
+  border-radius: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Physiology · 复习清单
+   -------------------------------------------------------------------------- */
+/* Single-chapter reading views get the sticky chapter rail (as in the
+   original desktop layout); the map view uses the full content width. */
+body.desk-shell.checklist-app[data-view=topic],
+body.desk-shell.checklist-app[data-view=topic-map] {
+  display: grid;
+  grid-template-columns: minmax(0, var(--cs-main-max)) var(--cs-rail-w);
+  justify-content: center;
+  align-items: start;
+  gap: var(--cs-gap);
+}
+body.desk-shell.checklist-app main {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: var(--cs-shell-max);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 26px 0 64px;
+}
+body.desk-shell.checklist-app[data-view=map] main {
+  max-width: var(--cs-shell-max);
+  display: block;
+}
+body.desk-shell.checklist-app[data-view=topic] main,
+body.desk-shell.checklist-app[data-view=topic-map] main {
+  max-width: none;
+  padding: 24px 0 92px;
+}
+
+/* Right chapter rail: only in the reading / chapter-map views. */
+body.desk-shell.checklist-app > aside.chapter-rail {
+  display: block;
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: calc(var(--desk-topbar-h, 0px) + 24px);
+  align-self: start;
+  width: auto;
+  max-height: calc(100vh - var(--desk-topbar-h, 0px) - 48px);
+  margin: 24px 0 0;
+  padding: 12px;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+body.desk-shell.checklist-app[data-view=map] > aside.chapter-rail { display: none; }
+body.desk-shell.checklist-app > aside.chapter-rail h2 {
+  margin: 0 0 8px;
+  padding: 0 8px;
+  color: var(--muted);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .12em;
+}
+body.desk-shell.checklist-app .chapter-rail-links {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  height: auto;
+  max-height: calc(100vh - var(--desk-topbar-h, 0px) - 130px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: auto;
+}
+body.desk-shell.checklist-app .chapter-rail-links a {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 5px 9px;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background .12s ease, color .12s ease;
+}
+body.desk-shell.checklist-app .chapter-rail-links a:hover { background: var(--cs-soft); color: var(--cs-accent); }
+body.desk-shell.checklist-app .chapter-rail-links a[aria-current] {
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+  font-weight: 650;
+}
+body.desk-shell.checklist-app .chapter-rail-links a[aria-current]:hover {
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+body.desk-shell.checklist-app .chapter-rail-links:focus-visible,
+body.desk-shell.checklist-app .chapter-rail-links a:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: -2px;
+}
+
+/* Reading sheet (topic view: one knowledge point in its chapter). */
+body.desk-shell.checklist-app[data-view=topic] .current-chapter {
+  display: block;
+  margin: 0;
+  padding: 30px 36px 32px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--cs-shadow);
+  scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 20px);
+}
+body.desk-shell.checklist-app[data-view=topic] .current-chapter > h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 20px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+body.desk-shell.checklist-app[data-view=topic] .current-chapter > h2::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cs-accent);
+}
+body.desk-shell.checklist-app[data-view=topic] .current-chapter .item {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 1;
+  scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 20px);
+}
+body.desk-shell.checklist-app .item .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin: 0 0 15px;
+}
+body.desk-shell.checklist-app .item .row input[type=checkbox] {
+  order: 1;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  cursor: pointer;
+}
+body.desk-shell.checklist-app .item .row .title {
+  order: 2;
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+body.desk-shell.checklist-app .item .row .stars {
+  order: 3;
+  flex: none;
+  color: var(--warm);
+  font-size: 14px;
+  letter-spacing: .08em;
+}
+body.desk-shell.checklist-app .q-jump {
+  order: 4;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--cs-accent);
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+body.desk-shell.checklist-app .q-jump:hover,
+body.desk-shell.checklist-app .q-jump:focus-visible {
+  background: var(--cs-soft);
+  border-color: var(--cs-accent);
+  color: var(--cs-accent);
+  outline-offset: 2px;
+}
+body.desk-shell.checklist-app .item p {
+  margin: 13px 0;
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 1.95;
+  letter-spacing: .005em;
+}
+body.desk-shell.checklist-app .item.done .title { color: var(--muted); }
+
+/* Topic-map (chapter's knowledge cards) uses the same map styles as above. */
+body.desk-shell.checklist-app[data-view=topic-map] .study-map { max-width: none; }
+
+/* The bank shortcut is hidden in the phone UI; surface it on the desktop map. */
+body.desk-shell.checklist-app[data-view=map] main > a.bank-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 16px 0 0 2px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--cs-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .14s ease, border-color .14s ease;
+}
+body.desk-shell.checklist-app[data-view=map] main > a.bank-link:hover {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+}
+
+/* Map view: chapter rail is not used, main is a single centred column. */
+body.desk-shell.checklist-app[data-view=map] .study-map { margin-inline: auto; }
+
+/* --------------------------------------------------------------------------
+   6. Physiology · 题库
+   -------------------------------------------------------------------------- */
+body.desk-shell.bank-app[data-view=map] > main {
+  width: 100%;
+  max-width: var(--cs-shell-max);
+  min-width: 0;
+  margin: 0 auto;
+  padding: 26px 0 64px;
+  display: block;
+}
+body.desk-shell.bank-app[data-view=map] .map-scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  max-width: none;
+  margin: 0 0 16px;
+}
+body.desk-shell.bank-app[data-view=map] #bank-map {
+  max-width: none;
+  margin: 0;
+}
+
+/* Practice: main column + sticky chapter/knowledge rail (original desktop nav). */
+body.desk-shell.bank-app[data-view=practice] {
+  display: grid;
+  grid-template-columns: minmax(0, var(--cs-main-max)) var(--cs-rail-w);
+  justify-content: center;
+  align-items: start;
+  gap: var(--cs-gap);
+}
+body.desk-shell.bank-app[data-view=practice] > main {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 24px 0 96px;
+}
+body.desk-shell.bank-app[data-view=practice] > .bank-navigation {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: calc(var(--desk-topbar-h, 0px) + 24px);
+  align-self: start;
+  width: var(--cs-rail-w);
+  max-height: calc(100vh - var(--desk-topbar-h, 0px) - 48px);
+  margin: 24px 0 0;
+  padding: 0 2px 0 0;
+  overflow-y: auto;
+  z-index: 4;
+}
+body.desk-shell.bank-app[data-view=map] > .bank-navigation { display: none !important; }
+
+body.desk-shell.bank-app .bank-navigation .chapter-rail {
+  width: 100%;
+  padding: 10px;
+  overflow: visible;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+body.desk-shell.bank-app .bank-navigation #knowledge-rail { width: 100%; }
+body.desk-shell.bank-app .bank-navigation .rail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 22px;
+  margin: 0 0 6px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .1em;
+}
+body.desk-shell.bank-app .bank-navigation .rail-heading span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.desk-shell.bank-app .bank-navigation .rail-heading button {
+  flex: none;
+  min-height: 24px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 24px;
+}
+body.desk-shell.bank-app .bank-navigation .rail-heading button:hover { background: var(--cs-soft); color: var(--cs-accent); }
+body.desk-shell.bank-app .bank-navigation .chapter-rail-links {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  height: auto;
+  max-height: 300px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: auto;
+}
+body.desk-shell.bank-app .bank-navigation #knowledge-rail .chapter-rail-links { max-height: 330px; }
+body.desk-shell.bank-app .bank-navigation .rail-choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 8px;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink);
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease;
+}
+body.desk-shell.bank-app .bank-navigation .rail-choice:hover { background: var(--cs-soft); color: var(--cs-accent); }
+body.desk-shell.bank-app .bank-navigation .rail-choice[aria-pressed=true],
+body.desk-shell.bank-app .bank-navigation .rail-choice:has(:checked) {
+  background: var(--cs-accent) !important;
+  color: var(--on-brand, #fff) !important;
+  font-weight: 650;
+}
+body.desk-shell.bank-app .bank-navigation .rail-choice input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--cs-accent);
+}
+body.desk-shell.bank-app .bank-navigation .rail-choice:has(:checked) input { accent-color: var(--on-brand, #fff); }
+body.desk-shell.bank-app .bank-navigation .rail-full { display: inline !important; }
+body.desk-shell.bank-app .bank-navigation .rail-short { display: none !important; }
+body.desk-shell.bank-app .bank-navigation .rail-choice:focus-visible,
+body.desk-shell.bank-app .bank-navigation .chapter-rail-links:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: -2px;
+}
+
+/* Breadcrumb + context row. */
+body.desk-course .practice-scope {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 0;
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+body.desk-course .practice-scope > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+body.desk-course .practice-scope > a:hover {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+  color: var(--cs-accent);
+}
+body.desk-course .practice-scope .context {
+  order: -1;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  text-align: start;
+}
+body.desk-course .practice-scope > span { color: var(--muted); font-size: 13px; }
+
+/* Practice toolbar: desktop gets the filters + actions back (phone hides them). */
+body.desk-shell.bank-app[data-view=practice] > main > .filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+body.desk-shell.bank-app[data-view=practice] > main > .filters .wide { grid-column: 1 / -1; }
+body.desk-shell.bank-app[data-view=practice] > main > .filters .field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: .02em;
+}
+body.desk-shell.bank-app[data-view=practice] > main > .filters input[type=search] { width: 100%; }
+body.desk-shell.bank-app[data-view=practice] > main > .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+body.desk-shell.bank-app[data-view=practice] > main > .actions > a {
+  color: var(--cs-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+body.desk-shell.bank-app[data-view=practice] > main > .actions > a:hover { text-decoration: underline; }
+body.desk-shell.bank-app[data-view=practice] > main > .actions button {
+  min-height: 32px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+body.desk-shell.bank-app[data-view=practice] > main > .actions button:hover {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+  color: var(--cs-accent);
+}
+body.desk-shell.bank-app[data-view=practice] > main > .actions .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  cursor: pointer;
+}
+body.desk-shell.bank-app[data-view=practice] > main > .actions input[type=checkbox] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+body.desk-shell.bank-app #wrong-collection { color: var(--cs-accent); border-color: var(--cs-line); }
+body.desk-shell.bank-app #wrong-collection.active {
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+  border-color: var(--cs-accent);
+}
+
+/* Practice question card. */
+body.desk-shell.bank-app[data-view=practice] #questions { margin-top: 2px; }
+body.desk-shell.bank-app[data-view=practice] .q {
+  margin: 0 0 16px;
+  padding: 22px 28px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+  scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 16px);
+}
+body.desk-shell.bank-app[data-view=practice] .q.done { border-left: 4px solid var(--good-line); }
+body.desk-shell.bank-app[data-view=practice] .q > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0 0 11px;
+  border-bottom: 1px solid var(--line);
+}
+body.desk-shell.bank-app[data-view=practice] .q > header h3 {
+  margin: 0;
+  color: var(--cs-accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .02em;
+}
+body.desk-shell.bank-app .source-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+body.desk-shell.bank-app[data-view=practice] .q > header .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+body.desk-shell.bank-app[data-view=practice] .q > header .check input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+body.desk-shell.bank-app .stem {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: 17.5px;
+  line-height: 1.82;
+  font-weight: 500;
+}
+body.desk-shell.bank-app .practice-options { margin: 0; padding: 0; list-style: none; }
+body.desk-shell.bank-app .practice-options li { display: block; margin: 7px 0; }
+body.desk-shell.bank-app .choice-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+  transition: background .13s ease, border-color .13s ease, color .13s ease;
+}
+body.desk-shell.bank-app label.choice-row { cursor: pointer; }
+body.desk-shell.bank-app label.choice-row:hover {
+  border-color: var(--cs-line);
+  background: color-mix(in srgb, var(--cs-soft) 44%, var(--field));
+}
+body.desk-shell.bank-app .choice-row:has(input:checked) {
+  border-color: var(--cs-accent);
+  background: var(--cs-soft);
+}
+body.desk-shell.bank-app .choice-row input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0;
+  align-self: flex-start;
+  accent-color: var(--cs-accent);
+}
+body.desk-shell.bank-app .choice-row b { flex: none; min-width: 20px; color: var(--cs-accent); font-weight: 700; }
+body.desk-shell.bank-app .choice-row.right {
+  background: var(--good-bg);
+  border-color: var(--good-line);
+  color: var(--good-ink);
+}
+body.desk-shell.bank-app .choice-row.wrong {
+  background: var(--bad-bg);
+  border-color: var(--bad-line);
+  color: var(--bad-ink);
+}
+body.desk-shell.bank-app .choice-row.selected {
+  background: var(--cs-soft);
+  border-color: var(--strong-line);
+  color: var(--ink);
+}
+body.desk-shell.bank-app .choice-row.right b,
+body.desk-shell.bank-app .choice-row.wrong b { color: inherit; }
+body.desk-shell.bank-app .choice-row:has(input:focus-visible),
+body.desk-shell.bank-app .practice-submit:focus-visible {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: 2px;
+}
+body.desk-shell.bank-app .choice-badge {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--chip-bg, var(--paper));
+  font-size: 11.5px;
+  font-weight: 700;
+}
+body.desk-shell.bank-app .practice-submit {
+  min-height: 38px;
+  margin: 8px 0 0;
+  padding: 7px 18px;
+  background: var(--cs-accent);
+  border: 1px solid var(--cs-accent);
+  border-radius: 9px;
+  color: var(--on-brand, #fff);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease;
+}
+body.desk-shell.bank-app .practice-submit:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cs-accent) 86%, var(--ink));
+  border-color: transparent;
+  color: var(--on-brand, #fff);
+}
+body.desk-shell.bank-app .practice-submit:disabled { opacity: .45; cursor: default; }
+body.desk-shell.bank-app .practice-result {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+body.desk-shell.bank-app .practice-result:empty { margin: 0; }
+body.desk-shell.bank-app .practice-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+body.desk-shell.bank-app .practice-actions button {
+  min-height: 34px;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-shell.bank-app .practice-actions button:hover { background: var(--cs-soft); border-color: var(--cs-line); }
+
+/* Answer / analysis blocks. */
+body.desk-shell.bank-app .answer,
+body.desk-shell.bank-app .review {
+  margin-top: 14px;
+  padding: 5px 16px 9px;
+  background: var(--answer);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+}
+body.desk-shell.bank-app .answer > summary {
+  padding: 8px 0;
+  color: var(--cs-accent);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+body.desk-shell.bank-app .answer[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+body.desk-shell.bank-app .answer .answer-label { margin: 10px 0 3px; color: var(--muted); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; }
+body.desk-shell.bank-app .answer .text { font-size: 14.5px; line-height: 1.8; }
+body.desk-shell.bank-app .analysis-block { margin: 8px 0; padding-top: 6px; border-top: 1px solid var(--line); }
+body.desk-shell.bank-app .analysis-block > summary { color: var(--ink); font-size: 13.5px; font-weight: 650; }
+body.desk-shell.bank-app .analysis-basis { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+body.desk-shell.bank-app .analysis-web {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border: 1px solid var(--cs-line);
+  border-radius: 6px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 1px;
+}
+body.desk-shell.bank-app .analysis-status {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding: 1px 7px;
+  border: 1px solid color-mix(in srgb, var(--warm) 35%, var(--line));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--warm) 11%, var(--paper));
+  color: var(--warm);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: 1px;
+}
+body.desk-shell.bank-app .conflict {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--warm) 32%, var(--line));
+  border-left: 4px solid var(--warm);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--warm) 9%, var(--paper));
+  color: var(--ink);
+  font-size: 13.5px;
+}
+body.desk-shell.bank-app .review { background: color-mix(in srgb, var(--warm) 9%, var(--paper)); }
+body.desk-shell.bank-app .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+body.desk-shell.bank-app .tags a {
+  padding: 3px 10px;
+  border: 1px solid var(--cs-line);
+  border-radius: 7px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-decoration: none;
+}
+body.desk-shell.bank-app .tags a:hover { border-color: var(--cs-accent); }
+body.desk-shell.bank-app .source { margin-top: 12px; }
+body.desk-shell.bank-app .source > summary { color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+body.desk-shell.bank-app .source p { margin: 6px 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+body.desk-shell.bank-app .source a { color: var(--cs-accent); }
+body.desk-shell.bank-app .q > .top {
+  float: right;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 6px 0 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+body.desk-shell.bank-app .q > .top:hover { background: var(--cs-soft); border-color: var(--cs-line); color: var(--cs-accent); }
+body.desk-shell.bank-app .empty {
+  padding: 26px;
+  background: var(--paper);
+  border: 1px dashed var(--strong-line);
+  border-radius: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+body.desk-shell.bank-app .image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 14px auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+body.desk-shell.bank-app .original > summary,
+body.desk-shell.bank-app .links a { color: var(--cs-accent); font-size: 13px; }
+
+/* --------------------------------------------------------------------------
+   7. Medical psychology · shared layout & desktop course rail
+   -------------------------------------------------------------------------- */
+body.desk-course:not(.android-app) .layout {
+  display: block;
+  width: 100%;
+  max-width: var(--cs-shell-max);
+  margin: 0 auto;
+  padding: 26px 0 64px;
+}
+body.desk-course:not(.android-app)[data-view=map] .layout { max-width: var(--cs-shell-max); }
+body.desk-course:not(.android-app):not([data-view=map]) .layout {
+  display: grid;
+  grid-template-columns: minmax(0, var(--cs-main-max)) var(--cs-rail-w);
+  justify-content: center;
+  align-items: start;
+  gap: var(--cs-gap);
+  max-width: none;
+  padding: 24px 0 92px;
+}
+body.desk-course:not(.android-app) .layout > main { min-width: 0; width: 100%; }
+body.desk-course:not(.android-app) .layout main > .study-map { max-width: none; }
+body.desk-course:not(.android-app)[data-view=map] .layout main > .study-map { max-width: var(--cs-shell-max); }
+body.desk-course:not(.android-app) .map-scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 10px;
+  max-width: none;
+  margin: 0 0 16px;
+}
+body.desk-course:not(.android-app) .bank-loading { max-width: var(--cs-shell-max); margin: 24px auto; padding: 0; color: var(--muted); font-size: 13px; }
+
+/* The rail-dock is moved here by course.js (it lives inside the hidden
+   .app-bar in the phone layout). */
+body.desk-course .layout > .course-rail {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: calc(var(--desk-topbar-h, 0px) + 24px);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  width: var(--cs-rail-w);
+  max-height: calc(100vh - var(--desk-topbar-h, 0px) - 48px);
+  margin: 0;
+  padding: 0 2px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 4;
+}
+body.desk-course[data-view=map] .layout > .course-rail { display: none; }
+body.desk-course .course-rail-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+body.desk-course .course-rail details.rail {
+  position: static;
+  margin: 0;
+  padding: 10px;
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+  overflow: visible;
+}
+body.desk-course .course-rail details.rail[open] { display: block; }
+body.desk-course .course-rail details.rail > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 4px 8px;
+  list-style: none;
+  color: var(--muted);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .1em;
+  cursor: default;
+  user-select: none;
+}
+body.desk-course .course-rail details.rail > summary::-webkit-details-marker { display: none; }
+body.desk-course .course-rail details.rail > summary::after { content: none !important; display: none !important; }
+body.desk-course .course-rail details.rail > summary:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+body.desk-course .course-rail .rail-body {
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+body.desk-course .course-rail .rail-body > a,
+body.desk-course .course-rail button.chapter-choice,
+body.desk-course .course-rail .rail a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease;
+}
+body.desk-course .course-rail .rail-body > a:hover,
+body.desk-course .course-rail button.chapter-choice:hover,
+body.desk-course .course-rail .rail a:hover,
+body.desk-course .course-rail label:hover { background: var(--cs-soft); color: var(--cs-accent); }
+body.desk-course .course-rail .rail [aria-current=true],
+body.desk-course .course-rail .rail button[aria-pressed=true],
+body.desk-course .course-rail .rail button.chapter-choice[aria-pressed=true] {
+  background: var(--cs-accent) !important;
+  color: var(--on-brand, #fff) !important;
+  font-weight: 650;
+}
+body.desk-course .course-rail .rail label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 30px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+body.desk-course .course-rail .rail label input {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin: 3px 0 0;
+  accent-color: var(--cs-accent);
+}
+body.desk-course .course-rail .rail-buttons {
+  position: static;
+  display: flex;
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.desk-course .course-rail .rail-buttons button {
+  min-height: 28px;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--field);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-course .course-rail .rail-buttons button:hover { background: var(--cs-soft); border-color: var(--cs-line); color: var(--cs-accent); }
+body.desk-course .course-rail .rail-body > a:focus-visible,
+body.desk-course .course-rail button:focus-visible,
+body.desk-course .course-rail label:has(input:focus-visible) {
+  outline: 2px solid var(--cs-accent);
+  outline-offset: -1px;
+}
+body.desk-course .course-rail select.topic-jump {
+  width: 100%;
+  max-width: none;
+  min-height: 36px;
+  padding: 5px 9px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+/* Checklist map: full-width map; topic/topic-map: bold reading sheet. */
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=topic] .layout > main { padding-bottom: 8px; }
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=topic] .chapter.current-chapter {
+  display: block;
+  margin: 0;
+  padding: 28px 34px 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--cs-shadow);
+}
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=topic] .chapter.current-chapter > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 4px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: 24px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=topic] .chapter.current-chapter > h2::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--cs-accent);
+}
+body.desk-course:not(.android-app) .chapter .item {
+  margin: 0;
+  padding: 18px 0 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 18px);
+}
+body.desk-course:not(.android-app) .chapter .item:last-child { padding-bottom: 2px; }
+body.desk-course:not(.android-app) .item .row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+body.desk-course:not(.android-app) .item .row > input[type=checkbox] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 4px 2px 0 0;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .item .row .code {
+  display: inline-block;
+  flex: none;
+  margin-top: 3px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .02em;
+}
+body.desk-course:not(.android-app) .item .row h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.5;
+  letter-spacing: .01em;
+}
+body.desk-course:not(.android-app) .item .row .stars {
+  flex: none;
+  margin-top: 3px;
+  color: var(--warm);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+}
+body.desk-course:not(.android-app) .item .row .jump {
+  flex: none;
+  margin: 1px 0 0 auto;
+  padding: 3px 9px;
+  border: 1px solid var(--cs-line);
+  border-radius: 7px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-decoration: none;
+  white-space: nowrap;
+}
+body.desk-course:not(.android-app) .item .row .jump:hover { border-color: var(--cs-accent); }
+body.desk-course:not(.android-app) .item > p,
+body.desk-course:not(.android-app) .item .components li {
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 1.92;
+  letter-spacing: .004em;
+}
+body.desk-course:not(.android-app) .item > p { margin: 11px 0; }
+body.desk-course:not(.android-app) .item.done .row h3 { color: var(--muted); }
+body.desk-course:not(.android-app) .item .detail { color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+body.desk-course:not(.android-app) .course-material {
+  margin: 10px 0 2px;
+  padding: 4px 12px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+}
+body.desk-course:not(.android-app) .course-material > summary {
+  display: list-item;
+  min-height: 0;
+  padding: 7px 2px;
+  color: var(--cs-accent);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .course-material .course-pages { max-height: 420px; margin: 2px 0 6px; overflow: auto; }
+body.desk-course:not(.android-app) .course-material .course-page { padding: 8px 2px; border-top: 1px solid var(--line); }
+body.desk-course:not(.android-app) .course-material .course-page h4 { margin: 2px 0 5px; color: var(--cs-accent); font-size: 12px; }
+body.desk-course:not(.android-app) .course-material .course-page p { margin: 4px 0; font-size: 13px; line-height: 1.8; }
+
+/* Bank map extras (mistakes index / reset notice / map links). */
+body.desk-course:not(.android-app) .map-topic-links {
+  margin: 16px 0 0;
+  padding: 4px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+body.desk-course:not(.android-app) .map-topic-links > summary {
+  padding: 9px 0;
+  color: var(--cs-accent);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .map-topic-links h2 { margin: 10px 0 5px; color: var(--ink); font-size: 15px; }
+body.desk-course:not(.android-app) .map-topic-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 2px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13px;
+  text-decoration: none;
+}
+body.desk-course:not(.android-app) .map-topic-links a:hover { color: var(--cs-accent); }
+body.desk-course:not(.android-app) .map-topic-links a span { flex: none; color: var(--muted); font-size: 12px; }
+
+/* --------------------------------------------------------------------------
+   8. Medical psychology · 题库 practice
+   -------------------------------------------------------------------------- */
+body.desk-course:not(.android-app)[data-screen=bank][data-view=practice] .layout { padding-top: 24px; }
+body.desk-course:not(.android-app)[data-screen=bank][data-view=practice] .practice-scope { margin-bottom: 12px; }
+body.desk-course:not(.android-app)[data-screen=bank][data-view=practice] .practice-scope > span {
+  order: -1;
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+body.desk-course:not(.android-app) .practice-filters {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+body.desk-course:not(.android-app) .practice-filters > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 2px 4px;
+  list-style: none;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+}
+body.desk-course:not(.android-app) .practice-filters > summary::-webkit-details-marker { display: none; }
+body.desk-course:not(.android-app) .practice-filters > summary::after { content: "▾"; color: var(--cs-accent); font-size: 11px; transition: transform .15s ease; }
+body.desk-course:not(.android-app) .practice-filters[open] > summary { color: var(--ink); margin-bottom: 8px; }
+body.desk-course:not(.android-app) .practice-filters[open] > summary::after { transform: rotate(180deg); }
+body.desk-course:not(.android-app) .practice-filters .map-scope { margin-bottom: 8px; }
+body.desk-course:not(.android-app) .practice-filters .controls {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 8px 0 0;
+  padding: 10px 0 2px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+body.desk-course:not(.android-app) .practice-filters .controls input[type=search] {
+  flex: 1 1 220px;
+  width: auto;
+  max-width: none;
+  min-width: 160px;
+  min-height: 36px;
+  font-size: 13px;
+  border-radius: 9px;
+  background: var(--field);
+}
+body.desk-course:not(.android-app) .practice-filters .controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+body.desk-course:not(.android-app) .practice-filters .controls select { width: auto; max-width: 150px; min-height: 36px; font-size: 13px; border-radius: 9px; }
+body.desk-course:not(.android-app) .practice-filters .controls button#clear {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .practice-filters .controls button#clear:hover { background: var(--cs-soft); border-color: var(--cs-line); color: var(--cs-accent); }
+
+body.desk-course:not(.android-app)[data-screen=bank][data-view=practice] .layout > main > #questions { margin-top: 2px; }
+body.desk-course:not(.android-app)[data-view=practice] .q {
+  margin: 0 0 16px;
+  padding: 22px 26px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+  scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 16px);
+}
+body.desk-course:not(.android-app)[data-view=practice] .q.done { border-left: 4px solid var(--good-line); }
+body.desk-course:not(.android-app) .q .head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+body.desk-course:not(.android-app) .q .head h2 { margin: 0; color: var(--ink); font-size: 13px; font-weight: 600; line-height: 1.6; }
+body.desk-course:not(.android-app) .q .badge {
+  display: inline-block;
+  margin: 0 6px 0 0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+body.desk-course:not(.android-app) .q .head label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .q .head label input { width: 15px; height: 15px; margin: 0; }
+body.desk-course:not(.android-app) .q .head .completed-label { color: var(--muted); font-size: 12px; line-height: 1.6; }
+body.desk-course:not(.android-app) .q .mobile-stem { margin: 4px 0 12px; line-height: 1.6; }
+body.desk-course:not(.android-app) .q .mobile-stem .visually-hidden { position: absolute; }
+body.desk-course:not(.android-app) .q .mobile-raster { display: block; width: min(100%, var(--raster-w)); height: auto; }
+body.desk-course:not(.android-app) .q .stem { margin: 0 0 12px; color: var(--ink); font-size: 17.5px; font-weight: 500; line-height: 1.82; }
+body.desk-course:not(.android-app) .q .choice-panel { margin: 8px 0 10px; }
+body.desk-course:not(.android-app) .q .choice-list { display: flex; flex-direction: column; gap: 8px; }
+body.desk-course:not(.android-app) .q .choice-letters,
+body.desk-course:not(.android-app) .q .choice-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+body.desk-course:not(.android-app) .q .choice-actions:not(:empty) { margin-top: 10px; }
+body.desk-course:not(.android-app)[data-view=practice] .q .choice {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 400;
+  line-height: 1.62;
+  text-align: left;
+  cursor: pointer;
+  transition: background .13s ease, border-color .13s ease, color .13s ease;
+}
+body.desk-course:not(.android-app)[data-view=practice] .q .choice:hover:not([aria-disabled=true]) {
+  background: color-mix(in srgb, var(--cs-soft) 46%, var(--field));
+  border-color: var(--cs-line);
+}
+body.desk-course:not(.android-app) .q .choice[aria-disabled=true] { cursor: default; }
+body.desk-course:not(.android-app) .q .choice[data-result=selected] {
+  background: var(--cs-soft);
+  border-color: var(--cs-accent);
+  color: var(--ink);
+}
+body.desk-course:not(.android-app) .q .choice[data-result=correct] {
+  background: var(--good-bg);
+  border-color: var(--good-line);
+  color: var(--good-ink);
+}
+body.desk-course:not(.android-app) .q .choice[data-result=wrong] {
+  background: var(--bad-bg);
+  border-color: var(--bad-line);
+  color: var(--bad-ink);
+}
+body.desk-course:not(.android-app) .q .choice-letter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: flex-start;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1;
+}
+body.desk-course:not(.android-app) .q .choice[data-result=correct] .choice-letter { background: color-mix(in srgb, var(--good-line) 30%, var(--paper)); color: var(--good-ink); }
+body.desk-course:not(.android-app) .q .choice[data-result=wrong] .choice-letter { background: color-mix(in srgb, var(--bad-line) 30%, var(--paper)); color: var(--bad-ink); }
+body.desk-course:not(.android-app) .q .choice-text { flex: 1; min-width: 0; }
+body.desk-course:not(.android-app) .q .choice-mark { align-self: center; flex: none; font-size: 11px; font-weight: 700; line-height: 1.3; }
+body.desk-course:not(.android-app) .q .choice-mark:empty { display: none; }
+body.desk-course:not(.android-app) .q .choice-actions button,
+body.desk-course:not(.android-app) .q .choice-actions .submit-choice {
+  min-height: 38px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .q .submit-choice:not(:disabled) {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+body.desk-course:not(.android-app) .q .submit-choice:not(:disabled):hover {
+  background: color-mix(in srgb, var(--cs-accent) 86%, var(--ink));
+  color: var(--on-brand, #fff);
+}
+body.desk-course:not(.android-app) .q .submit-choice:disabled { opacity: .45; cursor: default; }
+body.desk-course:not(.android-app) .q .choice-actions .zoom-question {
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--cs-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: zoom-in;
+}
+body.desk-course:not(.android-app) .q .choice-actions .zoom-question:hover { background: var(--cs-soft); border-color: var(--cs-line); }
+body.desk-course:not(.android-app) .q .choice-result { position: static; width: auto; height: auto; margin: 8px 0 0; padding: 0; overflow: visible; clip-path: none; white-space: normal; font-size: 13px; font-weight: 700; border: 0; }
+body.desk-course:not(.android-app) .q .choice-result:empty { display: none; }
+body.desk-course:not(.android-app) .q .choice-result[data-result=correct] { color: var(--good-label); }
+body.desk-course:not(.android-app) .q .choice-result[data-result=wrong] { color: var(--bad-label); }
+
+/* Answer / explanation accordion in medpsych practice. */
+body.desk-course:not(.android-app) .q .answer.mobile-explanation {
+  margin-top: 14px;
+  padding: 4px 16px 12px;
+  background: var(--answer);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+}
+body.desk-course:not(.android-app) .q .answer > summary {
+  display: list-item;
+  min-height: 0;
+  padding: 8px 0;
+  color: var(--cs-accent);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .q .answer[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+body.desk-course:not(.android-app) .q .attempt-badge { margin-left: 4px; font-size: 12px; font-weight: 700; }
+body.desk-course:not(.android-app) .q .attempt-badge[data-result=correct] { color: var(--good-label); }
+body.desk-course:not(.android-app) .q .attempt-badge[data-result=wrong] { color: var(--bad-label); }
+body.desk-course:not(.android-app) .q .mobile-explanation h3 {
+  margin: 10px 0 4px;
+  padding-left: 8px;
+  border-left: 3px solid var(--cs-line);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+body.desk-course:not(.android-app) .q .mobile-explanation h3:first-of-type { margin-top: 0; }
+body.desk-course:not(.android-app) .q .mobile-explanation p { margin: 0 0 8px; color: var(--ink); font-size: 14px; line-height: 1.8; }
+body.desk-course:not(.android-app) .q .mobile-explanation .detail { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+
+body.desk-course:not(.android-app) .q .question-tools {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+body.desk-course:not(.android-app) .q .question-tools summary {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 34px;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .q .question-tools summary:hover { color: var(--cs-accent); }
+body.desk-course:not(.android-app) .q .zoom-question.zoom-question {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--cs-accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: zoom-in;
+}
+body.desk-course:not(.android-app) .q .qsource { gap: 5px 14px; color: var(--muted); font-size: 12px; line-height: 1.65; margin: 6px 0 0; }
+body.desk-course:not(.android-app) .q .qsource .note { color: var(--warm); font-weight: 650; }
+body.desk-course:not(.android-app) .q .topic-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+body.desk-course:not(.android-app) .q .topic-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid var(--cs-line);
+  border-radius: 7px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 12px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+body.desk-course:not(.android-app) .q .topic-links a:hover { border-color: var(--cs-accent); }
+body.desk-course:not(.android-app) .q .self-mark { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin: 10px 0 2px; }
+body.desk-course:not(.android-app) .q .self-mark button {
+  min-height: 34px;
+  padding: 4px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .q .self-mark button:hover { background: var(--cs-soft); border-color: var(--cs-line); }
+body.desk-course:not(.android-app) .q .self-mark button:disabled { opacity: .45; cursor: default; }
+body.desk-course:not(.android-app) .q .self-result { margin: 0; color: var(--muted); font-size: 12px; }
+body.desk-course:not(.android-app) .bank-entry,
+body.desk-course:not(.android-app) .remove-mistake {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--cs-line);
+  border-radius: 9px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+body.desk-course:not(.android-app) .bank-entry:hover,
+body.desk-course:not(.android-app) .remove-mistake:hover { border-color: var(--cs-accent); }
+body.desk-course:not(.android-app) .remove-mistake { margin-top: 10px; }
+
+/* Medical psychology image question overlays. */
+body.desk-course .choice-hit {
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+}
+body.desk-course .choice-hit:hover { background: color-mix(in srgb, var(--cs-accent) 10%, transparent); border-color: var(--cs-line); }
+body.desk-course .choice-hit[data-result=selected] { background: color-mix(in srgb, var(--cs-accent) 14%, transparent); border-color: var(--cs-accent); }
+body.desk-course .choice-hit[data-result=correct] { background: color-mix(in srgb, var(--good-line) 20%, transparent); border-color: var(--good-line); }
+body.desk-course .choice-hit[data-result=wrong] { background: color-mix(in srgb, var(--bad-line) 20%, transparent); border-color: var(--bad-line); }
+body.desk-course .choice-hit[aria-disabled=true]:not([data-result=correct]):not([data-result=wrong]) { background: transparent; border-color: transparent; }
+body.desk-course .paper-quiz {
+  display: block;
+  max-width: 100%;
+  margin: 8px 0;
+  padding: 0;
+  background: var(--paper);
+  border: 0;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+body.desk-course .paper-quiz:hover { background: var(--paper); }
+body.desk-course .paper-quiz img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+body.desk-course .question-image { border-radius: 10px; }
+body.desk-course .question-image img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+body.desk-course:not(.android-app) .q .empty { margin: 0; padding: 26px; background: var(--paper); border: 1px dashed var(--strong-line); border-radius: 14px; color: var(--muted); font-size: 14px; }
+
+/* --------------------------------------------------------------------------
+   9. Medical genetics · reader (directory, chapter, recall)
+   -------------------------------------------------------------------------- */
+body.desk-shell.genetics .reader {
+  max-width: var(--cs-shell-max);
+  margin: 0 auto;
+  padding: 26px 0 72px;
+  overflow-wrap: anywhere;
+  line-height: 1.85;
+  color: var(--ink);
+}
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] { max-width: var(--cs-shell-max); }
+body.desk-shell.genetics .reader h1,
+body.desk-shell.genetics .reader h2,
+body.desk-shell.genetics .reader h3,
+body.desk-shell.genetics .reader h4 { color: var(--ink); }
+body.desk-shell.genetics .reader p { line-height: 1.9; }
+body.desk-shell.genetics .reader a { color: var(--cs-accent); }
+body.desk-shell.genetics .reader small { color: var(--muted); }
+body.desk-shell.genetics .reader img { border-radius: 10px; }
+
+/* ---- 9.1 Directory: exam score hero + chapter cards ---- */
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > header { margin: 0 0 4px; }
+body.desk-shell.genetics .reader .scores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 20px 26px 18px;
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(112deg, var(--cs-soft) 0%,
+    color-mix(in srgb, var(--cs-soft) 46%, var(--paper)) 56%, var(--paper) 100%);
+  border: 1px solid var(--cs-line);
+  border-radius: 18px;
+}
+body.desk-shell.genetics .reader .scores h1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--cs-line);
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: 21px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+body.desk-shell.genetics .reader .scores h1 span { color: var(--cs-accent); font-family: var(--ui-font, "Microsoft YaHei", sans-serif); font-size: 13px; font-weight: 650; }
+body.desk-shell.genetics .reader .scores > div { padding: 2px 10px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+body.desk-shell.genetics .reader .scores > div + div { border-left: 1px solid var(--cs-line); }
+body.desk-shell.genetics .reader .scores b { display: block; color: var(--cs-accent); font-family: var(--ui-font, "Microsoft YaHei", sans-serif); font-size: 28px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+body.desk-shell.genetics .reader .scores small { display: block; margin-top: 2px; color: var(--muted); font-size: 11.5px; font-weight: 400; line-height: 1.5; }
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > header > h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 26px 0 12px;
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: .01em;
+}
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > header > h2::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--cs-accent);
+}
+
+/* Directory chapter cards (2 columns; 3 on wide windows). */
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1320px) {
+  body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches::before,
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches li::before,
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches li::after {
+  content: none !important;
+  display: none !important;
+}
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches li { min-width: 0; }
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .map-node {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 100%;
+  min-height: 58px;
+  padding: 12px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .map-node::after {
+  content: "›";
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .map-node:hover {
+  border-color: var(--cs-accent);
+  background: color-mix(in srgb, var(--cs-soft) 36%, var(--paper));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 9%, transparent);
+  transform: translateY(-1px);
+}
+body.desk-shell.genetics .reader .node-index {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: auto;
+  min-width: 34px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 11.5px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- 9.2 Chapter reading view: sticky TOC + article column ---- */
+body.desk-shell.genetics.chapter-open .reader {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 880px);
+  justify-content: center;
+  align-items: start;
+  gap: 40px;
+  max-width: 1240px;
+  padding: 28px 0 106px;
+}
+body.desk-shell.genetics.chapter-open .reader > main { grid-column: 2; grid-row: 1; min-width: 0; }
+body.desk-shell.genetics.chapter-open .reader > nav:not([hidden]),
+body.desk-shell.genetics.chapter-open .reader > nav[hidden] {
+  display: block !important;
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: calc(var(--desk-topbar-h, 0px) + 24px);
+  align-self: start;
+  max-height: calc(100vh - var(--desk-topbar-h, 0px) - 48px);
+  margin: 0;
+  padding: 12px 10px;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: none;
+  scrollbar-width: thin;
+}
+body.desk-shell.genetics.chapter-open .reader > nav .branches {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+body.desk-shell.genetics.chapter-open .reader > nav .branches::before,
+body.desk-shell.genetics.chapter-open .reader > nav .branches li::before,
+body.desk-shell.genetics.chapter-open .reader > nav .branches li::after {
+  content: none !important;
+  display: none !important;
+}
+body.desk-shell.genetics.chapter-open .reader > nav .map-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background .12s ease, color .12s ease;
+}
+body.desk-shell.genetics.chapter-open .reader > nav .map-node::after { content: none !important; display: none !important; }
+body.desk-shell.genetics.chapter-open .reader > nav .map-node:hover { background: var(--cs-soft); color: var(--cs-accent); }
+body.desk-shell.genetics.chapter-open .reader > nav .map-node[aria-current] {
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+  font-weight: 650;
+}
+body.desk-shell.genetics.chapter-open .reader > nav .map-node[aria-current]:hover { color: var(--on-brand, #fff); }
+body.desk-shell.genetics.chapter-open .reader > nav .node-index {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 10px;
+}
+body.desk-shell.genetics.chapter-open .reader > nav .map-node[aria-current] .node-index {
+  background: color-mix(in srgb, var(--on-brand, #fff) 22%, transparent);
+  color: var(--on-brand, #fff);
+}
+body.desk-shell.genetics.chapter-open .reader > nav .map-node:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: -1px; }
+
+/* Chapter title banner (uses the course tint, keeps reading surfaces neutral). */
+body.desk-shell.genetics .reader[data-page=checklist] .chapter-title {
+  position: relative;
+  margin: 0 0 18px;
+  padding: 20px 24px 22px;
+  overflow: hidden;
+  border: 1px solid var(--cs-line);
+  border-radius: 16px;
+  background: linear-gradient(112deg, var(--cs-soft) 0%,
+    color-mix(in srgb, var(--cs-soft) 44%, var(--paper)) 58%, var(--paper) 100%);
+}
+body.desk-shell.genetics .reader[data-page=checklist] .chapter-title small {
+  color: var(--cs-accent);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .08em;
+}
+body.desk-shell.genetics .reader[data-page=checklist] .chapter-title small::after {
+  background: linear-gradient(90deg, var(--cs-line), transparent);
+}
+body.desk-shell.genetics .reader[data-page=checklist] .chapter-title h2 {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: clamp(23px, 2.1vw, 29px);
+  font-weight: 650;
+  line-height: 1.42;
+}
+
+body.desk-shell.genetics .reader[data-page=checklist] main > section > h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 30px 0 12px;
+  padding: 9px 14px;
+  background: var(--cs-soft);
+  border: 1px solid var(--cs-line);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.55;
+}
+body.desk-shell.genetics .reader[data-page=checklist] .section-number {
+  flex: none;
+  padding-right: 10px;
+  border-right: 1px solid var(--cs-line);
+  color: var(--cs-accent);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.desk-shell.genetics .reader[data-page=checklist] .intro {
+  margin: 14px 0 18px;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--cs-accent);
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 1.9;
+}
+body.desk-shell.genetics .reader main :is(.study, .lab) h3,
+body.desk-shell.genetics .reader main :is(.study, .lab) h4 { color: var(--cs-accent); }
+body.desk-shell.genetics .reader .study {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--cs-accent);
+  border-radius: 12px;
+  background: var(--field);
+}
+body.desk-shell.genetics .reader .lab,
+body.desk-shell.genetics .reader .practice {
+  border: 1px solid var(--cs-line);
+  background: var(--answer);
+}
+body.desk-shell.genetics .reader .case {
+  margin: 20px 0;
+  padding: 15px 18px;
+  border: 1px solid var(--cs-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--cs-soft) 60%, var(--paper));
+  color: var(--ink);
+}
+body.desk-shell.genetics .reader .example-label {
+  display: table;
+  margin: 0 0 10px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .1em;
+}
+body.desk-shell.genetics .reader .case h3 {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cs-line);
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+body.desk-shell.genetics .reader .case small { color: var(--muted); }
+body.desk-shell.genetics .reader .case p { color: var(--ink); }
+body.desk-shell.genetics .reader .case p:last-child { margin-bottom: 0; }
+
+body.desk-shell.genetics .reader[data-page=checklist] main details.quiz,
+body.desk-shell.genetics .reader[data-page=checklist] main details.terms,
+body.desk-shell.genetics .reader[data-page=checklist] main details.refs {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+}
+body.desk-shell.genetics .reader[data-page=checklist] main details.quiz > summary,
+body.desk-shell.genetics .reader[data-page=checklist] main details.terms > summary,
+body.desk-shell.genetics .reader[data-page=checklist] main details.refs > summary {
+  padding: 9px 14px;
+  color: var(--cs-accent);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.6;
+  cursor: pointer;
+}
+body.desk-shell.genetics .reader[data-page=checklist] main details.quiz[open] > summary,
+body.desk-shell.genetics .reader[data-page=checklist] main details.terms[open] > summary,
+body.desk-shell.genetics .reader[data-page=checklist] main details.refs[open] > summary { border-bottom: 1px solid var(--line); }
+body.desk-shell.genetics .reader[data-page=checklist] main details.quiz > p { margin: 10px 14px 12px; padding: 0; border-top: 0; font-size: 14.5px; line-height: 1.85; }
+body.desk-shell.genetics .reader .terms div { border-top: 1px solid var(--line); color: var(--ink); }
+body.desk-shell.genetics .reader .terms span { color: var(--cs-accent); }
+body.desk-shell.genetics .reader .refs a { padding: 7px 14px; color: var(--ink); font-size: 13px; }
+body.desk-shell.genetics .reader .refs a:hover { color: var(--cs-accent); background: var(--cs-soft); }
+body.desk-shell.genetics .reader .refs a:first-of-type { border-top: 1px solid var(--line); }
+body.desk-shell.genetics .reader .illustration {
+  border: 1px solid var(--cs-line);
+  background: var(--cs-soft);
+  padding: 0 12px;
+}
+body.desk-shell.genetics .reader .illustration > summary { color: var(--cs-accent); }
+body.desk-shell.genetics .reader .illustration img { max-height: 68vh; object-fit: contain; }
+body.desk-shell.genetics .reader .flow { gap: 6px; margin: 14px 0; }
+body.desk-shell.genetics .reader .flow b {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* Tables and figures. */
+body.desk-shell.genetics .reader .wrap {
+  margin: 14px 0;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+body.desk-shell.genetics .reader table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  background: transparent;
+  font-size: 13.5px;
+  line-height: 1.68;
+}
+body.desk-shell.genetics .reader th {
+  padding: 9px 11px;
+  border: 1px solid var(--cs-accent);
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+  font-weight: 650;
+  text-align: left;
+  vertical-align: top;
+}
+body.desk-shell.genetics .reader td {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-align: left;
+  vertical-align: top;
+}
+body.desk-shell.genetics .reader td:first-child { color: var(--cs-accent); font-weight: 650; }
+body.desk-shell.genetics .reader tr:nth-child(odd) { background: var(--field); }
+body.desk-shell.genetics .reader tr:nth-child(even) { background: var(--paper); }
+body.desk-shell.genetics .reader #cross td[style] {
+  background: var(--cs-soft) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 0 0 1px var(--cs-line);
+}
+body.desk-shell.genetics .reader #cross button {
+  min-height: 36px;
+  padding: 5px 13px;
+  border: 1px solid var(--cs-line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--cs-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+body.desk-shell.genetics .reader #cross button[aria-pressed=true] { background: var(--cs-accent); color: var(--on-brand, #fff); border-color: var(--cs-accent); }
+body.desk-shell.genetics .reader #cross output,
+body.desk-shell.genetics .reader .lab output {
+  display: block;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--field);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+body.desk-shell.genetics .reader .lab label { color: var(--ink); font-size: 13px; }
+body.desk-shell.genetics .reader .lab input[type=number] { width: 96px; min-height: 34px; font-size: 13px; }
+body.desk-shell.genetics .reader .meter { height: 8px; border-radius: 6px; }
+
+/* Chapter pager -> fixed desktop dock, content-area only. */
+body.desk-shell.genetics.chapter-open .reader main > section > footer {
+  position: fixed;
+  inset: auto 0 0 var(--desk-sidebar-w, 0px);
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px max(var(--cs-pad-x),
+    calc((100vw - 11px - var(--desk-sidebar-w, 0px) - var(--cs-shell-max)) / 2 + var(--cs-pad-x)));
+  background: var(--cs-bar-bg);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 18px color-mix(in srgb, var(--ink) 6%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  flex-wrap: nowrap;
+}
+body.desk-shell.genetics.chapter-open .reader main > section > footer > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 26px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+body.desk-shell.genetics.chapter-open .reader main > section > footer > *:hover:not(:disabled) {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+}
+body.desk-shell.genetics.chapter-open .reader main > section > footer > *:first-child { justify-self: start; }
+body.desk-shell.genetics.chapter-open .reader main > section > footer > *:nth-child(2) { justify-self: center; color: var(--muted); font-weight: 500; }
+body.desk-shell.genetics.chapter-open .reader main > section > footer > *:nth-child(2):hover { color: var(--cs-accent); }
+body.desk-shell.genetics.chapter-open .reader main > section > footer > *:last-child {
+  justify-self: end;
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+body.desk-shell.genetics.chapter-open .reader main > section > footer > *:last-child:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cs-accent) 86%, var(--ink));
+  border-color: transparent;
+  color: var(--on-brand, #fff);
+}
+body.desk-shell.genetics.chapter-open .reader main > section > footer > *:disabled { opacity: .38; cursor: default; background: transparent; border-color: transparent; color: var(--muted); }
+
+/* ---- 9.3 Recall: flashcard reader + fixed turn dock ---- */
+body.desk-shell.genetics .reader[data-page=recall] {
+  max-width: 900px;
+  padding: 34px 0 106px;
+}
+body.desk-shell.genetics .reader[data-page=recall] article {
+  position: relative;
+  margin: 0;
+  padding: 28px 32px 30px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--cs-shadow);
+  color: var(--ink);
+}
+body.desk-shell.genetics .reader[data-page=recall] article::before {
+  content: attr(id);
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .05em;
+}
+body.desk-shell.genetics .reader[data-page=recall] article > p:first-of-type {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: clamp(19px, 1.7vw, 23px);
+  font-weight: 650;
+  line-height: 1.55;
+  letter-spacing: .01em;
+}
+body.desk-shell.genetics .reader[data-page=recall] article > p {
+  margin: 10px 0;
+  font-size: 16px;
+  line-height: 1.85;
+}
+body.desk-shell.genetics .reader[data-page=recall] article > b {
+  display: block;
+  margin: 16px 0 2px;
+  color: var(--cs-accent);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+body.desk-shell.genetics .reader[data-page=recall] article > details {
+  margin: 18px 0 0;
+  padding: 0 16px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+body.desk-shell.genetics .reader[data-page=recall] article > details > summary {
+  padding: 10px 0;
+  color: var(--cs-accent);
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.6;
+  cursor: pointer;
+}
+body.desk-shell.genetics .reader[data-page=recall] article > details[open] > summary { border-bottom: 1px solid var(--line); }
+body.desk-shell.genetics .reader[data-page=recall] article > details > p {
+  margin: 10px 0 13px;
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+}
+body.desk-shell.genetics .reader[data-page=recall] .turn {
+  position: fixed;
+  left: var(--desk-sidebar-w, 0px);
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px max(var(--cs-pad-x),
+    calc((100vw - 11px - var(--desk-sidebar-w, 0px) - var(--cs-shell-max)) / 2 + var(--cs-pad-x)));
+  background: var(--cs-bar-bg);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 18px color-mix(in srgb, var(--ink) 6%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+}
+body.desk-shell.genetics .reader[data-page=recall] .turn button {
+  justify-self: start;
+  min-width: 96px;
+  min-height: 38px;
+  padding: 6px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background .14s ease, border-color .14s ease, color .14s ease;
+}
+body.desk-shell.genetics .reader[data-page=recall] .turn button:hover:not(:disabled) { background: var(--cs-soft); border-color: var(--cs-line); color: var(--cs-accent); }
+body.desk-shell.genetics .reader[data-page=recall] .turn span {
+  justify-self: center;
+  color: var(--muted);
+  font-family: var(--ui-font, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+body.desk-shell.genetics .reader[data-page=recall] .turn button:last-child {
+  justify-self: end;
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+body.desk-shell.genetics .reader[data-page=recall] .turn button:last-child:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--cs-accent) 86%, var(--ink));
+  border-color: transparent;
+  color: var(--on-brand, #fff);
+}
+body.desk-shell.genetics .reader[data-page=recall] .turn button:disabled { opacity: .38; cursor: default; }
+
+/* --------------------------------------------------------------------------
+   10. Responsive — 900-1180 (sidebar auto-collapses at 1080), then 820/620
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  body { --cs-pad-x: 20px; --cs-rail-w: 184px; --cs-gap: 16px; }
+  body.desk-shell.genetics.chapter-open .reader {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 24px;
+  }
+  body.desk-shell.checklist-app[data-view=topic] .current-chapter { padding: 26px 28px 28px; }
+  body.desk-shell.bank-app[data-view=practice] .q { padding: 20px 22px 16px; }
+  body.desk-course:not(.android-app)[data-view=practice] .q { padding: 20px 22px 16px; }
+}
+@media (max-width: 960px) {
+  body { --cs-pad-x: 16px; --cs-rail-w: 168px; --cs-gap: 14px; }
+  body.desk-shell.genetics.chapter-open .reader {
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 18px;
+  }
+  body.desk-shell.checklist-app[data-view=topic] .current-chapter { padding: 22px 22px 24px; }
+  body.desk-shell.checklist-app .item .row .title { font-size: 21px; }
+  body.desk-course .map-root { padding: 22px 24px 21px 28px; }
+  body.desk-course:not(.android-app)[data-screen=checklist][data-view=topic] .chapter.current-chapter { padding: 24px 24px 12px; }
+  body.desk-shell.bank-app[data-view=practice] .q { padding: 18px 18px 14px; }
+  body.desk-course:not(.android-app)[data-view=practice] .q { padding: 18px 18px 14px; }
+  body.desk-course .study-map .map-node { padding: 11px 12px; gap: 10px; min-height: 60px; }
+  body.desk-course .study-map .node-index { min-width: 32px; height: 32px; font-size: 11.5px; }
+  body.desk-course .study-map .node-body strong { font-size: 14.5px; }
+  body.desk-shell.bank-app[data-view=practice] > main > .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.desk-shell.bank-app[data-view=practice] > main > .filters .wide { grid-column: 1 / -1; }
+  body.desk-shell.genetics.chapter-open .reader > nav[hidden] { padding: 10px 8px; }
+  body.desk-shell.genetics.chapter-open .reader > nav .map-node { font-size: 12px; padding: 5px 6px; }
+}
+
+/* Below 820px: rails stack above the content (never hidden, never off-screen). */
+@media (max-width: 820px) {
+  body.desk-shell.checklist-app[data-view=topic],
+  body.desk-shell.checklist-app[data-view=topic-map] {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  body.desk-shell.checklist-app[data-view=topic] main,
+  body.desk-shell.checklist-app[data-view=topic-map] main { order: 1; padding-top: 0; }
+  body.desk-shell.checklist-app > aside.chapter-rail {
+    position: static;
+    order: 0;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 10px;
+  }
+  body.desk-shell.checklist-app .chapter-rail-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: 180px;
+  }
+  body.desk-shell.checklist-app .chapter-rail-links a { min-height: 32px; padding: 4px 8px; font-size: 12px; }
+
+  body.desk-course:not(.android-app):not([data-view=map]) .layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding-top: 18px;
+  }
+  body.desk-course:not(.android-app):not([data-view=map]) .layout > main { order: 1; }
+  body.desk-course .layout > .course-rail {
+    position: static;
+    order: 0;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+  }
+  body.desk-course .course-rail-dock { display: block; }
+  body.desk-course .course-rail details.rail { margin-bottom: 10px; }
+  body.desk-course .course-rail details.rail:last-child { margin-bottom: 0; }
+  body.desk-course .course-rail .chapters-rail .rail-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px 6px;
+  }
+  body.desk-course .course-rail .chapters-rail .rail-body > a { width: auto; }
+  body.desk-course .course-rail .chapters-rail .rail-body > a:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  body.desk-course .course-rail select.topic-jump { max-width: 360px; }
+
+  body.desk-shell.bank-app[data-view=practice] {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+  body.desk-shell.bank-app[data-view=practice] > main { order: 1; padding-top: 0; }
+  body.desk-shell.bank-app[data-view=practice] > .bank-navigation {
+    position: static;
+    order: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+  }
+  body.desk-shell.bank-app[data-view=practice] > .bank-navigation .chapter-rail-links,
+  body.desk-shell.bank-app[data-view=practice] > .bank-navigation #knowledge-rail .chapter-rail-links { max-height: 190px; }
+
+  body.desk-shell.genetics.chapter-open .reader {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding-top: 18px;
+  }
+  body.desk-shell.genetics.chapter-open .reader > main { order: 1; }
+  body.desk-shell.genetics.chapter-open .reader > nav:not([hidden]),
+  body.desk-shell.genetics.chapter-open .reader > nav[hidden] {
+    position: static;
+    order: 0;
+    width: 100%;
+    max-height: none;
+    padding: 10px;
+  }
+  body.desk-shell.genetics.chapter-open .reader > nav .branches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px 6px;
+  }
+  body.desk-shell.genetics.chapter-open .reader > nav .map-node { min-height: 32px; font-size: 11.5px; }
+}
+
+@media (max-width: 640px) {
+  body.desk-course .study-map .branches { grid-template-columns: 1fr; }
+  body.desk-course:not(.android-app) .map-scope,
+  body.desk-shell.bank-app[data-view=map] .map-scope,
+  body.desk-shell.bank-app[data-view=practice] > main > .filters { grid-template-columns: 1fr; }
+  body.desk-course:not(.android-app) .map-scope .filter-choice,
+  body.desk-shell.bank-app[data-view=practice] > main > .filters .wide { grid-column: 1; }
+  body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches { grid-template-columns: 1fr; }
+  body.desk-shell.genetics .reader .scores { padding: 16px 14px; }
+  body.desk-shell.genetics .reader .scores b { font-size: 22px; }
+  body.desk-shell.genetics .reader .scores > div { padding: 2px 4px; font-size: 11px; }
+  body.desk-shell.genetics .reader[data-page=recall] article { padding: 20px 18px 22px; }
+  body.desk-shell.checklist-app[data-view=topic] .current-chapter { padding: 18px 16px 20px; }
+  body.desk-shell.checklist-app .item .row { flex-wrap: wrap; }
+  body.desk-shell.checklist-app .item .row .title { flex-basis: calc(100% - 80px); }
+  body.desk-course .topic-pages a { padding: 6px 8px; font-size: 12px; }
+  body.desk-shell.bank-app[data-view=practice] > .bank-navigation { grid-template-columns: 1fr; }
+  body.desk-shell.genetics.chapter-open .reader > nav .branches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.desk-course .map-root { padding: 18px 16px 17px 22px; }
+  body.desk-course .map-root h1 { font-size: 23px; }
+  body.desk-course .map-actions :is(a, button) { padding: 6px 11px; font-size: 12.5px; }
+  body.desk-shell.bank-app[data-view=practice] .q > header h3 { font-size: 11.5px; }
+  body.desk-course .practice-scope .context,
+  body.desk-course:not(.android-app)[data-screen=bank][data-view=practice] .practice-scope > span { font-size: 18px; }
+  body.desk-course .q .choice-actions button { flex: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   11. Print — let the original print rules do their job, drop the shell chrome
+   -------------------------------------------------------------------------- */
+@media print {
+  body.desk-shell.desk-course { display: block !important; padding: 0 !important; }
+  body.desk-course :is(.desk-sidebar, .desk-topbar, .course-rail, .chapter-rail, .bank-navigation,
+    .topic-pages, .practice-pages, .turn, .map-actions, .practice-scope, .practice-filters, .filters, .actions) {
+    display: none !important;
+  }
+  body.desk-course .study-map .branches { display: block !important; }
+  body.desk-course .study-map .branches li { margin-bottom: 8px; }
+  body.desk-shell.genetics.chapter-open .reader { display: block !important; padding: 0 !important; }
+  body.desk-shell.genetics.chapter-open .reader > nav[hidden] { display: none !important; }
+}
+
+/* --------------------------------------------------------------------------
+   12. Shell-scope guards & legacy leftovers (lead visual review)
+   -------------------------------------------------------------------------- */
+/* The desktop sidebar already carries 题库/错题集; hide the legacy inline shortcut. */
+body.desk-shell.checklist-app main > a.bank-link { display: none !important; }
+/* The static page <h1> is only hidden by the old phone CSS when it is
+   :first-child; the desktop map adds a scope section before it, so hide it. */
+body.desk-shell.bank-app main > h1 { display: none !important; }
+/* Keep shell chrome (sidebar / topbar / command palette) untouched by page rules. */
+body.desk-course .desk-sidebar a,
+body.desk-course .desk-topbar a { text-underline-offset: initial; }
+body.desk-course .desk-sidebar :is(a, button):focus-visible,
+body.desk-course .desk-topbar :is(a, button):focus-visible { outline: none; }
+/* Hide top-right filter/search controls on subject review checklists */
+body.desk-course[data-screen="checklist"] .topic-jump,
+body.desk-course[data-screen="checklist"] .app-bar .rail-dock,
+body.desk-course[data-screen="checklist"] .layout main > .controls {
+  display: none !important;
+}

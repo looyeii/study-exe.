@@ -1,0 +1,1836 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>医学心理学复习清单</title><style>
+:root{color-scheme:light;--ink:#172c37;--muted:#526771;--accent:#125d69;--line:#d7e3e7;--paper:#fff;--soft:#e8f2f3;--bg:#f3f6f7;--answer:#f4faf7;--warm:#854123;--shadow:0 3px 12px #1638440b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=search]{min-height:39px;border:1px solid #b9cdd3;border-radius:5px;background:#fff}
+input[type=search],select{padding:5px 9px}
+button{padding:4px 10px;cursor:pointer}
+button:hover{background:var(--soft)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);flex:none}
+h1{font-size:clamp(27px,4vw,34px);line-height:1.22;margin:0 0 10px}
+h2{font-size:23px;color:var(--accent);line-height:1.5;margin:0 0 12px}
+p{margin:8px 0}
+header.page{margin:0 0 19px}
+header.page p{margin:8px 0;color:var(--muted)}
+.toplinks{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:15px}
+.toplinks a{font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,960px) 177px;align-items:start;gap:19px;max-width:1195px;margin:auto;padding:24px 16px 42px}
+.layout.bank{grid-template-columns:minmax(0,940px) 177px 209px;max-width:1395px;gap:14px}
+main{min-width:0}
+.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0 17px}
+.index a,.index button{display:block;text-align:left;padding:6px 9px;border:0;border-radius:5px;background:var(--soft);color:var(--accent);font-size:14px;min-width:0;text-decoration:none}
+.index a:hover,.index button:hover{background:#d7eaed}
+.index [aria-current=true]{background:var(--accent);color:white}
+.controls{display:flex;flex-wrap:wrap;gap:8px 11px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:9px;border-radius:7px;position:sticky;top:0;z-index:3}
+.controls input[type=search]{width:min(280px,100%)}
+.controls label{display:inline-flex;gap:6px;align-items:center;font-size:14px}
+.controls select{max-width:175px}
+.status{color:var(--muted);font-size:14px;margin:9px 0}
+.chapter{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:18px 22px;margin:17px 0;scroll-margin-top:75px}
+.item{border-top:1px solid var(--line);padding:14px 0 15px;scroll-margin-top:72px}
+.item:last-child{padding-bottom:3px}
+.row{display:flex;align-items:baseline;gap:8px;margin:0 0 5px}
+.row h3{font-size:18px;margin:0;line-height:1.4;flex:1}
+.row input{align-self:center}
+.code{color:var(--accent);font-size:13px;font-variant-numeric:tabular-nums}
+.stars{color:var(--warm);white-space:nowrap;font-size:15px}
+.jump{color:var(--accent);font-weight:700;white-space:nowrap;font-size:14px}
+.item p{margin:6px 0}
+.done .row h3,.done .head h2{color:#48656d}
+.detail{color:var(--muted);font-size:13px}
+.rail{position:sticky;top:14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);box-shadow:var(--shadow);min-width:0}
+.rail>summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--accent);padding:8px 9px;list-style:none}
+.rail>summary::-webkit-details-marker{display:none}
+.rail>summary::after{content:" ▾";font-size:11px}
+.rail:not([open])>summary::after{content:" ▸"}
+.rail-body{max-height:68vh;overflow:auto;overscroll-behavior:contain;padding:0 7px 7px}
+.rail a,.rail button.chapter-choice{display:block;width:100%;text-align:left;border:0;border-radius:4px;padding:4px 5px;font-size:13px;min-height:33px;background:transparent;text-decoration:none}
+.rail a:hover,.rail button.chapter-choice:hover,.rail label:hover{background:var(--soft)}
+.rail [aria-current=true],.rail button[aria-pressed=true]{background:var(--accent)!important;color:white}
+.rail label{display:flex;align-items:flex-start;gap:5px;font-size:13px;line-height:1.45;padding:5px 2px;border-radius:4px;cursor:pointer}
+.rail label input{margin:0;align-self:center}
+.rail-buttons{display:flex;gap:5px;margin:0 0 5px}
+.rail-buttons button{font-size:12px;min-height:30px;padding:2px 6px}
+.q{background:var(--paper);border:1px solid var(--line);margin:12px 0;border-radius:8px;padding:14px 16px;scroll-margin-top:72px}
+.q.done{border-left:3px solid #66998b}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;flex-wrap:wrap;margin:0 0 8px}
+.head h2{font-size:16px;line-height:1.5;margin:0}
+.head label{display:inline-flex;gap:4px;align-items:center;color:var(--muted);font-size:13px}
+.badge{margin-left:6px;background:var(--soft);border-radius:4px;padding:1px 5px;color:var(--accent);font-size:12px;white-space:nowrap}
+.qsource{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 7px}
+.qsource .note{color:var(--warm);font-weight:700}
+.stem{font-size:17px;font-weight:650}
+.options{margin:6px 0 10px;padding-left:28px}
+.options li{padding-left:2px;margin:3px 0}
+.paper-quiz{display:block;background:white;border:0;padding:0;margin:6px 0;max-width:100%;text-align:left;cursor:zoom-in}
+.paper-quiz img{display:block;max-width:100%;width:auto;max-height:none;height:auto;object-fit:contain}
+.paper-quiz:hover{background:white}
+.answer{background:var(--answer);border:1px solid #ccded6;border-radius:5px;margin-top:11px;padding:5px 9px;color:#203d36}
+.answer summary{font-weight:700;cursor:pointer;color:#205647}
+.answer p{margin:5px 0}
+.pages{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.empty{padding:16px;background:white;border:1px dashed var(--line);border-radius:5px}
+dialog{border:1px solid var(--line);border-radius:8px;padding:0;max-width:95vw;max-height:92vh;color:var(--ink);background:#fff}
+dialog::backdrop{background:#132a38a9}
+.dialog-actions{position:sticky;top:0;display:flex;gap:7px;justify-content:flex-end;background:white;border-bottom:1px solid var(--line);padding:5px}
+.dialog-image{overflow:auto;max-width:90vw;max-height:82vh;padding:7px}
+.dialog-image img{display:block;max-width:none}
+.sources-note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.course-material{border:1px solid var(--line);background:#f7fafb;border-radius:5px;padding:4px 8px;margin:8px 0;color:var(--ink)}
+.course-material summary{cursor:pointer;color:var(--accent);font-weight:650;font-size:14px}
+.course-pages{margin:5px 0;max-height:580px;overflow:auto;overscroll-behavior:contain}
+.course-page{border-top:1px solid var(--line);padding:5px}
+.course-page h4{font-size:13px;color:var(--accent);margin:2px 0}
+.course-page p{font-size:14px;white-space:pre-line;margin:3px 0}
+.course-origin{font-size:14px}
+.coverage{margin-bottom:13px}
+.coverage table{border-collapse:collapse;width:100%;text-align:left;font-size:13px;overflow-wrap:anywhere}
+.coverage th,.coverage td{border:1px solid var(--line);padding:5px;line-height:1.6}
+.coverage td:nth-child(2),.coverage td:nth-child(3){text-align:center}
+.coverage td a{white-space:nowrap;margin-right:6px}
+.topic-links{margin-top:7px}
+.components{margin:4px 0 5px;padding-left:22px}
+@media(max-width:1000px){.layout.bank{grid-template-columns:minmax(0,1fr) 148px}.bank .topics-rail{grid-column:2;grid-row:2;top:335px}.bank main{grid-row:1 / span 2}.bank .chapters-rail .rail-body{max-height:260px}.bank .topics-rail .rail-body{max-height:40vh}}
+@media(max-width:660px){.layout,.layout.bank{display:flex;flex-direction:column;gap:7px;padding:12px 9px 30px}.layout main{width:100%;order:3}.layout .rail{position:static;width:100%}.rail-body,.bank .chapters-rail .rail-body,.bank .topics-rail .rail-body{max-height:31vh}.index{grid-template-columns:repeat(2,minmax(0,1fr))}.chapter{padding:12px}.controls{position:static}.row .code{display:none}.row .stars{font-size:11px}.row h3{font-size:16px}.q{padding:11px}.paper-quiz img{max-height:none}h2{font-size:20px}}
+@media print{body{background:white}.layout,.layout.bank{display:block;max-width:none;margin:0;padding:0}.rail,.controls,.pages,.toplinks,.jump,.paper-quiz .detail,.status{display:none}.chapter,.q{border:0;margin:0;padding:8px 0}.chapter+ .chapter{break-before:page}.item,.q{break-inside:avoid}.q .paper-quiz img{max-height:350px;width:auto}.done{opacity:1}}
+
+</style><meta name="theme-color" content="#fbfbf8"><script src="/preferences.js"></script><link rel="icon" href="app-icon-192.png"><link rel="stylesheet" href="mobile.css"><script src="mobile.js"></script><link rel="stylesheet" href="/courses.css"><script defer src="/swipe.js"></script><link rel="stylesheet" href="/desktop/desktop.css"><link rel="stylesheet" href="/desktop/course.css"><script defer src="/desktop/desktop-ui.js"></script><script defer src="/desktop/course.js"></script><link rel="stylesheet" href="/sync.css">
+  <script src="/progress.js"></script><script defer src="/sync.js?v=3.1.9"></script>
+</head><body data-screen="checklist"><header class="app-bar"><div class="app-bar-inner"><a class="app-mark course-switch" href="/checklist.html" aria-label="切换学科，当前学科医学心理学"><img src="/physiology/app-icon-192.png" width="28" height="28" alt="">医学心理学</a><div class="rail-dock" aria-label="随身导航"></div></div></header><div class="layout"><main><header class="page"><h1>医学心理学复习清单</h1><p>11 章 · 77 个知识点 · 8 份课件和雨课堂作业已纳入</p><div class="toplinks"><a href="bank.html">打开医学心理学题库 →</a><a href="bank.html?source=雨课堂自主学习作业">练习雨课堂作业 →</a><span class="detail">★★★ 重点辨析　★★ 复习巩固</span></div></header><nav class="index" aria-label="章节索引"><a href="#c01">01　绪论</a><a href="#c02">02　主要理论流派</a><a href="#c03">03　心理学基础</a><a href="#c04">04　心理发展与心理健康</a><a href="#c05">05　心理应激</a><a href="#c06">06　心身疾病</a><a href="#c07">07　异常心理</a><a href="#c08">08　心理评估</a><a href="#c09">09　心理干预</a><a href="#c10">10　病人心理</a><a href="#c11">11　医患关系与医患沟通</a></nav><details class="course-material coverage"><summary>查看课件覆盖索引</summary><p>页码按各课件内实际顺序。教学页包括概念、案例、题目及图示。其余是封面、目录、学习目标或课堂安排。</p><table><thead><tr><th>课件</th><th>总页数</th><th>教学页</th><th>知识点</th></tr></thead><tbody><tr><th scope="row">医学心理学概论（2026秋）</th><td>15</td><td>12</td><td><a href="#k01d">01D</a> <a href="#k01a">01A</a> <a href="#k01b">01B</a> <a href="#k01e">01E</a> </td></tr><tr><th scope="row">心理学基础·认知过程（2026秋）</th><td>54</td><td>50</td><td><a href="#k03h">03H</a> <a href="#k03a">03A</a> <a href="#k03i">03I</a> <a href="#k03b">03B</a> <a href="#k03c">03C</a> <a href="#k03j">03J</a> <a href="#k03k">03K</a> </td></tr><tr><th scope="row">心理学基础·情绪（2026秋）</th><td>28</td><td>26</td><td><a href="#k03d">03D</a> <a href="#k03l">03L</a> <a href="#k03m">03M</a> </td></tr><tr><th scope="row">心理学基础·人格（2026秋）</th><td>29</td><td>27</td><td><a href="#k03n">03N</a> <a href="#k03f">03F</a> <a href="#k03o">03O</a> <a href="#k03g">03G</a> <a href="#k03p">03P</a> </td></tr><tr><th scope="row">心理应激（刘欢欢，第8版课件）</th><td>57</td><td>45</td><td><a href="#k05d">05D</a> <a href="#k05a">05A</a> <a href="#k05e">05E</a> <a href="#k05f">05F</a> <a href="#k05b">05B</a> <a href="#k05g">05G</a> <a href="#k05c">05C</a> <a href="#k05h">05H</a> </td></tr><tr><th scope="row">心身疾病（刘欢欢，第8版课件）</th><td>34</td><td>25</td><td><a href="#k06a">06A</a> <a href="#k06b">06B</a> <a href="#k06d">06D</a> <a href="#k06e">06E</a> <a href="#k06f">06F</a> <a href="#k06g">06G</a> <a href="#k06c">06C</a> </td></tr><tr><th scope="row">心理评估1·概述（肖蓉）</th><td>26</td><td>20</td><td><a href="#k08a">08A</a> <a href="#k08e">08E</a> <a href="#k08f">08F</a> <a href="#k08g">08G</a> <a href="#k08h">08H</a> </td></tr><tr><th scope="row">心理评估2·智力测验（肖蓉）</th><td>27</td><td>25</td><td><a href="#k08b">08B</a> <a href="#k08i">08I</a> <a href="#k08j">08J</a> <a href="#k08k">08K</a> <a href="#k08l">08L</a> </td></tr><tr><th scope="row"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂）</a></th><td>8</td><td>7</td><td><a href="#k08c">08C</a> <a href="#k08l">08L</a> <a href="#k08d">08D</a> <a href="#k08h">08H</a> <a href="#k10b">10B</a> <a href="#k11a">11A</a> <a href="#k11b">11B</a> </td></tr></tbody></table></details><div class="controls"><input id="search" type="search" aria-label="搜索知识点" placeholder="搜索概念、机制、例子"><label>重点<select id="level"><option value="">全部</option><option value="3">★★★</option><option value="2">★★</option></select></label><label><input id="pending" type="checkbox">仅显示未掌握</label><button id="clear" type="button">清除筛选</button></div><p id="status" class="status" role="status"></p><p id="nothing" class="empty" hidden>没有符合条件的知识点。</p><section class="chapter" id="c01"><h2>01　绪论</h2><article class="item" id="k01a" data-stars="3"><div class="row"><input data-topic="k01a" type="checkbox" aria-label="标记已掌握：学科定义、六项研究范围与三种性质"><span class="code">01A</span><h3>学科定义、六项研究范围与三种性质</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=01a" aria-label="学科定义、六项研究范围与三种性质的练习题">练习 2 题 ↗</a></div><p>医学心理学把心理学理论和技术用于医学，研究心理、社会因素在人类健康、疾病及其相互转化中的作用和规律，并解决预防、诊疗和康复中的心理行为问题。</p><p>六项研究范围依次是①心理行为的生物学、社会学基础及健康意义，②心身相互作用及其机制，③心理社会因素在疾病过程中的作用规律，④疾病各阶段的心理和行为表现及变化，⑤医患关系特点及改善途径，⑥心理学原理和技术在健康促进与疾病防治中的应用。</p><p>作为交叉学科，它融合医学和心理学。作为基础学科，它解释信念、情绪和行为怎样经神经、内分泌或免疫等环节影响身体。作为应用学科，它指导咨询、心身诊疗、健康教育和改善就医沟通。研究危险因素与研究患者患病后的反应分别看两个因果方向。</p><p>教材补充。临床心理学侧重评估及干预，健康心理学重健康行为与促进，行为医学结合行为科学和生物医学，心身医学关注心理社会因素与躯体疾病的相互作用。</p><div class="detail">复习依据　医学心理学概论（2026秋） 第 5–9 页；《医学心理学》第8版，书页 1–5</div><details class="course-material"><summary>医学心理学概论（2026秋） · 第 5–9 页</summary><div class="course-pages"><div class="course-page" id="src-intro-5"><h4>第 5 页</h4><p>一、医学心理学的概念
+医学心理学（medical psychology）是医学和心理学相结合的学科，它是将心理学的理论和技术应用于医学领域，研究心理社会因素在人类健康和疾病及其相互转化过程中的作用及规律，解决健康和疾病相关的心理行为问题的一门科学。
+＃交叉「基因」：医学与心理学的融合
+＃核心是心理社会因素的作用规律
+＃应用导向：理论在临床的实践
+＃实践落脚点：解决临床心理行为问题</p></div><div class="course-page" id="src-intro-6"><h4>第 6 页</h4><p>二、医学心理学的研究范围
+研究心理或行为的生物学和社会学基础及其在健康和疾病中的意义。
+研究心身相互作用关系及其机制。
+＃研究生物学和社会学基础
+生物学根源：先天的基石
+从基因多态性、脑结构差异到神经递质水平，揭示行为的生理基础。这些先天因素决定了个体对压力、情绪的敏感度，是理解“人为何如此”的底层密码。
+社会学塑造：后天的烙印
+家庭教养方式、文化背景与社会阶层共同塑造认知模式。例如，不同性别与教育背景的群体，在面对癌症等重大疾病时，其心理调适与应对策略呈现显著的社会差异性。
+＃ 探索心身相互作用的核心机制
+心影响身：情绪驱动生理
+心理应激激活HPA轴，导致皮质醇升高，长期可抑制免疫功能，增加感染风险。这解释了为何焦虑、抑郁等情绪问题常伴随躯体不适。
+身影响心：生理重塑情绪
+躯体状态直接调控心理。如甲状腺功能减退会导致代谢减慢，引发情绪低落、乏力与认知迟钝，体现了生理对心理的直接影响。</p></div><div class="course-page" id="src-intro-7"><h4>第 7 页</h4><p>二、医学心理学的研究范围
+研究心理社会因素在疾病过程中的作用规律。
+研究各种疾病过程中的心理和行为特征及变化规律。
+探究心理变量在疾病发生、发展及结局全过程中的作用机制，揭示其何时介入、如何影响及影响程度。
+A型行为与冠心病
+「敌意」成分是独立危险因素，效应量相当于高血压和高胆固醇，显著增加患病风险。
+社会支持缺乏的风险
+缺乏社会支持使死亡风险增加约30%，效应量堪比吸烟和肥胖，是重要的健康保护因子。
+聚焦患病个体的心理演变与行为适应，分析不同病症引发的典型心理反应与行为模式改变。
+慢性病：治疗倦怠
+长期治疗带来的疲惫感与无力感，表现为依从性下降、情绪低落，是影响康复的重要心理障碍。
+癌症：心理五阶段模型
+经历「否认-愤怒-讨价还价-抑郁-接受」的情绪演变，是患者心理调适的典型路径。
+慢性疼痛：灾难化思维
+对疼痛的过度消极评估会放大30%-50%的痛感，形成「疼痛-焦虑-更痛」的恶性循环。
+＃宏观视角
+＃微观视角</p></div><div class="course-page" id="src-intro-8"><h4>第 8 页</h4><p>二、医学心理学的研究范围
+研究如何将心理学原理及技术应用于人类的健康促进及疾病防治。
+研究医疗过程中医患关系的特征及增进医患关系的途径和方法。
+特征：信息不对称与认知差
+医疗知识壁垒造成双方认知失衡，需通过有效沟通、主动倾听与信息透明化来打破隔阂，重建信任。
+途径：打破壁垒与共情沟通
+科普知识，耐心平等沟通，关注患者的情绪负荷。
+动机性访谈
+激发改变动机，化解抵触。
+针对慢病管理、成瘾行为，通过引导式提问增强患者改变的内在动力，而非强制说教。
+认知行为技术
+重构认知，阻断恶性循环。
+识别并修正负面自动化思维，有效改善焦虑、抑郁及躯体化症状，是心身疾病的核心疗法。
+正念减压 (MBSR)
+通过觉察当下缓解压力，改善睡眠质量与疼痛感知，提升患者的心理韧性，辅助疾病康复。
+危机干预技术
+针对突发重大疾病、创伤或自杀风险，进行快速心理介入，稳定情绪状态，预防极端事件。
+＃心理技术：临床干预的“工具箱”
+＃医患关系：从特征洞察到深度联结
+六条从「底层基础→机制探索→临床规律→疾病画像→医患互动→技术落地」，是一条完整的从理论到临床运用的转化链条。</p></div><div class="course-page" id="src-intro-9"><h4>第 9 页</h4><p>三、医学心理学的学科性质
+属性
+含义
+通俗理解
+交叉学科
+融合基础医学、临床医学、心理学
+&quot;医学+心理学&quot;的混血儿
+＃基础学科
+揭示心身中介机制
+研究&quot;情绪怎么伤身体&quot;
+＃应用学科
+心理咨询、心身诊疗、健康教育
+心理学科知识服务于临床治疗</p></div></div></details></article><article class="item" id="k01b" data-stars="3"><div class="row"><input data-topic="k01b" type="checkbox" aria-label="标记已掌握：医学模式的概念、演变与转变原因"><span class="code">01B</span><h3>医学模式的概念、演变与转变原因</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=01b" aria-label="医学模式的概念、演变与转变原因的练习题">练习 4 题 ↗</a></div><p>医学模式是医学对健康和疾病总体的认识，包括健康观和疾病观，影响提问、诊断、防治、资源分配以及最终结果。同一症状的处理可同时纳入病原、主观体验、用药行为、家庭及工作处境。</p><p>课件按四型回顾：神灵主义以神灵或邪祟解释疾病，常用祭祀、巫术和祈祷；自然哲学用自然秩序或整体平衡理解健康，如中国阴阳五行和体液平衡观；生物医学以解剖、细胞病理和微生物等为基础，在控制传染病上成效突出；生物－心理－社会医学把三个层级的相互作用纳入医学实践。恩格尔于1977年提出此框架。</p><p>转变原因按课件五项记忆：疾病谱转向慢性非传染性疾病；生活方式和心理社会因素影响病程；社会节奏加快、适应压力增加；行为与心理干预证据积累；人们的需求扩展到心身协调、社会功能和生活质量。课件引用的“约四分之三”是用于说明疾病谱变化的背景数字。</p><p>教材补充。WHO健康观包括身体、心理与社会方面的良好状态。慢病随访除了治疗病变，也可评估照护负担、情绪、依从和服务可及性。</p><div class="detail">复习依据　医学心理学概论（2026秋） 第 10–13 页；《医学心理学》第8版，书页 5–8</div><details class="course-material"><summary>医学心理学概论（2026秋） · 第 10–13 页</summary><div class="course-pages"><div class="course-page" id="src-intro-10"><h4>第 10 页</h4><p>四、医学模式的概念
+医学模式（medical model）：指人们对健康和疾病总体的认识和本质的概括，是医学的主导思想，包括疾病观、健康观等，其影响医学工作的思维及行为方式，使之带有一定倾向性，也影响医学工作的结果。
+看到：病毒入侵上呼吸道→炎症反应→用抗病毒药。聚焦病原体与器官层面的生理病理改变。
+还看到：他刚经历离婚、连续失眠一周、免疫力下降，病毒才趁虚而入。兼顾心理与社会因素。
+生物医学模式
+BIOMEDICAL
+生物-心理-社会医学模式
+BIOSPSYCHOSOCIAL</p></div><div class="course-page" id="src-intro-11"><h4>第 11 页</h4><p>医学模式的历史演变
+神灵主义医学模式
+自然哲学医学模式
+生物医学模式
+生物-心理-社会医学模式
+古代认知阶段
+神灵主义模式
+核心特征：将疾病视为神灵惩罚或恶灵附体，治疗依赖祭祀、巫术与祈祷。现代启示：看似迷信的仪式实则利用了强大的心理暗示，通过群体信仰激活大脑内啡肽系统，产生真实的镇痛与安慰剂效应，是心理疗愈的原始形态。
+自然哲学模式
+核心突破：用自然因素解释疾病，如中医的“阴阳五行”与古希腊的“四体液说”。深远意义：确立了“身心一体”的整体观，打破了纯生物视角的局限，成为现代“生物-心理-社会”医学模式的思想源头。</p></div><div class="course-page" id="src-intro-12"><h4>第 12 页</h4><p>医学模式的历史演变
+神灵主义医学模式
+自然哲学医学模式
+生物医学模式
+生物-心理-社会医学模式
+近现代科学阶段
+技术突破与局限
+以微生物学和细胞病理学为基础，认为疾病是细胞或分子层面的异常，在对抗传染病方面取得巨大成就，但忽视了心理社会因素对健康的影响。
+从“治病”到“治人”
+由恩格尔（Engel）于1977年提出，认为健康和疾病是生物、心理、社会因素综合作用的结果，是当前最具影响力的医学思想框架，强调全人关怀。即健康疾病由生物×心理×社会三因素共同决定。</p></div><div class="course-page" id="src-intro-13"><h4>第 13 页</h4><p>六、医学模式转变的原因
+序号
+原因
+支撑数据/说明
+疾病谱变化
+WHO数据：全球约3/4的死亡由非传染性疾病造成（心血管病、癌症、糖尿病等）。
+心理社会因素致病
+吸烟、酗酒、久坐、网络成瘾等生活方式相关疾病激增。
+社会节奏加快
+竞争加剧、应激与压力更大，心理适应成为现代人核心课题。
+心理治疗证据积累
+行为疗法、正念疗法、积极心理疗法等疗效获大量实证支持。
+患者需求升级
+从&quot;身体无病&quot;到&quot;心身舒适协调&quot;的健康观念转变。</p></div></div></details></article><article class="item" id="k01c" data-stars="2"><div class="row"><input data-topic="k01c" type="checkbox" aria-label="标记已掌握：研究设计、测量与研究伦理"><span class="code">01C</span><h3>研究设计、测量与研究伦理</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=01c" aria-label="研究设计、测量与研究伦理的练习题">练习 2 题 ↗</a></div><p>自然观察记录自然条件下的行为，访谈和问卷收集自陈或他评资料，个案研究深入追踪有代表性的对象，实验法操纵自变量、控制混杂并测量因变量。横断面研究比较同一时点不同人群，纵向研究追踪时间变化。</p><p>相关关系只能说明变量共同变化。检验因果时，要检查时间先后、对照、随机分配与其他解释。心理研究应明确操作性定义、纳入条件、指标与分析方法，兼顾结果可靠性和适用人群。</p><p>涉及患者资料或干预，要遵守知情同意、隐私保护、风险最小化和自主退出等原则。</p><div class="detail">复习依据　《医学心理学》第8版，书页 9–15</div></article><article class="item" id="k01d" data-stars="3"><div class="row"><input data-topic="k01d" type="checkbox" aria-label="标记已掌握：绪论导入病例的三层分析"><span class="code">01D</span><h3>绪论导入病例的三层分析</h3><span class="stars">★★★</span></div><p>消防员重伤后当时报告不疼，另一人轻伤清创时晕厥。疼痛是感觉与认知、注意及情绪共同参与的体验。救援任务占据注意、急性应激和损伤解释可改变当时痛觉，焦点集中于威胁和灾难化评价可放大痛苦。主诉痛感和损伤程度可以不一致，伤情仍须评估。</p><p>课件以两名同分期胃癌且采用相近治疗的人作对照，比较疾病信念、医患信任、治疗配合、社会支持、生活质量和病程。分析应写出心理及社会因素可能经治疗行为和应对影响功能的路径。个案对比提供假设，无法单独确定结局差异的病因。</p><p>导入同时串联患者心理、应激反应、心身关系、医患参与和心理干预。读病例时可先圈出生理损伤或疾病，再写心理加工和社会情境，最后写彼此如何相互影响。</p><div class="detail">复习依据　医学心理学概论（2026秋） 第 2–3 页；《医学心理学》第8版，书页 1–8</div><details class="course-material"><summary>医学心理学概论（2026秋） · 第 2–3 页</summary><div class="course-pages"><div class="course-page" id="src-intro-2"><h4>第 2 页</h4><p>案例一：火场里的&quot;不疼&quot;消防员——痛还是不痛？
+（1）某消防员救助工作中右小腿被钢筋贯穿，全程未喊疼，说&quot;先管群众，我没事&quot;。
+（2）急诊，一市民切伤手（2cm），清创时晕厥。
+案例
+重伤 vs 轻伤
+概念一：感知觉——痛觉是大脑的主观建构。
+概念二：注意力——如聚光灯：注意偏向（激活）
+概念三：认知评估（思维）——大脑评估事件危险等级。灾难化思维越强的人，疼痛评分越高，对疼痛越敏感。
+概念四：心理应激——应激状态肾上腺素与内啡肽大量释放，激活脑干下行抑制通路，从脑干向脊髓发信号，&quot;暂时关掉&quot;痛觉上传。
+相关心理学知识
+疼痛图示强调急救任务的注意优先和中枢下行疼痛调节可能改变当时报告的疼痛程度。</p></div><div class="course-page" id="src-intro-3"><h4>第 3 页</h4><p>案例二：癌症病房的两种人生
+老周与老李同为Ⅲ期胃癌，相同手术与化疗方案。
+老周：心态积极，信任医生，配合治疗，获取社会支持。18个月后无瘤生存、生活质量良好。
+老李：焦虑病情，质疑治疗方案，拒心理干预，未有良好社会支持。8个月后因恶病质合并肺部感染使病情严重。
+案例
+案例现象
+概念一：心身疾病——心理社会因素参与疾病的发生发展。
+概念二：病人心理、医患关系——积极沟通可提升依从性。
+概念三：心理测量——评估量表让&quot;看不见的心理&quot;可测量。
+概念四：心理咨询（干预）——改善认知应对方式。
+相关心理学知识</p></div></div></details></article><article class="item" id="k01e" data-stars="3"><div class="row"><input data-topic="k01e" type="checkbox" aria-label="标记已掌握：医学心理学对健康与疾病的四点认识"><span class="code">01E</span><h3>医学心理学对健康与疾病的四点认识</h3><span class="stars">★★★</span></div><p>人是完整的系统，器官、心理活动和社会功能有联系。人同时有生理和心理活动，身体状况影响情绪和行为，心理变化也能通过行为或生理通路影响身体。</p><p>人持续与自然及社会环境发生互动。环境中的资源、风险、规范、支持都会改变健康，个体也可以主动改变环境。</p><p>心理因素具有能动调节作用。个体会依据目标、经验与资源来感知变化、解释压力、选择应对和重建平衡。将心身联系写成双向过程，能兼顾整体性和患者的主动性。</p><div class="detail">复习依据　医学心理学概论（2026秋） 第 14 页；《医学心理学》第8版，书页 7–8</div><details class="course-material"><summary>医学心理学概论（2026秋） · 第 14 页</summary><div class="course-pages"><div class="course-page" id="src-intro-14"><h4>第 14 页</h4><p>七、医学心理学对疾病与健康的思考
+人与环境是密切联系的，人不断地与自然环境和社会环境进行互动与交换，环境对人的生存与发展具有重要影响。
+人与环境是密切联系的
+人同时有生理活动和心理活动，两者相互影响，共同决定了人的健康、行为与体验，不能将二者割裂看待。
+人同时有生理活动和心理活动
+人是一个完整的系统，这意味着人的各个部分（如生理、心理）并非孤立存在，而是相互关联、协同工作，构成一个有机的整体。
+人是一个完整的系统
+心理因素在人类调节和适应内外环境变化中起着核心作用，它影响着个体如何感知、应对压力以及维持内外平衡。
+心理因素在人类调节和适应内外环境活动中的能动作用
+生态层级图连接基因、细胞、器官等生理层，认知、感受和行为等心理层，以及家庭、文化、社会和自然环境。</p></div></div></details></article></section><section class="chapter" id="c02"><h2>02　主要理论流派</h2><article class="item" id="k02a" data-stars="3"><div class="row"><input data-topic="k02a" type="checkbox" aria-label="标记已掌握：精神分析的意识层次与人格结构"><span class="code">02A</span><h3>精神分析的意识层次与人格结构</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=02a" aria-label="精神分析的意识层次与人格结构的练习题">练习 8 题 ↗</a></div><p>地形学模型分意识、前意识和无意识，依据内容能否被当下觉察与提取。人格结构模型中的本我按快乐原则寻求即时满足，自我按现实原则协调冲动、道德要求和环境，超我内化社会规范与理想。两套模型分别描写可觉察性和心理功能。</p><p>弗洛伊德的性心理发展依次为口欲期、肛欲期、俄狄浦斯期、潜伏期和生殖期；固着指理论上心理发展较持久地停留在某阶段的处理方式。可将这些观点理解为经典精神分析对早期经历、持续冲突和症状的解释框架。</p><p>现代心理动力学关心自我功能、早期关系和依恋，有些取向借助治疗关系理解反复出现的人际模式。</p><div class="detail">复习依据　《医学心理学》第8版，书页 16–20</div></article><article class="item" id="k02b" data-stars="3"><div class="row"><input data-topic="k02b" type="checkbox" aria-label="标记已掌握：经典条件作用、操作性条件作用与观察学习"><span class="code">02B</span><h3>经典条件作用、操作性条件作用与观察学习</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=02b" aria-label="经典条件作用、操作性条件作用与观察学习的练习题">练习 7 题 ↗</a></div><p>经典条件作用的线索是刺激与刺激的配对：中性刺激反复与无条件刺激相伴后，可单独诱发条件反应。实验中食物最初引起唾液分泌，铃声在配对后获得引发唾液分泌的能力。泛化是类似刺激也能引发反应，分化是区分刺激，消退是条件刺激反复单独出现后反应逐渐减弱。</p><p>操作性条件作用以行为后果改变后续发生频率。强化让行为增加，惩罚让行为减少。正、负分别指加入和移除刺激。回避让焦虑暂时下降，继而使回避增多，是负强化。</p><p>班杜拉的观察学习可以通过观察典范及行为后果建立新行为。注意、保持、动作再现和动机影响模仿；自我效能是个体对自己能否完成特定行动的判断。</p><div class="detail">复习依据　《医学心理学》第8版，书页 21–24</div></article><article class="item" id="k02c" data-stars="3"><div class="row"><input data-topic="k02c" type="checkbox" aria-label="标记已掌握：马斯洛与罗杰斯的人本主义理论"><span class="code">02C</span><h3>马斯洛与罗杰斯的人本主义理论</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=02c" aria-label="马斯洛与罗杰斯的人本主义理论的练习题">练习 4 题 ↗</a></div><p>马斯洛将典型需要从低到高概括为生理、安全、归属和爱、尊重、自我实现。它用于理解当前占优势的需要，现实中多种需要可以并存。自我实现强调发展潜能和实现个人价值。</p><p>罗杰斯区分实际体验与关于“我是谁”的自我概念。只有满足外界要求才被接纳时，个体可能内化价值条件、否认不符合自我概念的体验，造成经验与自我概念不一致。</p><p>真诚、无条件积极关注与共情为来访者理解和整合经验提供关系条件。</p><div class="detail">复习依据　《医学心理学》第8版，书页 24–28</div></article><article class="item" id="k02d" data-stars="2"><div class="row"><input data-topic="k02d" type="checkbox" aria-label="标记已掌握：认知理论与心理生物学理论"><span class="code">02D</span><h3>认知理论与心理生物学理论</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=02d" aria-label="认知理论与心理生物学理论的练习题">练习 1 题 ↗</a></div><p>埃利斯的ABC理论将诱发事件列为A，对事件的信念和评价列为B，情绪或行为后果列为C。同一事件可以因不同解释产生不同后果。典型非理性信念包括绝对化要求、过分概括和糟糕至极。</p><p>贝克用自动思维、认知歪曲和较深层的认知图式解释情绪障碍。抑郁认知三联征为对自我、经验或世界、未来的负性看法。</p><p>心理生物学从遗传、脑结构与功能、神经递质、内分泌等层面解释心理活动，也关注环境和经历对生物系统的影响。</p><div class="detail">复习依据　《医学心理学》第8版，书页 29–34</div></article></section><section class="chapter" id="c03"><h2>03　心理学基础</h2><article class="item" id="k03a" data-stars="3"><div class="row"><input data-topic="k03a" type="checkbox" aria-label="标记已掌握：感觉的类别、阈限及感受性变化"><span class="code">03A</span><h3>感觉的类别、阈限及感受性变化</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=03a" aria-label="感觉的类别、阈限及感受性变化的练习题">练习 6 题 ↗</a></div><p>感觉反映正在作用于感觉器官的对象的个别属性，它提供内外环境信息、保持机体与环境的信息联系，并为高级心理加工提供材料。外部感觉包括视觉、听觉、嗅觉、味觉、皮肤感觉。课件范围为可见光380～780 nm、声波16～20000 Hz，皮肤感觉含触压、温度及痛觉。</p><p>内部感觉包括运动觉或本体觉、平衡觉、内脏觉。闭眼触鼻靠肌肉关节等传来的位置反馈，站立和头位加速的感知依赖前庭系统，饥饿、恶心等来自机体内部。课件以闭眼平衡变差、嗅觉变化和光刺激作为临床联想。</p><p>感受性以阈限衡量，阈限越低通常越敏感。绝对阈限是约半数试次刚能察觉的最低刺激强度，差别阈限是约半数试次刚能辨别的最小差量。适应是持续刺激使敏感性改变，如久闻气味后变弱、明暗转换后视觉逐步调整。</p><p>对比分同时和继时。后像是刺激停止后仍留存的感觉，正后像与原性质相同，负后像性质相反。联觉是一种感觉引起另一感觉。1954年感觉剥夺课堂例用遮光、降噪、限制触觉等说明刺激过少会影响思考、知觉与心理功能，刺激过载同样可能使加工困难。</p><p>教材补充。某感觉受损后，其他感官经使用和训练可部分补偿。联觉涉及一种感觉伴随另一感官样体验。</p><div class="detail">复习依据　心理学基础·认知过程（2026秋） 第 7–15、54 页；《医学心理学》第8版，书页 35–38</div><details class="course-material"><summary>心理学基础·认知过程（2026秋） · 第 7–15、54 页</summary><div class="course-pages"><div class="course-page" id="src-cog-7"><h4>第 7 页</h4><p>一、感觉（sensation）
+感觉是人脑对直接作用与感觉器官的客观事物的个别属性的反映 。
+二、感觉的作用
+提供机体内外环境的信息；
+保证机体与环境的信息平衡；
+是一切较高级较复杂的心理现象的基础。</p></div><div class="course-page" id="src-cog-8"><h4>第 8 页</h4><p>三、感觉的种类
+示意图区分外部感觉与内部感觉；同组第9至10页说明各通道和例子。</p></div><div class="course-page" id="src-cog-9"><h4>第 9 页</h4><p>三、感觉的种类
+视觉/听觉
+视觉适宜的波长为380～780nm的可见光波，是获取信息的主要渠道（占80%）；
+听觉的适宜刺激是声波（16～20000赫），是社交与感知的关键。老人听力衰退易被误判为“痴呆”，需优先排查。
+季节性情感障碍(SAD)的光疗干预
+嗅觉/味觉
+嗅觉-有气味的气体作用于嗅细胞。直接连接大脑边缘系统，关联记忆与情绪；基本味觉只有四种——酸、甜、苦、咸，其他味道都是混合出来的。味觉的适宜刺激是溶于水的化学物质。
+芳香疗法：利用嗅觉调节情绪与压力
+肤觉
+肤觉包含触觉、冷觉、温觉和痛觉。皮肤感受器在皮肤上呈点状分布：触点、冷点、温点和痛点。
+皮肤感受器分布：痛点密度远超其他
+——外部感觉</p></div><div class="course-page" id="src-cog-10"><h4>第 10 页</h4><p>三、感觉的种类
+运动觉 | 本体觉
+感知身体部位的位置、运动方向及肌肉紧张度• 感受器分布于肌肉、肌腱、韧带及关节处• 典型场景：闭眼能精准摸到鼻尖，依赖本体觉反馈。
+临床提示： 脊髓后索病变会导致本体觉丧失，引发“感觉性共济失调”，患者行走时如踩棉花，闭目后站立不稳。
+平衡觉 | 静觉
+感知身体的平衡状态与空间方位变化• 核心感受器位于内耳的前庭器官与半规管• 常见反应：晕车、晕船及过山车眩晕均源于前庭受刺激。
+临床提示： 闭目难立征（Romberg征）阳性，常提示深感觉障碍或前庭功能异常，是神经内科查体的重要指标。
+内脏觉 | 机体觉
+监控内脏器官状态：饥饿、饱胀、疼痛等• 特点：定位模糊，且极易受情绪心理因素影响• 身心联动：紧张焦虑时出现腹痛、恶心等躯体反应。
+临床提示： 功能性胃肠病常伴随“内脏高敏感”，即对正常生理刺激产生过度疼痛反应，与内脏觉调节异常密切相关。
+——内部感觉</p></div><div class="course-page" id="src-cog-11"><h4>第 11 页</h4><p>四、感觉的特征
+（一）感受性和感觉阈限
+感受性是指感觉器官对适宜刺激的感觉能力。感受性的大小用感觉阈限来度量。
+感觉阈限是人感到某个刺激存在或刺激的变化的强度或强度所需要的量的临界值（即在半数测试中能够觉察到的刺激的最低强度水平），分绝对感觉阈限和差别感觉阈限。
+图示区分绝对和差别两组阈限及感受性。同一条件下阈限越低，敏感性越高。</p></div><div class="course-page" id="src-cog-12"><h4>第 12 页</h4><p>（二）感觉的适应
+由于刺激物对同一感受器的持续作用，从而引起感受性改变的现象称为适应。
+嗅觉适应：入芝兰之室
+长时间处于某种气味环境中，嗅觉感受性会迅速下降，正所谓“久而不闻其香”，这是嗅觉的快速适应现象。
+视觉适应：明暗转换
+从亮处到暗处（暗适应）感受性显著提高；从暗处到亮处（明适应）感受性下降，帮助眼睛快速适应光线变化。
+特殊情况：痛觉难适应
+痛觉是身体的重要警报信号，为了保护机体免受伤害，它通常很难产生适应，始终保持敏锐的感知。
+强刺激持续作用 → 感受性降低
+这是一种自我保护机制，能有效避免感官因过度刺激而受损，如身处嘈杂环境中听觉敏感度的下降。
+弱刺激持续作用 → 感受性增强
+帮助我们捕捉环境中微弱的信息，提升感知灵敏度，例如在安静的夜晚能听到更细微的声音。</p></div><div class="course-page" id="src-cog-13"><h4>第 13 页</h4><p>（三）感觉对比（相互作用）
+同一感受器同时接受两种不同刺激的作用而产生的对比称为同时对比。
+对比的形式：同时对比和继时对比。</p></div><div class="course-page" id="src-cog-14"><h4>第 14 页</h4><p>（四）感觉后像
+刺激停止作用后，感觉并不立即消失，仍暂留一段时间，叫感觉后像。
+正后像：性质与原感觉的性质相同。
+负后像：性质与原感觉的性质相反。
+正后像保留原刺激的性质。负后像可表现为互补颜色或相反明暗。</p></div><div class="course-page" id="src-cog-15"><h4>第 15 页</h4><p>（五）联觉
+指一种感觉引起另一种感觉的心理现象。属于一种特殊的感觉相互作用。</p></div><div class="course-page" id="src-cog-54"><h4>第 54 页</h4><p>—感觉剥夺实验（1954)
+信息的超载或不足的失衡状态给机体带来负面影响
+丰富的刺激环境是有机体特别是生存与发展的必要条件
+感觉剥夺影响了复杂的思维过程或认识过程
+感觉失衡会使心理机能遭到破坏
+装置图用护目镜、手套、耳机、麦克风及生理记录导线显示实验怎样限制输入并记录反应。</p></div></div></details></article><article class="item" id="k03b" data-stars="3"><div class="row"><input data-topic="k03b" type="checkbox" aria-label="标记已掌握：记忆的类别、加工阶段与遗忘"><span class="code">03B</span><h3>记忆的类别、加工阶段与遗忘</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=03b" aria-label="记忆的类别、加工阶段与遗忘的练习题">练习 6 题 ↗</a></div><p>记忆是在头脑中积累与保存经验，信息加工上分编码、储存、提取。按材料分形象、逻辑或语义、情绪及运动或操作记忆。自传性事件有具体时空，属情景记忆；一般事实与概念属语义记忆。</p><p>课件把加工时间分为三个阶段。感觉记忆保留鲜明感觉痕迹，图像约0.25～1秒、声象约1～4秒。短时记忆约5～20秒、通常不超过1分钟，经典容量为7±2组块，可通过组块化与复述改善保持。长时记忆储存较久、容量很大，新材料可经加工和既有知识的联系进入长时系统。</p><p>识记是获取并编码，可分有意与无意、机械与意义识记。保持是储存及巩固。再认依赖原事物或线索再现，再现或回忆是在原事物缺席时提取。遗忘可暂时也可较持久，通常先快后慢，受材料性质与长度、心理状态、学习程度与方法影响。</p><p>前摄抑制是前学干扰后学，倒摄抑制是后学干扰前学。舌尖现象显示能回想语义或首字却一时提不出完整词。睡眠参与巩固，课件以复述、把新知识联系到已有知识及提取线索说明学习效率。</p><div class="detail">复习依据　心理学基础·认知过程（2026秋） 第 25–33、46 页；《医学心理学》第8版，书页 39–42</div><details class="course-material"><summary>心理学基础·认知过程（2026秋） · 第 25–33、46 页</summary><div class="course-pages"><div class="course-page" id="src-cog-25"><h4>第 25 页</h4><p>一、什么是记忆
+记忆是在头脑中积累和保存个体经验的心理过程。从信息加工的观点看，是人脑对外界输入的信息进行编码、存储和提取的过程。</p></div><div class="course-page" id="src-cog-26"><h4>第 26 页</h4><p>二、记忆分类
+（一）记忆的内容分类
+--形象记忆
+--逻辑记忆（语义记忆）
+--情绪记忆
+--运动记忆（操作记忆）</p></div><div class="course-page" id="src-cog-27"><h4>第 27 页</h4><p>（二）记忆加工方式（保持时间长短）分类
+根据信息保持时间的长短，把记忆分为感觉记忆、短时记忆、长时记忆三个阶段 。</p></div><div class="course-page" id="src-cog-28"><h4>第 28 页</h4><p>（1）感觉记忆（瞬间记忆）
+具有鲜明的形象性
+信息保持时间极短
+图像记忆：0.25s—1s
+声象记忆：1—4s
+感觉记忆痕迹容易消退</p></div><div class="course-page" id="src-cog-29"><h4>第 29 页</h4><p>（2）短时记忆（初级记忆）
+信息保持时间很短：5—20s，不超过1分钟。
+记忆容量有限，一般为7±2组块。
+短时记忆的信息通过复述可以转入长时记忆系统
+8 5 1 7 4 9 3
+7 1 8 3 5 4 2 9 1 6 3 4
+T V I B M U S N Y M C A
+TV IBM USN YMCA</p></div><div class="course-page" id="src-cog-30"><h4>第 30 页</h4><p>（3）长时记忆
+长时记忆是在头脑中长期储存的记忆。容量没有限度。长时记忆库里信息越多，新的信息越容易被吸纳。
+信息来源
+对短时记忆的信息的加工
+感觉记忆的信息</p></div><div class="course-page" id="src-cog-31"><h4>第 31 页</h4><p>三、记忆的基本过程
+识记、保持、再认或再现（回忆）
+（一）识记
+通过感知和识别事物，获取信息并加以编码，从而在头脑中形成映像的过程。
+根据识记时有无明确的目的
+——无意识记、有意识记
+根据识记材料是否有意义
+——意义识记、机械识记</p></div><div class="course-page" id="src-cog-32"><h4>第 32 页</h4><p>（二）保持
+保持：是已识记的信息在头脑中储存与巩固的过程，为再认和回忆提供基础。
+（三）再认或回忆
+再认—指经验过的事物重新出现时能够识别确认的过程。
+回忆—指过去经验的事物不在眼前，能在头脑中重新呈现并加以确认的记忆过程。</p></div><div class="course-page" id="src-cog-33"><h4>第 33 页</h4><p>四、遗忘
+记忆的内容不能保持或提出时有困难称为遗忘。
+——暂时性遗忘、永久性遗忘
+遗忘规律：
+--1．遗忘进程先快后慢；
+--2．遗忘的多少与记忆材料的性质和长度的关系；
+--3．遗忘的多少与个体的心理状态的关系；
+--4．遗忘与个体的学习程度和学习方式的关系。</p></div><div class="course-page" id="src-cog-46"><h4>第 46 页</h4><p>“话到嘴边”现象（Tip-of-the-Tongue）
+睡眠的重要性
+研究发现，睡眠中的慢波阶段对记忆巩固至关重要。医学生熬夜刷题，反而降低记忆效率！建议：学后小睡20分钟，记忆留存率提升40%（Walker, 2024）。
+案例：“你明明知道那个药名，就是说不出来。”
+——这是提取失败，不是存储失败。在高压抢救中，这种现象更常见。
+——建立结构化知识体系（如按药理分类），减少提取路径混乱。
+构建结构化知识体系以减少TOT。结构化的本质是为知识建立清晰、稳定的“索引系统”和“提取路径”，从而在需要时能快速、准确地定位。</p></div></div></details></article><article class="item" id="k03c" data-stars="2"><div class="row"><input data-topic="k03c" type="checkbox" aria-label="标记已掌握：思维方式、方向、创新程度与加工"><span class="code">03C</span><h3>思维方式、方向、创新程度与加工</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=03c" aria-label="思维方式、方向、创新程度与加工的练习题">练习 4 题 ↗</a></div><p>思维是以已有知识作中介，常借助语言，对客观事物作间接、概括的反映。间接性是从线索推断不可直接感知的事实，概括性既概括同类事物的本质特点，也认识事物间规律联系。</p><p>按方式分直观动作、具体形象和抽象逻辑思维。手术操作中随动作调整是动作思维，影像科在脑中重建空间形态是形象思维，按概念和推理诊断是逻辑思维。按方向分辐合或聚合与发散，前者从线索得合适答案，后者追求多种方案，重在流畅性、变通性和独特性。按创新程度分常规和创造，分别用既有程序与重组经验提出新解。</p><p>思维过程包括分析与综合、比较与分类、抽象与概括。把个别症状拆开再构成诊断假设是分析和综合，寻找病例间异同再归类是比较和分类，提取关键共性再推广到同类是抽象和概括。</p><div class="detail">复习依据　心理学基础·认知过程（2026秋） 第 34–36、49–52 页；《医学心理学》第8版，书页 42–43</div><details class="course-material"><summary>心理学基础·认知过程（2026秋） · 第 34–36、49–52 页</summary><div class="course-pages"><div class="course-page" id="src-cog-34"><h4>第 34 页</h4><p>一、什么是思维
+思维是人脑借助于语言而实现，以已有知识为中介，对客观现实间接的、概括的反映。
+二、思维的特性
+概括性
+间接性
+1、对一类事物共同的本质特征概括性的认识。
+2、对事物之间规律性的内在联系的认识。
+借助其他事物为媒介间接地认识事物。</p></div><div class="course-page" id="src-cog-35"><h4>第 35 页</h4><p>三、思维的种类
+根据思维方式分类：
+动作思维\形象思维\逻辑思维
+根据思维的指向性：探索问题答案的方向
+辐合思维\发散思维
+根据是否具备创造性
+常规思维\创造思维</p></div><div class="course-page" id="src-cog-36"><h4>第 36 页</h4><p>四、思维的过程
+＃分析与综合
+分析：将整体拆解为部分，由整到零；综合：将部分整合为整体，由零到整。
+案例：医生拆解“咳嗽、发烧、啰音”等症状（分析），再整合判断出“呼吸道感染”的整体结论（综合）。
+＃比较和分类
+比较：对比事物找出异同点；分类：依据属性将事物归入特定类别。
+案例：对比症状与普通感冒的差异（比较），将其精准归类为“下呼吸道感染”而非普通感冒（分类）。
+＃抽象与概括
+抽象：提取本质属性，剔除非本质干扰；概括：总结共性，形成普遍认知规律。
+案例：忽略年龄衣着等干扰，提取“红、肿、热、痛”为炎症本质（抽象），并总结出炎症的通用判断标准（概括）。</p></div><div class="course-page" id="src-cog-49"><h4>第 49 页</h4><p>直观动作思维（实践思维）
+定义：靠“动手”来思考。3岁前儿童主要靠这个。 成人应用：外科医生做手术、钢琴家弹琴，都是高度自动化的动作思维。游戏治疗的外化使用。 例：台灯不亮，你拍开关、拧灯泡。
+形象思维（表象思维）
+定义：在头脑中“放电影”。例：设计师构思Logo；画家想象事物形象；空椅子技术等。
+抽象思维（逻辑思维）
+定义：用概念、符号、逻辑进行推理。
+例：学统计、写论文、做个案概念化等。
+（一）动作思维、形象思维和抽象思维（根据思维过程凭借心理表征的形式）
+——凭借实际的动作或操作来解决问题。
+——利用具体形象解决问题的思维。
+——以抽象的概念和理论知识来解决问题的思维，也称逻辑思维。</p></div><div class="course-page" id="src-cog-50"><h4>第 50 页</h4><p>发散思维（求异思维）
+特点：追求多种可能答案。
+三大指标：流畅性（数量多）、变通性（维度广）、独特性（想法新）。例：手机的作用；临床价值：看到更多可能性。
+聚合思维（求同思维）
+特点：追求唯一正确答案。
+例：2+2=？；导航软件选路。
+临床应用：用于结构化评估，如WAIS智力测验。
+（二）聚合思维和发散思维（根据思维探索结果的方向性）
+——把解决问题的各种信息聚合起来，寻找一个正确答案。
+——沿着不同的方向思考，重新组织当前的信息和记忆系统中存储的信息，产生新的思想。发散思维具有流畅性、变通性、独特性的特点。</p></div><div class="course-page" id="src-cog-51"><h4>第 51 页</h4><p>（三）常规性思维和创造性思维（根据思维的创新程度）
+——用常规的方法和现成的程序解决问题的思维。
+——重新组织已有的知识经验，提出新的方案或程序，创造出新成果的思维活动。
+常规性思维
+定义：运用已有知识、按现成方案或程序解决问题。按套路办事。
+例：按照食谱做一道家常菜；用CBT模型处理广泛性焦虑。
+创造性思维
+定义：打破常规，创造新方案。
+核心成分：发散思维 + 聚合思维 + 想象（再造、创造）。
+例：废品再造
+临床应用：叙事治疗鼓励来访者重写自己的人生故事；艺术治疗让他们用画笔表达无法言说的痛苦。</p></div><div class="course-page" id="src-cog-52"><h4>第 52 页</h4><p>思维的分类
+01 按思维方式划分
+动作思维
+特点：手脑协同，以实际动作为支柱。
+例：外科医生边手术边调整操作细节。
+形象思维
+特点：借助表象，脑中构建直观图像。
+例：影像科医生从CT影像还原病灶结构。
+逻辑思维
+特点：抽象概括，运用概念与推理。
+例：结合临床数据进行鉴别诊断推理。
+02 按思维指向性划分
+聚合思维 (求同)
+收敛信息，聚焦寻找唯一最优解。
+场景：根据患者症状体征，锁定唯一的诊断结论或用药方案。
+发散思维 (求异)
+辐射探索，产生多种可能性。
+场景：面对疑难杂症，头脑风暴列出所有潜在病因，避免漏诊。
+03 按思维独立程度划分
+常规思维
+遵循固有模式，套用现成方案解决问题。
+应用：采用标准化的CBT模型干预焦虑，或遵循临床路径进行诊疗。
+创造性思维
+突破常规，产生新颖独特的思维成果。
+应用：叙事治疗引导患者重构故事，艺术治疗用非语言方式表达内心。</p></div></div></details></article><article class="item" id="k03d" data-stars="3"><div class="row"><input data-topic="k03d" type="checkbox" aria-label="标记已掌握：情绪与情感的定义、功能、分类及维度"><span class="code">03D</span><h3>情绪与情感的定义、功能、分类及维度</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=03d" aria-label="情绪与情感的定义、功能、分类及维度的练习题">练习 8 题 ↗</a></div><p>情绪是人对客观事物的态度体验，反映需要满足情况，常伴主观体验、生理唤醒和外部表达；情感更多联系社会需要及较持久的态度。按复杂性和来源辨认道德感、理智感、美感。</p><p>情绪有适应、动机、组织和社会信号四项功能。它可启动趋利避害，提供行为动力，调节认知加工，并通过信号沟通。课件的激动水平－操作表现示意表明，不同难度任务的适宜唤醒不同，复杂问题更容易受过强唤醒影响。</p><p>基本情绪记快乐、愤怒、悲哀、恐惧。快乐可扩展思维与行动并累积资源；愤怒常见于目标受阻，还受对责任和阻挠原因的归因影响；悲哀与丧失或愿望破灭有关，可促进反思和获得支持；恐惧面对具体危险，可动员逃避与防御。复杂情绪可由基本情绪和情境组合而成。</p><p>心境弱、久、弥漫；激情强烈、爆发、短时，可伴意识狭窄；应激是在挑战或威胁中做出的适应反应。课件列动力性（增力/减力）、激动度（激动/平静）、强度（弱/强）、紧张度（紧张/轻松），Plutchik三维模型用强度、相似性、两极性描述情绪，按等级、领土、身份识别和生命发展配对展示适应任务。</p><div class="detail">复习依据　心理学基础·情绪（2026秋） 第 2–7、18、24–26 页；《医学心理学》第8版，书页 44–49</div><details class="course-material"><summary>心理学基础·情绪（2026秋） · 第 2–7、18、24–26 页</summary><div class="course-pages"><div class="course-page" id="src-emo-2"><h4>第 2 页</h4><p>一、什么是情绪？
+情绪（emotion）：指人对客观事物的态度体验，是人的需要是否得到满足的反映。
+自我实现
+尊重需要
+爱和归属需要
+安 全 需 要
+生 理 需 要</p></div><div class="course-page" id="src-emo-3"><h4>第 3 页</h4><p>二、情绪的功能
+适应功能
+动机功能
+组织功能
+社会功能（信号功能）
+情绪在发生上处于心理活动的前沿
+情绪活动为有机体提供应付能量
+情绪主观体验促进意识发展
+外显表情的信息传递</p></div><div class="course-page" id="src-emo-4"><h4>第 4 页</h4><p>二、情绪的功能
+适应功能
+动机功能
+组织功能
+信号功能
+低
+高
+基本的技术技能
+简单反应时
+复杂的代数问题
+激动水平
+操作水平
+情绪对认知起组织作用和执行监视认知活动的职能，不同性质和不同唤醒水平的情绪起着不同程度的组织和瓦解认知加工的作用。
+曲线图比较简单反应、基本技能和复杂代数问题在不同唤醒水平下的操作表现。</p></div><div class="course-page" id="src-emo-5"><h4>第 5 页</h4><p>三、情绪的分类
+情绪的基本分类：快乐、愤怒、悲哀、恐惧
+情绪的状态：心境、激情、应激
+情感的分类：道德感、理智感、美感
+生物进化观：基本情绪和复合情绪
+情绪的体验性质：积极情绪和消极情绪</p></div><div class="course-page" id="src-emo-6"><h4>第 6 页</h4><p>四、维度与两级性
+情绪的维度是指情绪所固有的某些特征，这些特征存在两种对立的状态，称为两极性。
+—动力性：增力vs.减力
+—激动度：激动vs.平静
+—强度： 弱vs.强
+—紧张度：紧张vs.轻松
+维度
+恐惧（高）
+满足（低）
+动力性
+高（想逃跑或战斗）
+低（安静享受当下）
+激动性
+高（心跳加速、出汗）
+低（身心平稳）
+强度
+高（极度害怕）
+低（温和愉悦）
+紧张度
+高（肌肉紧绷、警觉）
+低（完全放松）</p></div><div class="course-page" id="src-emo-7"><h4>第 7 页</h4><p>生存适应问题:
+1、等级制度—警惕、害怕
+2、领土—愤怒、惊讶
+3、身份识别—接受、厌恶
+4、生命发展—欢喜、悲哀
+Plutchik三维模式图
+强度
+相似性
+两极性
+情绪轮中同一方向的层级体现强度，如恼怒、愤怒、狂怒；相邻类别相似，对置类别体现两极性。</p></div><div class="course-page" id="src-emo-18"><h4>第 18 页</h4><p>心境 (Mood)
+平静而持久的情绪状态，具有弥漫性。它并非针对某一特定事物，而是以同样态度体验对待一切事物。
+关键词： 微弱、持久、弥漫性
+激情 (Intense emotion)
+强烈、爆发性且短暂的情绪状态，伴随剧烈的生理变化和明显的外部行为表现。
+意识狭窄： 认知范围缩小，理智分析受抑制，易出现冲动行为。
+关键词： 强烈、短暂、爆发性
+应激 (Stress)
+人对意外环境刺激做出的适应性反应。
+适应性综合症： 动员（唤醒）、阻抗（抵抗）、衰竭（耗竭）三个阶段，长期应激会导致身心俱疲。
+关键词： 突发、适应、生理剧变</p></div><div class="course-page" id="src-emo-24"><h4>第 24 页</h4><p>情绪的基本分类：快乐、愤怒、悲哀、恐惧
+维度
+核心内容
+具体解析与示例
+一、生物学基础
+进化赋予的生存信号- 快速反应机制：低认知门槛、高唤醒速度，适应原始生存需求。
+喜：奖励机制促进趋利行为（如觅食成功后的愉悦感）。怒：激发攻击性以争夺资源或防御威胁（如领地被侵犯时的暴怒）。哀：抑制冒险行为，触发社会支持需求（如失去同伴后的哀嚎）。惧：启动“战或逃”反应，规避危险（如遇到猛兽时的逃窜）。fMRI研究：四种情绪激活的脑区具有跨物种一致性。
+二、文化人类学证据
+全球共通的情绪表达
+艾克曼研究：新几内亚弗尔族对喜、怒、哀、惧的识别率与西方人无显著差异。跨文化一致性达90%以上，语言标签高度普适。
+三、与复杂情绪的关系
+基本情绪的组合性：复杂情绪由基本情绪的混合与情境化产生。基本情绪的稳定性：文化规范难以彻底重构基本情绪的生理反应。
+嫉妒 = 怒（不公平感） + 惧（失去优势） + 哀（自尊受损）。尴尬 = 惧（社会评价威胁） + 哀（自我形象受损）。文化抑制：如日本文化抑制愤怒，但生理反应（如心率、皮质醇水平）仍与基本情绪的原始功能一致。</p></div><div class="course-page" id="src-emo-25"><h4>第 25 页</h4><p>快乐
+一种感受良好时的情绪反应。
+改变人并产生螺旋式上升
+情绪体验
+扩展即时的思维-行动范畴
+建构持久的个人资源
+“积极情绪的扩展-构建理论”
+愤怒
+指在实现目标时受到阻碍，而使愿望无法实现时产生的情绪体验。愤怒的引起在很大程度上依赖于对障碍的意识程度。
+——愤怒的原型意义在于激发人以最大的魄力和力量去打击和防止来犯者，也用于主动出击。因愤怒而实施的攻击性行为，其目的在于重新调整受到伤害的自我价值感。主动、被动、自我攻击。</p></div><div class="course-page" id="src-emo-26"><h4>第 26 页</h4><p>悲哀
+也称悲伤，心爱事物失去、理想或愿望破灭时的情绪体验。并不总是消极，也有正性的作用。
+——能引起他人的同情和帮助
+——是可以忍受的情绪-利于反思
+——有利于群体的联结
+是企图摆脱和逃避某种危险情境而又无力应付时产生的情绪体验。
+——恐惧-进化、单一；焦虑-社会化、复合
+——恐惧-“后刺激”现象；焦虑-“前刺激”现象
+恐惧</p></div></div></details></article><article class="item" id="k03e" data-stars="3"><div class="row"><input data-topic="k03e" type="checkbox" aria-label="标记已掌握：意志行动与品质"><span class="code">03E</span><h3>意志行动与品质</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=03e" aria-label="意志行动与品质的练习题">练习 5 题 ↗</a></div><p>意志指树立目标、调节行动并克服困难以实现目标的心理过程。通常先确定目标、权衡动机、选择方法与作出决定，再执行决定，并在遇到阻碍时保持、调整或停止行动。它以可有意识控制的活动为基础。</p><p>自觉性重在主动理解目标和意义，果断性重在审时度势作决定，坚韧性重在克服阻力后长期坚持，自制性重在约束冲动和调节行为。</p><p>长期复健中每天按计划训练体现坚韧，对突然出现的困难迅速作出合宜选择体现果断；因理解目标主动请教并规划练习偏自觉。</p><div class="detail">复习依据　《医学心理学》第8版，书页 49–51</div></article><article class="item" id="k03f" data-stars="3"><div class="row"><input data-topic="k03f" type="checkbox" aria-label="标记已掌握：需要、动机、冲突和挫折反应"><span class="code">03F</span><h3>需要、动机、冲突和挫折反应</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=03f" aria-label="需要、动机、冲突和挫折反应的练习题">练习 5 题 ↗</a></div><p>需要是个体对生理与社会客观需求的心理反映，按起源分生理性和社会性，按对象分物质和精神。马斯洛的典型层次依次为生理、安全、爱与归属、尊重、自我实现，现实中多种需要可并存。</p><p>动机是启动、指向并维持与调整行动的内部动力。目的指预设的行动结果，诱因是促使行为发生的外部条件。按内容分生理性与心理性动机，按作用分主导和辅助，按持续分短暂和长远，按原因分内部与外部。</p><p>双趋是两项都想要，双避是两项都想躲，趋避是一个目标兼有利弊，双重或多重趋避是多个选择各有利弊。挫折指动机和目标受阻所致的情绪状态，可坚持、变换对策或迂回、转移目标、退缩与逃避。</p><div class="detail">复习依据　心理学基础·人格（2026秋） 第 7–11 页；《医学心理学》第8版，书页 51–55</div><details class="course-material"><summary>心理学基础·人格（2026秋） · 第 7–11 页</summary><div class="course-pages"><div class="course-page" id="src-person-7"><h4>第 7 页</h4><p>动机是引起和维持个体的活动，并使活动朝着一定目标的内部心理动力。动机具有激活、指向、维持和调整三个功能。
+有关概念：
+需要—是有机体内部的一种不平衡状态，表现为有机体对内部环境或外部条件的要求。
+目的—行为主体根据自身的需要，借助意识，观念的中介作用，预先设想的行为目标和结果。
+意志—有意识地支配、调节行为，通过克服困难，以实现预定目的的心理过程。
+一、动机的概念</p></div><div class="course-page" id="src-person-8"><h4>第 8 页</h4><p>生理性动机和心理性动机
+二、动机的种类
+内 容
+作 用
+维持时间
+原 因
+主导动机和辅助动机
+短暂的动机和长远的动机
+内部动机和外部动机</p></div><div class="course-page" id="src-person-9"><h4>第 9 页</h4><p>在同一时间内人们常常存在着两种或多种非常相似或相互矛盾的动机，称为动机冲突。
+三、动机的冲突
+接近-接近式冲突
+双趋冲突
+双重接近-避式冲突
+双重趋避冲突
+接近-避式冲突
+趋避冲突
+避-避式冲突
+双避冲突</p></div><div class="course-page" id="src-person-10"><h4>第 10 页</h4><p>动机受到干扰阻滞、被迫暂时放弃或完全受阻所导致的需要不能满足的情绪状态，称为挫折。
+坚持行为
+变换对策或迂回
+转移目标
+退缩和逃避
+四、挫折</p></div><div class="course-page" id="src-person-11"><h4>第 11 页</h4><p>需要是个体对生理的和社会的客观需求在人脑的反映，是个体的心理活动与行为的基本动力。
+按起源分为生理性需要和社会性需要；按指向的对象分为物质需要和精神需要。</p></div></div></details></article><article class="item" id="k03g" data-stars="3"><div class="row"><input data-topic="k03g" type="checkbox" aria-label="标记已掌握：气质、性格及传统气质分类"><span class="code">03G</span><h3>气质、性格及传统气质分类</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=03g" aria-label="气质、性格及传统气质分类的练习题">练习 12 题 ↗</a></div><p>气质是心理活动的典型动力特征，常表现为速度、强度、指向性和灵活度，出现较早并有一定先天基础。课程介绍克瑞奇米尔、谢尔顿的体型说、古川竹二血型说及希波克拉底体液说，这些属于历史理论，体型或血型不能用来判定个体人格。</p><p>传统气质分多血质、黏液质、胆汁质、抑郁质。巴甫洛夫按神经过程强度、平衡性、灵活性分类，多血质为强、平衡、灵活，黏液质为强、平衡、不灵活，胆汁质为强、不平衡，抑郁质为弱。活泼型和安静型的突出处是灵活性。</p><p>性格是后天形成的稳定现实态度及相应行为方式，受家庭、学校教育、社会信息与自我调节影响。气质可影响性格形成速度、外在表现，教育与习惯可改变行为调节。气质本身不决定成就和价值，各种特质都可能与不同任务或环境匹配。</p><p>教材补充。性格的现实态度特征涉及如何看待自己、他人和工作，意志特征看决定和坚持等方式，情绪特征看表达及稳定性，理智特征看理解与判断。</p><div class="detail">复习依据　心理学基础·人格（2026秋） 第 16–23 页；《医学心理学》第8版，书页 55–60</div><details class="course-material"><summary>心理学基础·人格（2026秋） · 第 16–23 页</summary><div class="course-pages"><div class="course-page" id="src-person-16"><h4>第 16 页</h4><p>气质是指不依活动目的和内容为转移的典型的、稳定的心理活动的动力特征。
+1、气质是表现在心理活动的速度、强度、指向性方面的动力特征；
+2、气质的天赋性与稳定性。
+（一）气质的概念
+气质</p></div><div class="course-page" id="src-person-17"><h4>第 17 页</h4><p>1、体型气质理论
+人物：克瑞奇米尔（1925）/谢尔顿（1942）
+2、血型说
+人物：古川竹二
+（二）气质的类型
+体型
+气质
+行为倾向
+瘦长型
+分裂气质
+不善交际、孤僻、神经过敏
+矮胖型
+躁郁气质
+善交际、活泼、感情丰富
+强壮型
+黏着气质
+固执、认真、情绪爆发性
+---体型与气质、行为倾向的关系</p></div><div class="course-page" id="src-person-18"><h4>第 18 页</h4><p>3、体液学说
+人物：希波克拉底（古希腊）
+（二）气质的类型
+抑郁质—— 多情善感
+粘液质—— 情绪贫乏
+胆汁质—— 情绪粗犷
+多血质—— 情绪丰富</p></div><div class="course-page" id="src-person-19"><h4>第 19 页</h4><p>4、高级神经活动类型说
+人物：巴甫洛夫（1927）——在条件反射实验中发现大脑皮层神经过程的三个特性——强度、平衡性、灵活性，组合成四种类型。
+（二）气质的类型
+气质类型
+高级神经活动
+强度
+平衡性
+灵活性
+多血质
+活泼型
+强
+平衡
+灵活
+粘液质
+安静型
+不灵活
+胆汁质
+兴奋型
+不平衡
+抑郁质
+抑制型
+弱</p></div><div class="course-page" id="src-person-20"><h4>第 20 页</h4><p>1、气质本身不能决定一个人活动的社会价值和取得成就的高低；
+2、正确认识气质与职业活动对指导社会实践活动具有积极的意义；
+3、不同的气质类型对人的身心健康有不同的影响。
+（三）气质的意义</p></div><div class="course-page" id="src-person-21"><h4>第 21 页</h4><p>性格是个体在生活过程中形成，对客观现实稳固的态度以及与之相适应的习惯了的行为方式。
+态度与行为的统一
+稳定的个性标志
+后天塑造的产物
+人格的核心
+性格
+（一）概念</p></div><div class="course-page" id="src-person-22"><h4>第 22 页</h4><p>1、家庭作用
+2、学校教育
+3、社会信息的作用
+（二）性格的形成与发展</p></div><div class="course-page" id="src-person-23"><h4>第 23 页</h4><p>1. 气质是生来俱有的心理活动的动力特征，受先天遗传素质的影响；性格是在后天的社会生活环境中逐渐形成发展起来的。
+2. 气质形成早，不易变化；性格形成晚，具稳定性。
+3. 气质影响性格的形成速度和表现。
+（三）性格与气质的关系
+先天 vs
+后天
+气质是先天的（酒）；性格是后天的（酒杯）。
+一个天生暴躁的孩子（气质），如果成长在充满爱的家庭（教育），他会学会控制情绪（性格），变成一个雷厉风行但不乱发脾气的好领导。
+形成早晚
+气质早（婴儿期）；性格晚（童年期后）。
+生活观察：婴儿生下来就分“难养型”和“易养型”（气质）。但到了小学，你会发现有的“难养型”孩子变成了“懂事娃”（性格改造了气质）。
+气质影响
+性格
+气质影响性格形成的速度和表现形式。
+影响形成速度：培养“守时”习惯。多血质适应快，几天即可养成；粘液质适应慢，需长期强制训练方能固化。影响表现形式：同样是“正直”的性格。胆汁质表现为疾恶如仇、当面斥责；抑郁质表现为洁身自好、独善其身。气质决定了性格的外显风格。</p></div></div></details></article><article class="item" id="k03h" data-stars="3"><div class="row"><input data-topic="k03h" type="checkbox" aria-label="标记已掌握：心理现象与心理的实质"><span class="code">03H</span><h3>心理现象与心理的实质</h3><span class="stars">★★★</span></div><p>认识心理学的历史可按灵魂解释、研究心理活动、研究行为、对行为与心理过程的科学研究理解。心理现象分心理过程与个性。心理过程包括认识、情绪情感和意志，个性包括个性倾向性与个性特征。</p><p>课件从两面说明心理实质。其一，脑是心理活动的器官，心理发生与发展有脑作为物质基础，反射是机体借助神经系统对内外刺激的规律性反应。其二，心理是脑对客观现实的主观、能动反映，内容源于现实，经验、人格与自我意识使不同人加工同一事件的方式有差别。</p><p>课件用盖奇脑损伤说明基本感知运动可与情绪、人格和决策控制表现出现分离；狼孩卡玛拉是课件介绍的社会环境与社会化的历史性案例，史实可靠性和单例证明力有限。</p><div class="detail">复习依据　心理学基础·认知过程（2026秋） 第 4–6、44–45 页；《医学心理学》第8版，书页 35–36</div><details class="course-material"><summary>心理学基础·认知过程（2026秋） · 第 4–6、44–45 页</summary><div class="course-pages"><div class="course-page" id="src-cog-4"><h4>第 4 页</h4><p>第一节 心理现象及其本质
+心理学的发展
+阐释灵魂的学科
+研究心理活动的学科
+研究行为的学科
+是对行为与心理历程的科学研究，是研究心理现象发生、发展和活动规律的科学。</p></div><div class="course-page" id="src-cog-5"><h4>第 5 页</h4><p>第一节 心理现象及其本质
+认识过程
+个性倾向性
+心理过程
+情感过程
+意志过程
+个 性
+个性特征
+心理现象
+（个体心理活动的表现形式）
+图示将感知、思维、想象和记忆归入认识过程，将情绪和情感归入情感过程，意志另列。需要、动机、兴趣、理想、信念与价值观属倾向性。</p></div><div class="course-page" id="src-cog-6"><h4>第 6 页</h4><p>第一节 心理现象及其本质
+心理是脑的功能
+脑是心理产生的器官。心理的发生发展是以脑的发育为物质基础的。
+脑产生心理现象的方式是反射。反射是有机体借助神经系统对内外刺激的有规律的反映。
+心理是脑对客观现实主观的、能动的反映
+心理活动的内容来源于客观现实。
+脑对客观现实是一种主观地反映，受个人经验、个性特征和自我意识等多种因素的影响。</p></div><div class="course-page" id="src-cog-44"><h4>第 44 页</h4><p>前额叶皮层损伤破坏了情绪调控与理性决策的整合机制，导致社会行为失控。
+神经基础
+菲尼亚斯·盖奇的前额叶损伤引发人格剧变与决策障碍
+1848年，铁夯贯穿盖奇左侧前额叶，造成大面积脑损伤，但其基本感觉与运动功能保留。
+事故经过
+原本负责自律的工头变得冲动、粗鲁、缺乏社会规范意识。
+人格剧变
+丧失长远规划能力，无法维持稳定工作与人际关系，表现出明显的执行功能缺陷。
+决策障碍</p></div><div class="course-page" id="src-cog-45"><h4>第 45 页</h4><p>狼孩卡玛拉：社会实践塑造心理
+1920年，印度加尔各答附近，传教士辛格在狼穴中发现两名女孩，大的约8岁，取名卡玛拉。这一发现成为心理学史上证明“社会环境塑造心理”的经典案例。
+01 / 被救时：野性的“狼孩”
+行为模式：用四肢爬行，昼伏夜出，会像狼一样嚎叫，对人类极度疏离。
+生活习性：怕光、怕火、怕水，拒绝穿衣，只吃生肉，用嘴撕咬进食。
+心理特征：无人类语言能力，缺乏社会情感，完全没有“人”的心理意识。
+02 / 回归后：艰难的“成人”之路
+动作习得：2年8个月学会站立，5年多才会走路，肢体记忆极难改变。
+语言发展：4年仅学会6个单词，7年掌握约45个词，无法形成完整语言。
+智力水平：17岁去世时，心理年龄仅相当于人类三四岁的儿童。
+人脑是硬件，社会是内容
+遗传素质仅提供生物基础，脱离人类社会，大脑无法发育出人类的心理与意识。
+语言是社会互动的产物
+语言非本能，需在交往中习得。错过关键期，高级思维能力将难以重建。
+人格与情感源于社会化
+“狼性”与“人性”均是环境塑造的结果，脱离社会关系便无法形成人的情感。</p></div></div></details></article><article class="item" id="k03i" data-stars="3"><div class="row"><input data-topic="k03i" type="checkbox" aria-label="标记已掌握：知觉特性、错觉、空间时间及运动"><span class="code">03I</span><h3>知觉特性、错觉、空间时间及运动</h3><span class="stars">★★★</span></div><p>知觉由感觉信息经组织、辨认与解释形成客体的整体映像。整体性将组成部分组织起来，常见组织线索是接近性、相似性、连续性、封闭性。选择性使目标从背景突出，受需要和经验影响。理解性使经验赋予当前刺激意义，恒常性使变化条件下仍能保持相对稳定的大小、形状、颜色或明度。</p><p>错觉有真实刺激，却把它看错、听错或误判。无相应外部刺激而出现知觉样体验属于幻觉。空间知觉处理形状、大小、距离、方位，时间知觉处理持续和次序，线索可以是日夜周期、机体节律等。</p><p>运动知觉分真动和似动。动景运动是先后呈现的刺激被看成连续移动，如动画；诱导或牵连运动由背景改变造成，如移动的云让月亮像在前进；自主运动是黑暗中孤立不动光点被感为无规则游动。课件第48页静态圆环似乎旋转，是用来体验运动错觉的图例。</p><div class="detail">复习依据　心理学基础·认知过程（2026秋） 第 16–24、47–48 页；《医学心理学》第8版，书页 37–39</div><details class="course-material"><summary>心理学基础·认知过程（2026秋） · 第 16–24、47–48 页</summary><div class="course-pages"><div class="course-page" id="src-cog-16"><h4>第 16 页</h4><p>一、什么是知觉
+知觉是人脑对直接作用于感觉器官的客观事物的整体属性反映。是一系列组织并解释外界客体和事件产生的感觉信息的加工过程。
+感觉——组织——辨认与识别</p></div><div class="course-page" id="src-cog-17"><h4>第 17 页</h4><p>二、知觉的基本特性
+（一）整体性
+（二）选择性
+（三）理解性
+（四）恒常性</p></div><div class="course-page" id="src-cog-18"><h4>第 18 页</h4><p>（一）知觉的整体性
+知觉系统把感觉到客观事物的个别特征、个别属性整合为整体的功能特性。</p></div><div class="course-page" id="src-cog-19"><h4>第 19 页</h4><p>接近性
+连续性
+封闭性
+相似性
+圆点、线条和轮廓图用于演示接近性、连续性、封闭性与相似性怎样促进对整体形象的组织。</p></div><div class="course-page" id="src-cog-20"><h4>第 20 页</h4><p>（二）知觉的选择性
+在对感觉信息的整合过程中，由于经验的作用，人们可以根据自己的需要选择知觉对象，即知觉的选择性。</p></div><div class="course-page" id="src-cog-21"><h4>第 21 页</h4><p>(三）知觉的理解性
+在对感觉信息的整合过程中，人们往往借助经验辅助对当前信息的理解，以便形成清晰、完整的知觉。</p></div><div class="course-page" id="src-cog-22"><h4>第 22 页</h4><p>（四）知觉的恒常性
+当知觉对象的刺激输入在一定范围内发生了变化的时候，知觉形象并不因此而发生相应的变化，即知觉的恒常性。
+大小恒常、形状恒常、颜色恒常、明度恒常</p></div><div class="course-page" id="src-cog-23"><h4>第 23 页</h4><p>三、错觉
+在客观事物刺激作用下产生的对刺激的主观歪曲的知觉（不正确的知觉）。
+多张错觉图用于比较主观知觉与图案实际属性；判断错觉时要确认外部图形确实存在。</p></div><div class="course-page" id="src-cog-24"><h4>第 24 页</h4><p>四、知觉的分类
+（一）空间知觉
+对物体的形状、大小、远近、方位等空间特性的知觉。形状知觉\大小知觉\距离知觉\方位知觉
+（二）时间知觉
+人对客观物质现象延续性和顺序性的反映。
+时间知觉的依据：根据自然界的周期性现象、根据有机体的各种节律性活动、借助计时工具。
+（三）运动知觉
+是个体对物体空间移动以及移动速度的反映。
+--真动知觉、似动知觉（动景运动、自主运动、诱导运动）</p></div><div class="course-page" id="src-cog-47"><h4>第 47 页</h4><p>运动知觉
+01 真动知觉
+对物体真实空间位移与速度的直接反映。指物体按特定速度或加速度，在空间中产生连续的位置变化，是对客观物理运动的直观感知。
+02 似动知觉
+并非物体真实运动，而是大脑在特定条件下构建的视觉错觉。将静止物体感知为运动，或将非连续的刺激整合为连续运动的心理现象。
+动景运动 (Phi现象)
+当两个物体按一定时空间隔相继呈现时，被知觉为单一物体的连续运动，是电影和动画的视觉基础。
+诱导运动 (牵连运动)
+因背景物体的运动，使静止的前景物体被感知为运动。如“月亮在云中穿行”，实则是云在移动。
+自主运动 (游动效应)
+在黑暗空旷的视野中，长时间注视单一固定光点，会感觉光点在无规则游动。这是由于缺乏参照物，视觉系统对微弱眼动和信号波动产生的错觉。</p></div><div class="course-page" id="src-cog-48"><h4>第 48 页</h4><p>此页为静止圆环图。观察者可能感到部分圆环在旋转，它演示没有物理位移也可产生运动知觉。</p></div></div></details></article><article class="item" id="k03j" data-stars="3"><div class="row"><input data-topic="k03j" type="checkbox" aria-label="标记已掌握：表象的三个特点与想象的类型"><span class="code">03J</span><h3>表象的三个特点与想象的类型</h3><span class="stars">★★★</span></div><p>表象是曾经感知的事物目前不在眼前时在头脑中再现的形象。它具有直观性、概括性和可操作性。比如回想熟人脸庞有轮廓细节；想起一类对象时可保存共同形状；在脑中旋转图像体现可操作。</p><p>想象将已有表象加工改造为新形象，具有形象性和新颖性。无意想象没有预定目标，如梦和走神。有意想象有目标，可分再造、创造与幻想。</p><p>读小说或依据解剖图构建空间形象是再造想象，独立构思新设计是创造想象。幻想面向未来，并与个人愿望相联系。回忆一张已经见过的图强调表象，组合图像形成新场景强调想象。</p><div class="detail">复习依据　心理学基础·认知过程（2026秋） 第 37–38 页；《医学心理学》第8版，书页 43</div><details class="course-material"><summary>心理学基础·认知过程（2026秋） · 第 37–38 页</summary><div class="course-pages"><div class="course-page" id="src-cog-37"><h4>第 37 页</h4><p>一、表象
+概念：头脑中再现曾感知过但现在不在眼前的事物形象。
+特点：直观性、概括性、可操作
+01 直观性
+例子：闭眼能清晰“看到”妈妈的脸，脑海中浮现具体的轮廓与神情。
+表象并非抽象的文字符号，而是带有感官细节、生动鲜活的画面，如同脑海中放映的真实影像，具备强烈的直观画面感。
+02 概括性
+例子：想到“狗”时，浮现的是所有狗的融合形象，而非某一只特定的旺财。
+表象是大脑对同类事物特征的提炼与整合，提取了共同属性形成的“平均形象”，而非对单个事物的刻板复刻，具有高度的概括性。
+03 可操作性
+例子：在脑海中将三角形底边拉长，它就“变”成了梯形，无需实际画图。
+表象不是静止的画面，而是可以被大脑主动加工、改造的心理素材，能进行拉伸、旋转、重组等操作，体现了极强的可操作性。</p></div><div class="course-page" id="src-cog-38"><h4>第 38 页</h4><p>二、想象
+概念：对大脑中已有的表象进行加工改造，形成新的形象。
+特点：形象性、新颖性
+种类：有意想象、无意想象——（根据有无明确目的）
+类型
+定义
+例子
+无意想象
+没有预定目的、不由自主产生的
+白日梦、梦、走神
+有意想象
+有预定目的、自觉进行的
+工程师画图、作家构思
+——再造想象
+根据语言描述或图样示意，在脑中再造出相应形象
+读小说时脑海中出现场景；医学生看解剖图想象三维结构
+——创造想象
+独立创造出全新形象，具有社会价值
+爱因斯坦想象追光实验、达芬奇设计飞行器
+——幻想
+指向未来、与个人愿望相联系的想象
+童年梦想当医生、科幻小说里的星际旅行</p></div></div></details></article><article class="item" id="k03k" data-stars="3"><div class="row"><input data-topic="k03k" type="checkbox" aria-label="标记已掌握：注意的定义、类型与四种品质"><span class="code">03K</span><h3>注意的定义、类型与四种品质</h3><span class="stars">★★★</span></div><p>注意是心理活动对对象的指向和集中，贯穿知觉、记忆等活动，具有选择、保持、调节和监督作用。无意注意无预定目的和意志努力；有意注意有目标且需维持努力；有意后注意有目标但熟练或兴趣使努力减少。</p><p>广度或范围指短时间可以同时把握多少对象。课件示范在约0.1秒识别约4～6个对象，数量受材料组织和任务熟练度影响。稳定性指对同一对象可持续多久，课件以约10分钟作示例，期间注意可有周期性起伏。</p><p>分配是在同一时间让注意指向多个活动或对象，多项活动中有相对熟练的一项时更容易。转移是主动把注意从一项移到另一项，受原注意的强度、新对象的特点和神经过程灵活性影响。突然被铃声吸引是无意注意；按目标切到下一任务是注意转移。</p><div class="detail">复习依据　心理学基础·认知过程（2026秋） 第 39–43 页；《医学心理学》第8版，书页 39–40</div><details class="course-material"><summary>心理学基础·认知过程（2026秋） · 第 39–43 页</summary><div class="course-pages"><div class="course-page" id="src-cog-39"><h4>第 39 页</h4><p>一、什么是注意
+注意是心理活动对一定对象的指向和集中。注意本身不是一种独立的心理活动。
+特点：指向性 集中性
+二、注意的功能
+选择功能\保持功能\对活动的调节和监督功能</p></div><div class="course-page" id="src-cog-40"><h4>第 40 页</h4><p>三、注意的种类
+分类标准：有无目的，有无意志努力
+三类型：
+无意注意（不随意注意）
+有意注意（随意注意）
+有意后注意（随意后注意）</p></div><div class="course-page" id="src-cog-41"><h4>第 41 页</h4><p>四、注意的特征
+注意的范围
+注意的稳定性
+注意的分配
+注意的转移
+（一）注意的范围
+--即注意的广度，指人在单位时间内（0.1秒）所能清楚地把握的对象的数量（4-6个）。
+图
+中
+有
+多
+少
+个
+小
+圆
+点
+？
+圆点速视练习用于演示注意广度，考查极短时间内能同时把握的对象数量。</p></div><div class="course-page" id="src-cog-42"><h4>第 42 页</h4><p>（二）注意的稳定性
+在同一对象或同一活动上注意所能持续的时间，是注意品质在时间上的特性，一般约10分钟左右。注意的持续性并不是一成不变，而是在间歇性地加强和减弱，这种现象叫注意动摇或注意的起伏。
+--注意的起伏与感觉器官的适应、机能活动节律性有关；
+--起伏的速度:周期平均约8～10秒。
+注意在同一对象上的强度会波动。多义图可以交替看到两种组织方式。</p></div><div class="course-page" id="src-cog-43"><h4>第 43 页</h4><p>（三）注意的分配
+在同一时间内把注意指向于不同的对象。
+（四）注意的转移
+个体有目的地、主动地把注意从一个对象转移到另一个对象。
+影响注意转移快慢和难易的条件：
+原来注意的强度
+新的注意对象的特点
+个体神经过程的灵活性</p></div></div></details></article><article class="item" id="k03l" data-stars="3"><div class="row"><input data-topic="k03l" type="checkbox" aria-label="标记已掌握：情绪表达、手势与跨文化显示规则"><span class="code">03L</span><h3>情绪表达、手势与跨文化显示规则</h3><span class="stars">★★★</span></div><p>表情包括面部、身段或姿势、言语。面部动作可传递喜怒哀惧，语音的语调、节奏和音量也提供线索。Ekman的面部表情程序认为某些情绪体验会激活相对共同的面部动作；课件辨认示例另含惊奇、厌恶、轻蔑。</p><p>达尔文从进化说明表达，包含有利的习惯联结、对立原则和神经系统直接作用。表情有普遍性，也受文化、年龄、性别角色、情境和人格影响。显示规则说明某些场合何种表情适宜表达或掩饰；同一手势在不同文化可具有不同含义。</p><p>身段手势分象形、象征、情绪、号召。象形用动作模拟形状或高低，象征依赖文化约定，情绪手势外显感受，号召手势用于指示或召唤。判断情绪时应结合具体话语、处境及当事人反馈。</p><div class="detail">复习依据　心理学基础·情绪（2026秋） 第 8、19–23 页；《医学心理学》第8版，书页 46–47</div><details class="course-material"><summary>心理学基础·情绪（2026秋） · 第 8、19–23 页</summary><div class="course-pages"><div class="course-page" id="src-emo-8"><h4>第 8 页</h4><p>五、表情
+先天性
+后天学习
+表情的普遍性
+表达的差异性
+特性
+面部表情
+姿势表情
+语调表情
+组成</p></div><div class="course-page" id="src-emo-19"><h4>第 19 页</h4><p>面部表情
+面部表情程序
+面部表情程序（facial-affect program）——人类的面部表情是天生的、共有的（Ekman）。当体验到某种特定的情绪时，该程序就启动激活一组神经冲动，使脸部表现出一种适当的表情。
+面部表情的识别
+——肌肉群运动
+面部表情的功能
+表情反馈假说（facial-feedback hypothesis）——“呈现”一种情绪的表情为大脑提供了肌肉运动反馈，从而有助于大脑产生一种和表情一致的情绪。生存价值、感染功能
+面孔和表情图区分特定情绪的肌肉动作与需要结合情境核对的表达。</p></div><div class="course-page" id="src-emo-20"><h4>第 20 页</h4><p>表情的
+差异性
+文化与种族差异（动作语义）
+符号歧义：👍 竖大拇指（美国=赞赏 vs 中东=挑衅）。
+本族效应：识别本族人脸部表情的准确率远高于异族人（知觉优势）。
+性别与年龄差异（社会化进程）
+性别规范：女性多表达悲伤/恐惧；男性多表达愤怒/克制哭泣。情绪掩蔽：儿童（直接外显）→ 成人（学会伪装，如“强颜欢笑”）。
+东西方“显示规则” (Display Rules)
+西方（个人主义）：鼓励外露
+东方（集体主义）：东亚文化讲究中庸和克制
+性格特质（个体差异）
+外向者：高频眼神接触，眉毛挑动，积极信号外放。
+内向者：专注凝视，轻微点头，面部动作较少</p></div><div class="course-page" id="src-emo-21"><h4>第 21 页</h4><p>01 象形性手势
+通过手势形态模拟事物的形状、大小、高低等特征，直观地展示物体的具象特点。
+02 象征性手势
+承载特定文化背景与约定俗成的含义，是一种抽象的符号表达，能够快速传递赞许、否定等特定的价值判断。
+03 情绪性手势
+直接抒发内心的情绪感受与态度反应，如喜悦、愤怒、疑惑或无奈等，是情绪外化的直观表现形式。
+04 号召性手势
+具有强烈的行动指向性，用于传达指示、要求或召唤，能够有效引导他人的行为或注意力。
+身段表情的分类</p></div><div class="course-page" id="src-emo-22"><h4>第 22 页</h4><p>表情的普遍性
+表达的进化
+神经系统活动
+有利的习惯联结
+对立原则
+达尔文-《人类与动物的情绪表达》</p></div><div class="course-page" id="src-emo-23"><h4>第 23 页</h4><p>高兴,惊奇,生气,厌恶
+恐惧,悲伤,轻蔑
+跨文化情绪体验一致
+面孔图依次示范高兴、惊奇、生气、厌恶、恐惧、悲伤和轻蔑。</p></div></div></details></article><article class="item" id="k03m" data-stars="3"><div class="row"><input data-topic="k03m" type="checkbox" aria-label="标记已掌握：情绪理论的时间顺序、评价与归因"><span class="code">03M</span><h3>情绪理论的时间顺序、评价与归因</h3><span class="stars">★★★</span></div><p>课件沿柏拉图的心灵三分、亚里士多德对认知和感官的联系、笛卡儿所强调的认知成分、达尔文的进化连续性，进入现代机制比较。遇熊案例用于比较身体反应、恐惧体验与威胁评估的先后。</p><p>詹姆斯－兰格强调刺激先引起身体反应，感知到这些反应形成情绪。需要解释的是外周生理模式是否足以区分各种情绪。坎农－巴德强调中枢过程，生理唤醒和主观体验可并行，其历史模型侧重丘脑。</p><p>阿诺德评定－兴奋说重视先评价刺激是否对自己有利或有害，再形成情绪及趋避倾向。沙赫特－辛格认为环境刺激、生理唤醒和认知共同形成情绪，个体借情境线索给唤醒命名。相同心悸可被解释为紧张、恐惧或兴奋。</p><p>吊桥效应用于演示唤醒错误归因。危险情境使心跳加快，个体可能把唤醒归因于身旁的人；喜欢的感受仍需要结合真实关系与跨情境表现来判断。</p><div class="detail">复习依据　心理学基础·情绪（2026秋） 第 9–17、27 页；《医学心理学》第8版，书页 47–49</div><details class="course-material"><summary>心理学基础·情绪（2026秋） · 第 9–17、27 页</summary><div class="course-pages"><div class="course-page" id="src-emo-9"><h4>第 9 页</h4><p>A. 立即逃跑，然后感到害怕
+B. 感到害怕，同时逃跑
+C.认为熊对自己有威胁，才逃跑
+—詹姆斯-兰格理论
+—坎农-巴德理论
+—情绪认知理论</p></div><div class="course-page" id="src-emo-10"><h4>第 10 页</h4><p>一、启蒙之说
+二、早期理论
+三、认知理论
+柏拉图(Plato)：“理性、精神、欲念是心灵哲学的三大组成部分。而情绪是一种低级的东西。” —理想国
+亚里士多德(Aristotle)：“情绪是高级的认知生活和低级的感官生活的混合体。” —论灵魂
+笛卡儿(Descartes)：“情绪包含认知成分。”“人类所特有” —论情绪
+达尔文（Darwin）人由低级动物进化而来，心理和生理都有连续性，是进化遗传形成的。特性：有利的联合性习惯、对立的表情动作、神经系统的直接作用。
+六、情绪的理论</p></div><div class="course-page" id="src-emo-11"><h4>第 11 页</h4><p>一、启蒙之说
+二、早期理论
+三、认知理论
+詹姆斯-兰格理论
+坎农-巴德理论
+阿诺德的评定-兴奋学说
+沙赫特-辛格的情绪三因素学说</p></div><div class="course-page" id="src-emo-12"><h4>第 12 页</h4><p>人物：威廉.詹姆斯（William.James 1842-1910）
+——美国本土第一位哲学家和心理学家，也是教育学家，实用主义哲学的倡导人，美国机能主义心理学派创始人之一，也是美国最早的实验心理学家之一。
+观点：“先有机体的生理变化，而后才有情绪。”情绪就是对身体变化的知觉。（1884）
+人物：兰格（1885）
+观点：“情绪是内脏活动的结果。”强调情绪与血管变化的关系。
+一、詹姆斯-兰格的情绪外周学说</p></div><div class="course-page" id="src-emo-13"><h4>第 13 页</h4><p>核心观点：情绪并非直接由刺激引起，而是由身体对刺激的生理反应引起的。即“刺激 → 生理反应 → 情绪体验”。
+情绪刺激
+ANS唤起
+行为（跑）
+情绪体验
+（害怕）
+质疑观点
+每一种情绪有不同的生理唤醒模式？
+有意识地控制外周生理反应能引发相应的情绪体验？
+剥夺外周生理反馈应不能体验情绪？</p></div><div class="course-page" id="src-emo-14"><h4>第 14 页</h4><p>二、坎农-巴德的情绪丘脑学说
+沃尔特.坎农（Walter.Cannon 1871－1945）
+理论评价：
+引导关注中枢神经系统的作用、忽略外周神经系统及大脑皮层的作用。
+ANS唤起
+行为（跑）
+情绪刺激
+丘 脑
+情绪体验
+（害怕）
+观点：
+情绪的中心在中枢神经系统的丘脑。
+丘脑唤醒是大脑解除丘脑抑制的机制。
+情绪的体验及其生理症状是丘脑信息平行的效应。</p></div><div class="course-page" id="src-emo-15"><h4>第 15 页</h4><p>三、阿诺德的评定-兴奋学说
+人物：阿诺德（Arnold)
+观点：
+①刺激情景并不直接决定情绪的性质。
+情绪产生的过程是刺激情景—评估—情绪。
+②大脑皮层的兴奋是情绪行为的最重要的条件。
+理论模式：刺激—感受器—丘脑—大脑皮层（进行评定，形成一种态度）—交感神经（内脏、血管）—感觉—反馈到大脑皮层（获得情绪）。
+理论贡献
+（1）第二代情绪理论
+（2）提出神经通路是大脑皮层兴奋的作用
+（3）理论演变</p></div><div class="course-page" id="src-emo-16"><h4>第 16 页</h4><p>四、沙赫特-辛格的情绪理论
+人物：斯坦尼.沙赫特(1962）
+核心观点：
+情绪= 认知过程 + 环境刺激 + 生理反应，三者整合的结果。
+认知是核心（决定情绪性质）：
+①知觉生理变化
+②识别反馈并界定情绪
+观点：即个体根据经验和情景线索对生理唤起加以解释，由此产生特定情绪。
+情绪刺激
+唤起并对生理反应加上标签
+（我害怕）
+情绪体验
+（害怕）
+行为（跑）</p></div><div class="course-page" id="src-emo-17"><h4>第 17 页</h4><p>核心主张
+关键机制
+经典案例
+詹姆斯-兰格
+情绪外周学说（1884/1885）
+情绪是对身体生理反应的感知&quot;我们因为发抖才感到害怕&quot;
+生理反应 → 情绪体验
+深夜听到脚步声 → 心跳加速、发抖 → 大脑解读为&quot;恐惧&quot;
+坎农-巴德
+情绪丘脑学说（1927）
+丘脑同步激活生理反应和情绪体验生理与情绪同时发生
+刺激 → 丘脑 → 同步触发生理反应和情绪
+看到蛇 → 丘脑同时激活：1. 身体尖叫逃跑2. 大脑产生恐惧感
+阿诺德
+评定-兴奋学说（1960）
+情绪源于对刺激的认知评估&quot;必须先判断好坏，才能产生情绪&quot;
+刺激 → 认知评估 → 情绪
+森林黑影 → 评估为&quot;熊&quot; → 恐惧；评估为&quot;树&quot; → 无情绪
+沙赫特-辛格
+情绪三因素学说（1962）
+情绪=生理唤醒+认知标签+环境线索&quot;解释决定情绪&quot;
+生理唤醒 + 情境解释 → 情绪
+肾上腺素注射后：- 与欢快人群相处 → 快乐- 与愤怒人群相处 → 愤怒</p></div><div class="course-page" id="src-emo-27"><h4>第 27 页</h4><p>1. 核心定义
+——认知偏差：处于危险/紧张环境（如过山车、恐怖片）时，生理上的心跳加速被错误归因于身边的异性，从而产生“一见钟情”的错觉。
+2. 心理学机制（情绪双因素理论）
+——生理唤醒：身体客观反应（心跳加速、手心出汗）。
+——认知归因：大脑寻找原因解释。
+👤 独自一人 → 归因于“恐惧”。
+👫 有异性在场 → 归因于“心动”（大脑偷懒的结果）。
+3.现实应用与辨别
+——常见场景： 游乐园约会、密室逃脱、极限运动（蹦极/跳伞）。
+——辨别真伪： ❌ 假象：离开刺激环境后，感觉迅速冷却。
+✅ 真爱：回归平淡日常后，依然彼此欣赏和牵挂。
+吊桥效应 —— 当恐惧被误读为爱情</p></div></div></details></article><article class="item" id="k03n" data-stars="3"><div class="row"><input data-topic="k03n" type="checkbox" aria-label="标记已掌握：人格结构、特征、发展和自我意识"><span class="code">03N</span><h3>人格结构、特征、发展和自我意识</h3><span class="stars">★★★</span></div><p>人格是个体心理与行为的相对稳定组织。人格倾向性含需要、动机、兴趣、信念等，给行动提供动力和方向。人格心理特征含能力、气质、性格，表现为如何行动。自我意识协调倾向与特征，调节行为。</p><p>四组特征是独特性和共同性、生物性和社会性、稳定性和可塑性，以及整体性。遗传素质、社会文化、家庭学校的教育和个人主动调节共同塑造人格；人格的不同成分会互动。</p><p>自我意识三层是自我认知、自我体验、自我调控。考研例中，学习兴趣提供动力，严谨性格与坚持能力影响行为，自我评估再调整计划。流派区分以特质为稳定维度、动力学看内在冲突、人本主义看主观体验与成长、行为和社会学习看环境与习得。</p><div class="detail">复习依据　心理学基础·人格（2026秋） 第 2–6、24 页；《医学心理学》第8版，书页 51–53、59–60</div><details class="course-material"><summary>心理学基础·人格（2026秋） · 第 2–6、24 页</summary><div class="course-pages"><div class="course-page" id="src-person-2"><h4>第 2 页</h4><p>一、什么是人格？
+人格心理特征是个体在认知、情绪和行为上的稳定差异，包括能力、气质和性格，反映个体“如何行动”。
+人格心理特征
+自我意识是个体对自身存在、心理状态及行为的觉察与调控，包括自我认知、自我体验和自我调控，协调人格倾向性与心理特征。
+人格（Personality)是指一个人的整个精神面貌，具有一定倾向性的、稳定的心理特征的总和。
+人格倾向性
+人 格
+人格倾向性是个体行为的动力来源，决定人对环境刺激的选择性反应和目标导向，包括需要、动机、兴趣、价值观、理想和信念等成分。</p></div><div class="course-page" id="src-person-3"><h4>第 3 页</h4><p>一、什么是人格？
+情境
+人格组成部分
+作用机制
+具体表现
+大学生考研
+人格
+倾向性
+驱动行为决策提供行为动力和目标方向
+- 动机：&quot;我想成为科学家&quot;- 兴趣：热爱实验室研究
+心理特征
+提供应对基础决定行为方式和效率
+- 性格（严谨型）：制定详细复习计划- 能力：快速理解专业知识
+监控与调节行为
+- 自我认知：&quot;我英语是弱项&quot;→重点补英语- 自我控制：拒绝朋友聚会邀请</p></div><div class="course-page" id="src-person-4"><h4>第 4 页</h4><p>二、人格的特征
+特征
+核心矛盾
+典型案例
+独特性 vs 共同性
+个体差异 vs
+群体共性
+画家A的创造力 vs
+人类共有的恐惧情绪
+社会性 vs 生物性
+环境塑造 vs
+基因制约
+文化差异影响合作倾向 vs
+双胞胎人格相似性
+稳定性 vs 可塑性
+基因惯性 vs
+神经可塑性
+成年后人格特质持续 vs
+创伤后人格改变
+整体性
+特质孤立 vs
+协同作用
+大五人格中外向性、开放性、宜人性高得分组合“社交探索型”</p></div><div class="course-page" id="src-person-5"><h4>第 5 页</h4><p>三、影响人格形成的因素
+先天遗传因素
+后天社会环境——其中教育是重要的因素。
+人
+格
+进化理论
+基因
+文化的普遍与差异</p></div><div class="course-page" id="src-person-6"><h4>第 6 页</h4><p>四、人格特质理论
+1.特质理论：认为人格是由一些基本特质组成的，这些特质相对稳定且跨情境一致。
+2.心理动力学理论：这类理论强调人格的内部作用过程，尤其是内部冲突和矛盾。
+3.人本主义理论：这类理论更注重个体感受、主观体验以及个人成长机制的作用。
+4.行为主义理论与社会学习理论：这类理论强调外部环境，以及条件和学习的作用。社会学习理论认为人格的差异源于社会化、期望以及心理加工过程
+相关人格理论</p></div><div class="course-page" id="src-person-24"><h4>第 24 页</h4><p>自我意识是人格自我调节系统的核心，是个体对自己主体与客体存在的全部认知、情感与行为调控。
+三级：
+自我认知
+自我体验
+自我调控
+结构
+维持人格完整统一、优化人际关系、提升情绪调适能力、促进心理健康。
+患者否认自身病情、拒绝治疗，本质是自我认知偏差；医学生实习自卑、害怕犯错，属于自我体验偏低，可通过自我调控、实践历练提升自我效能感。
+临床案例
+2024 年发展心理学研究表明，青少年到青年期自我意识快速成熟，是人格定型的关键时期；正念训练可提升自我意识水平，有效降低医护人员职业倦怠、改善情绪调节能力。
+研究进展
+思考：自我意识更多地关注于即时的认知过程，自我概念侧重于长期积累起来的关于“我是谁”的综合认识。</p></div></div></details></article><article class="item" id="k03o" data-stars="3"><div class="row"><input data-topic="k03o" type="checkbox" aria-label="标记已掌握：能力的类别、差异及流体和晶体智力"><span class="code">03O</span><h3>能力的类别、差异及流体和晶体智力</h3><span class="stars">★★★</span></div><p>能力是顺利完成活动的心理条件，表现于活动中并随练习和社会经验发展。知识是经验的概括和储存，技能是练习形成的熟练动作或加工方式。能力影响知识技能的习得，它们也为能力发展提供材料。</p><p>一般能力支持多种活动，如观察、记忆和思维；特殊能力服务特定领域，如辨音或绘画。实际能力是已表现的水平，潜在能力是经训练与条件支持可发展的可能。差异见于水平、表现早晚和内部结构，群体差异不能直接推出个体水平。</p><p>智力属于一般性综合能力。流体智力偏向处理新材料、快速识别和推理，晶体智力侧重使用既有知识技能处理任务。两者的发展曲线可不同。智商是测验所得的相对指标，和个体的所有发展潜力不同。</p><div class="detail">复习依据　心理学基础·人格（2026秋） 第 12–15 页；《医学心理学》第8版，书页 55–57</div><details class="course-material"><summary>心理学基础·人格（2026秋） · 第 12–15 页</summary><div class="course-pages"><div class="course-page" id="src-person-12"><h4>第 12 页</h4><p>能力是一种心理特征，是顺利实现某种活动的心理条件。能力表现在所从事的各种活动中，它的产生和发展与人类的社会生活关联。
+能力与知识、技能的关系
+—能力：人的一种人格特征；
+—知识：人类社会历史经验的总结和概括；
+—技能：通过练习而巩固的已经“自动化”的动作方式。
+一、能力的概念
+知识（如公式、定理）←→ 能力 ←→ 技能（如打字、操作）
+↑ ↑
+经验积累 实践锻炼</p></div><div class="course-page" id="src-person-13"><h4>第 13 页</h4><p>一般能力和特殊能力
+实际能力和潜在能力
+二、能力的分类
+基础支撑作用
+一般能力如观察力、记忆力等是特殊能力发展的前提，为其提供认知基础和心理条件。
+促进深化发展
+在发展音乐、美术等特殊能力过程中，注意力、思维力等一般能力也得到强化提升。</p></div><div class="course-page" id="src-person-14"><h4>第 14 页</h4><p>能力发展的个体差异
+1、能力发展水平的差异
+——能力呈常态分布。少部分智力超常与智力落后。
+2、能力表现早晚的差异
+3、能力类型的差异
+——能力有各种各样的成分，可以按不同的方式结合起来。由于能力的不同结合，构成了结构上的差异。性别的研究指出性别差异并未表现在一般智力因素上，而是反映在特殊智力因素中。
+三、能力发展与个体差异
+课件的近似正态示意图把均值上下各一个标准差之间标为约68%，两侧各约16%。</p></div><div class="course-page" id="src-person-15"><h4>第 15 页</h4><p>四、智力
+智力属于一般能力
+智力的形态：流体智力和晶体智力
+——流体智力是一种以生理为基础的认知能力，如对新事物的快速辨识、记忆、理解等能力。
+——晶体智力是指运用即有的知识和掌握的技能去吸收新知识或解决问题的能力。
+——智商（IQ）反映智力水平的高低
+年龄曲线图对照解决新问题、抽象推理等流体能力与语言、判断、经验积累等晶体能力。</p></div></div></details></article><article class="item" id="k03p" data-stars="3"><div class="row"><input data-topic="k03p" type="checkbox" aria-label="标记已掌握：特质理论、OCEAN及MBTI的适用边界"><span class="code">03P</span><h3>特质理论、OCEAN及MBTI的适用边界</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=03p" aria-label="特质理论、OCEAN及MBTI的适用边界的练习题">练习 1 题 ↗</a></div><p>卡特尔以因素分析从课件所列35个表面特质提炼16个根源特质，用16PF量化，解释较稳定的人格维度。艾森克以E（内外向）和N（神经质）绘制四象限，再扩展P（精神质）维度。高E低N多血质、低E低N黏液质、高E高N胆汁质、低E高N抑郁质。</p><p>OCEAN为开放性（好奇与接受新经验）、尽责性（组织与自律）、外向性（社交活跃）、宜人性（信任与合作）、神经质（负性情绪和反应性）。课件列出了不同方向表现及在咨询、职业、健康管理中的假设，不能仅凭某一分数选岗或预判依从。</p><p>MBTI源于荣格心理类型，布里格斯和迈尔斯发展为E/I、S/N、T/F、J/P四维，共16型。课件记1942年初稿、1962年正式发布。可用于自我反思等低风险活动，测试稳定性、效度和跨文化解释有限，不应用于诊断或重要的选拔决策。</p><div class="detail">复习依据　心理学基础·人格（2026秋） 第 25–28 页；《医学心理学》第8版，书页 51–60</div><details class="course-material"><summary>心理学基础·人格（2026秋） · 第 25–28 页</summary><div class="course-pages"><div class="course-page" id="src-person-25"><h4>第 25 页</h4><p>四、人格特质理论
+提取根源特质
+通过因素分析法，从35个表面特质中提炼出16个稳定的内在根源特质。这些特质具有跨情境的稳定性，构成人格的基本维度。
+支配外在行为
+根源特质是行为的内在动因，主导个体在不同情境下的多种外在表现。同一特质可表现为多样化的具体行为。
+构建人格模型
+以16个根源特质为基础，建立系统的人格结构模型。该模型揭示了人格的深层组织机制。
+编制测量工具
+根据理论模型编制16PF人格问卷，将抽象特质转化为可测量指标。问卷具备良好的信效度和标准化特征。
+实现量化评估
+通过问卷数据对人格特征进行量化分析，提供科学、客观的评估结果。支持个性化解读与应用。
+推动科学应用
+16PF广泛应用于心理咨询、人才选拔等领域。促进人格研究从定性走向定量的发展进程。
+卡特尔16PF理论：从表面特质到根源特质的因素分析突破
+局限性：维度条目过多、测评耗时较长。</p></div><div class="course-page" id="src-person-26"><h4>第 26 页</h4><p>四、人格特质理论
+艾森克维度模型：以E内外向与N神经质绘制人格二维坐标图谱，后续增加P 精神质维度。
+经典对接：E、N 二维度直接对应四种传统气质类型
+E、N坐标图四象限：内向稳定黏液质，外向稳定多血质，内向不稳定抑郁质，外向不稳定胆汁质。</p></div><div class="course-page" id="src-person-27"><h4>第 27 页</h4><p>四、人格特质理论
+大五人格框架：开放性、尽责性、外向性、宜人性与神经质的现代共识。
+整合卡特尔、艾森克等前人理论，用因素分析法精简人格维度，形成全球通用的人格框架，缩写OCEAN方便记忆。
+维度
+高分特征
+低分特征
+临床/职业应用
+O 开放性
+(Openness)
+好奇、创新、爱冒险
+保守、务实、守规矩
+高O：适合搞科研、尝试新疗法；低O：适合做需要严格按指南操作的岗位。
+C 尽责性 (Conscientiousness)
+自律、靠谱、有条理
+散漫、冲动、易拖延
+高C：患者依从性最好，慢性病管理的首选人群；低C：需要家属监督服药。
+E 外向性 (Extraversion)
+热情、爱社交、精力旺
+安静、喜独处、能量低
+高E：适合团体心理治疗；低E：适合一对一心理咨询。
+A 宜人性 (Agreeableness)
+共情、信任、好相处
+多疑、计较、竞争强
+低A：容易和医护起冲突，沟通时少用情感说服，多用数据说话。
+N 神经质 (Neuroticism)
+易焦虑、敏感、情绪波动
+平和、稳定、抗压
+高N：心身疾病高危人群，反复就医、查不出病的，优先筛查这个维度。低N:适合高压岗位。</p></div><div class="course-page" id="src-person-28"><h4>第 28 页</h4><p>MBTI职业人格测试
+创始人：凯瑟琳・布里格斯、伊莎贝尔・迈尔斯母女。提出年代：1942 年编制初稿，1962 年正式发布量表。
+提出背景：基于荣格1921 年提出的心理类型理论，二战期间用于职场人员选拔，后续逐渐流行于大众、校园、企业团建。
+核心四维度16 种人格类型。
+外向E - 内向 I
+感觉 S - 直觉 N
+思考 T - 情感 F
+判断 J - 知觉 P
+学术界的质疑：信度低、效度不足、跨文化效度缺失、没有神经科学证据
+可以用于自我反思、团队破冰、兴趣职业参考，当作趣味心理工具；不适用于临床心理诊断、医护招聘、升学选拔、重大职业决策，避免被标签固化自我认知。
+MBTI</p></div></div></details></article></section><section class="chapter" id="c04"><h2>04　心理发展与心理健康</h2><article class="item" id="k04a" data-stars="2"><div class="row"><input data-topic="k04a" type="checkbox" aria-label="标记已掌握：心理发展、健康标准和健康行为"><span class="code">04A</span><h3>心理发展、健康标准和健康行为</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=04a" aria-label="心理发展、健康标准和健康行为的练习题">练习 2 题 ↗</a></div><p>心理发展来自成熟、环境、学习和主动适应的交互，贯穿整个生命历程，各阶段的发展任务不同，同龄人也可有很大差异。</p><p>心理健康可从自我接纳、情绪调节、人际关系、现实适应和生活功能等维度考察；短暂情绪波动与持续功能失调需结合情境和程度判断。</p><p>健康行为包括促进健康、避免危险和及时就医等行为。分析行为时，可找个人信念和动机、环境可及性与社会支持，再把目标具体为可观察行动。</p><div class="detail">复习依据　《医学心理学》第8版，书页 61–65</div></article><article class="item" id="k04b" data-stars="2"><div class="row"><input data-topic="k04b" type="checkbox" aria-label="标记已掌握：胎儿期、婴幼儿期和学龄期心理健康"><span class="code">04B</span><h3>胎儿期、婴幼儿期和学龄期心理健康</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=04b" aria-label="胎儿期、婴幼儿期和学龄期心理健康的练习题">练习 1 题 ↗</a></div><p>胎儿期的重点是维护孕产妇身心健康及适宜的生长环境。婴儿借助稳定、敏感、可预期的照料形成安全感和依恋。幼儿在游戏与互动中发展语言、自主性、规则意识和情绪调节。</p><p>学龄儿童进入规则明确的集体，学习任务、同伴关系、自我评价和家庭期待都会影响适应。持续拒学或躯体不适可同时从学校困难、家庭变化和身体状况寻找线索。</p><p>维护重点可按“稳定照料—支持探索—培养能力和归属”串联；评价发展应同时考虑功能和环境。</p><div class="detail">复习依据　《医学心理学》第8版，书页 65–68</div></article><article class="item" id="k04c" data-stars="2"><div class="row"><input data-topic="k04c" type="checkbox" aria-label="标记已掌握：青少年、成年及老年阶段的适应"><span class="code">04C</span><h3>青少年、成年及老年阶段的适应</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=04c" aria-label="青少年、成年及老年阶段的适应的练习题">练习 1 题 ↗</a></div><p>青春期要适应身体变化、同伴影响和自我同一性探索；支持自主决策时仍需保留清楚的规则和求助渠道。青年期常面临学业转职业、独立生活、人际亲密和自我定位。</p><p>成年早中期可能同时承担职业、家庭、亲子与照护角色，任务冲突及长期负荷会影响健康。可通过明确角色边界、求助和调整负荷恢复日常功能。</p><p>老年期的退休、丧失、躯体病和社会网络变化可造成心理负担。维持参与感、有意义的活动和社会联系，并区分一般认知变化与需要评估的持续功能下降。</p><div class="detail">复习依据　《医学心理学》第8版，书页 68–74</div></article><article class="item" id="k04d" data-stars="2"><div class="row"><input data-topic="k04d" type="checkbox" aria-label="标记已掌握：健康行为的分类和改变条件"><span class="code">04D</span><h3>健康行为的分类和改变条件</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=04d" aria-label="健康行为的分类和改变条件的练习题">练习 1 题 ↗</a></div><p>促进健康行为如规律运动、定期体检和合理膳食，健康危害行为可分不良生活方式、日常有害行为、致病性行为模式和不良病感行为。虽有交叉，考题看行为是否发生在感知异常到求医与康复的过程中。</p><p>维持健康行为受到健康认知、风险估计、信念、预期收益、自我效能、家庭支持、工作条件和资源可及性影响。能理解风险与能坚持行动是两个不同环节。</p><p>制定行为目标时写明何时、何地和做多少，商议现有障碍与应对安排，再根据反馈调整。</p><div class="detail">复习依据　《医学心理学》第8版，书页 63–65</div></article></section><section class="chapter" id="c05"><h2>05　心理应激</h2><article class="item" id="k05a" data-stars="3"><div class="row"><input data-topic="k05a" type="checkbox" aria-label="标记已掌握：应激的概念、发展与三种模型"><span class="code">05A</span><h3>应激的概念、发展与三种模型</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=05a" aria-label="应激的概念、发展与三种模型的练习题">练习 4 题 ↗</a></div><p>应激是个体面临并觉察环境变化构成威胁或挑战时作出适应与应对的过程，也可由内在刺激引起。伯纳德强调内环境相对恒定，坎农以稳态和应急反应说明机体调动资源，塞里提出一般适应综合征。</p><p>拉扎勒斯认知评价模型分初级与次级。初级估计是否损失、威胁或挑战，次级估计资源与可采取的措施。新信息可带来再评价。仅凭客观事件严重程度无法预测每个人的体验。</p><p>系统模型强调多个变量互相影响、互为因果，动态平衡或失衡关系健康，认知起关键作用，人格起核心作用。姜乾金等的过程模型按生活事件或应激源→认知评价、应对、社会支持、人格特征→心理、行为和生理反应→健康或疾病组织。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 9–14 页；《医学心理学》第8版，书页 75–81</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 9–14 页</summary><div class="course-pages"><div class="course-page" id="src-stress-9"><h4>第 9 页</h4><p>一、应激的概念与发展
+应激（stress）：个体面临并觉察到环境变化对机体有威胁或挑战时做出的适应性和应对性反应的过程。
+内部环境 稳态与应激 一般适应综合征
+伯纳德（Bernard C） 坎农（Cannon W） 塞里（Selye H）
+生命维持的关键是机 机体在面对环境变化 最早系统使用应激概念，
+体内部环境的稳定。 时保持内环境稳定的 说明机体受到威胁时所过程称作“内稳态”。 发生的调节反应。</p></div><div class="course-page" id="src-stress-10"><h4>第 10 页</h4><p>一般适应综合症
+General Adaptation Syndrome (GAS)
+三大症状 刺激前 刺激后
+肾上腺肥大牛卵巢提取物
+失 血
+胸腺，淋巴节萎缩 感 染
+低 温
+中 毒
+胃溃疡</p></div><div class="course-page" id="src-stress-11"><h4>第 11 页</h4><p>一、应激的概念与发展
+应激（stress）：个体面临并觉察到环境变化对机体有威胁或挑战时做出的适应性和应对性反应的过程。
+内部环境 稳态与应激 一般适应综合征
+伯纳德（Bernard C） 坎农（Cannon W） 塞里（Selye H）
+应激刺激导致机体出现损伤和抗损伤反应，损伤和抗损伤因素均可导致疾病的发生。长期应激会引发和加重许多疾病，如冠心病、高血压、糖尿病、
+抑郁与焦虑障碍等。</p></div><div class="course-page" id="src-stress-12"><h4>第 12 页</h4><p>二、应激的理论模型
+（一）应激的认知评价模型（Lazarus R，20世纪60年代）
+个体在面对应激源时，会进行两个基本的评价。
+初级评价 次级评价
+个体评估刺激是否具有威胁、 个体评估自己是否有足够的
+挑战或损失的性质。 资源来应对这个威胁或挑战。</p></div><div class="course-page" id="src-stress-13"><h4>第 13 页</h4><p>二、应激的理论模型
+（二）应激的系统模型
+应激不是单向的从因到果或从刺激到反应的过程，而是多因素相互作用的系统。
+应激是多因素的系统。
+各因素互相影响，互为因果。
+基本特征 • 各因素之间动态的平衡或失衡决定健康或患病。
+认知因素在平衡和失衡中起关键作用。
+人格因素起核心作用。
+应激的系统模型示意图</p></div><div class="course-page" id="src-stress-14"><h4>第 14 页</h4><p>二、应激的理论模型
+（三）应激的过程模型（国内学者 姜乾金 等）
+个体在应激源作用下，通过认知评价、应对评价、社会支持和人格特征等中间多因素的影响或中介，最终以心理生理反应表现出来的作用“过程”。
+应激源 应激中介变量 应激反应
+生 认知评价 应对方式 心理反应
+健康 活
+行为反应 事
+疾病 件 生理反应
+社会支持 人格特征
+应激的过程模型示意图</p></div></div></details></article><article class="item" id="k05b" data-stars="3"><div class="row"><input data-topic="k05b" type="checkbox" aria-label="标记已掌握：应激心理中介、支持假说和人格"><span class="code">05B</span><h3>应激心理中介、支持假说和人格</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=05b" aria-label="应激心理中介、支持假说和人格的练习题">练习 6 题 ↗</a></div><p>认知评价看事件的危险与可能损害，再评估选择和资源。问题关注应对指向实际问题，如寻找信息、制定计划并落实，情绪关注应对指向情绪反应，如倾诉、放松、调节解释。课件应对图也列面对、回避、求助、否认、合理化、升华、自控、幽默、发泄等，策略效果与情境和长期后果有关。</p><p>客观支持是实际帮助和社会网络，主观支持是被理解、被接纳和对支持的满意感。缓冲假说强调支持减弱压力对健康的负面作用，独立作用假说强调社会联系本身也与较好的健康有关。</p><p>课件用A型的紧迫、竞争和敌意，B型的从容、耐心、合作，C型的情绪压抑、克制来演示人格差异。课件图的冠心病和肿瘤倍数是历史风险说法，不能做个体预测。心理防御可辨否认现实事实、压抑内在冲突、反向形成、投射、转移与升华。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 30–34 页；《医学心理学》第8版，书页 81–83</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 30–34 页</summary><div class="course-pages"><div class="course-page" id="src-stress-30"><h4>第 30 页</h4><p>一、应激的心理中介
+（一）认知评价
+认知评价（cognitive appraisal）：个体对遇到的生活事件的性质、程度和可能的危害情况作出估计。
+初级评价
+Primary appraisal
+次级评价
+secondary appraisal
+拉扎勒斯图示从初评事件的性质到次评应对资源及策略，随着应对和情境改变可再次评价。</p></div><div class="course-page" id="src-stress-31"><h4>第 31 页</h4><p>一、应激的心理中介
+（二）应对方式
+应对方式（coping style）是指个体为了解决生活事件和减轻事件对自身影响，所采用的带有个人特点的方法和策略，故又称为应对策略（coping strategy）。
+问题关注 情绪关注
+应对 应对
+应对策略是针对事件或问题 应对策略是针对个体的情绪反应</p></div><div class="course-page" id="src-stress-32"><h4>第 32 页</h4><p>一、应激的心理中介
+（二）应对方式
+图5-4将评价、应激反应和应对相联。例示计划、面对、求助、再评价、回避、否认、倾诉、幽默、放松、退化等。</p></div><div class="course-page" id="src-stress-33"><h4>第 33 页</h4><p>一、应激的心理中介
+缓冲作用假说 独立作用假说
+（三）社会支持
+社会支持（social support）是指个体与亲属、朋友、同事、伙伴以及家庭、单位、党团、工会等社会各方面产生的精神上和物质上的联系程度。
+客观支持 主观支持
+客观支持指一个人与社会所发生的客观 • 主观支持指个体体验到在社会中被尊重、
+的或实际的联系程度，例如得到物质上 被支持、被理解和满意的程度。
+的直接援助以及建立社会网络。 • 许多研究证明，个体感知到的支持程度社会网络是指稳定的（如家庭、婚姻、 与社会支持的效果是一致的。
+朋友、同事等）或不稳定的（非正式团
+体、暂时性的交际等）社会关系连接形
+成的结构。</p></div><div class="course-page" id="src-stress-34"><h4>第 34 页</h4><p>认知评价
+一、应激的心理中介 应对方式
+社会支持
+（四）人格特征 个性特征 应激反应
+（Cancer-prone Personality）
+图示A、B、C型及人格与认知评价、应对、支持、应激反应的反馈联系。图中的倍数属于历史说法。</p></div></div></details></article><article class="item" id="k05c" data-stars="3"><div class="row"><input data-topic="k05c" type="checkbox" aria-label="标记已掌握：应激反应、战斗或逃跑及三阶段"><span class="code">05C</span><h3>应激反应、战斗或逃跑及三阶段</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=05c" aria-label="应激反应、战斗或逃跑及三阶段的练习题">练习 4 题 ↗</a></div><p>应激反应包括生理、认知、情绪、行为与社会功能变化。坎农的应急反应中，交感－肾上腺髓质系统激活，心率、心肌收缩力、血压、呼吸频率或潮气量上升，脑和骨骼肌血流增多，皮肤及消化道血流相对减少，也伴脂肪与肝糖原动员和凝血变化。</p><p>塞里GAS先警觉期（原题也称警戒期），动员并有体重下降、肾上腺变化；随后抵抗或耐受期（原题称阻抗期），资源和激素维持相对稳定；最后衰竭或耗竭期，长期负荷下出现功能失调。早期动物实验的典型变化包括肾上腺增大、胸腺和淋巴组织萎缩、胃部溃疡。</p><p>认知反应可有偏执化、灾难化、反复沉思、闪回与闯入；情绪反应有焦虑、抑郁、恐惧、愤怒。积极行为包括问题解决和情绪调节；适应不良行为包括逃避回避、退化依赖、敌对攻击、无助自怜、物质滥用。退化按行为来分。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 39–46 页；《医学心理学》第8版，书页 83–89</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 39–46 页</summary><div class="course-pages"><div class="course-page" id="src-stress-39"><h4>第 39 页</h4><p>一、概念
+应激反应（stress reaction）：个体因为应激源所致的各种生物、心理、社会、行为方面的变化，也称为应激的心身反应（psychosomatic response）。
+应激的生理反应 应激的心理反应</p></div><div class="course-page" id="src-stress-40"><h4>第 40 页</h4><p>二、应激的生理反应
+➢1929年，坎农提出“应急”或“战斗或逃跑”反应。
+➢20世纪30年代，塞里提出“一般适应综合征（general adaptation syndrome，GAS）”。
+➢瑞士生理学家赫斯发现：大脑的某些部位决定和协调内脏器官功能，自主功能的中心在脑底部即延髓、间脑，特别是在下丘脑。
+➢1967年，盖尔霍恩在赫斯研究的基础上，提出自主-整合理论模型，即有机体通过两个相互作用又相互对立的神经生物系统的动态稳定来调节自主神经系统及躯体内脏功能，包括非特应系统（ergotropic system）和向营养性系统（trophotropic system）。</p></div><div class="course-page" id="src-stress-41"><h4>第 41 页</h4><p>二、应激的生理反应
+（一）应急反应（emergency reaction）
+应急反应：个体在感受到威胁与挑战时，机体发生的“战斗或逃跑”（fight or flight ）反应。
+应急反应在动物的防御反应（defense reaction）和人的积极应对反应（active coping reaction）
+中能观察到。
+应急反应时涉及的生理变化：
+➢交感-肾上腺髓质系统激活，交感神经兴奋。
+➢心率加快，心肌收缩力增强，血压升高。
+➢呼吸频率加快，潮气量增加。
+➢脾脏缩小，脑和骨骼肌血流量增加，皮肤、黏膜和消化道的小动
+脉收缩，血流量减少。
+➢脂肪动员为游离脂肪酸，肝糖原分解为葡萄糖；凝血时间缩短等。</p></div><div class="course-page" id="src-stress-42"><h4>第 42 页</h4><p>二、应激的生理反应
+（二）一般适应综合征
+1. 警觉期：表现为体重减轻、肾上腺
+皮质增大。外周反应为肾上腺素分泌增
+加，血压升高，脉搏与呼吸加快，心脑
+血管血流量增加，血糖升高。
+2.抵抗期或耐受期：表现为体重恢复正
+常，肾上腺皮质变小，淋巴结恢复正常，
+激素水平恒定。
+3.衰竭期：表现为肾上腺增大，最终耗
+竭。体重再次减轻，淋巴系统功能紊乱，
+激素水平再次升高后降低。
+GAS折线示意阻抗水平先受冲击而下降，抵抗期可暂时维持，长期负荷下的衰竭期再下降。</p></div><div class="course-page" id="src-stress-43"><h4>第 43 页</h4><p>三、应激的心理反应
+（一）认知性应激反应
+4.闪回与闯入性
+1.偏执 2.灾难化 3.反复沉思
+应激后出现认知狭 • 应激事件后，过分 • 不由自主地对应激 • 灾难性事件后，生窄、偏激、钻牛角 强调事件的潜在消 事件反复思考，阻 活中常不由自主地尖，变得固执、蛮 极后果，引发了整 碍了适应性应对策 闪回灾难的影子，
+不讲理。 日惴惴不安的消极 略（如升华、宽恕 就好像重新经历一情绪和行为障碍。 等机制）的出现， 样。 • 过分地自我关注，注使适应受阻。 意自身的感受、想法、 • 脑海中突然闯入一信念等内部世界，而 • 这种反复思考常带 些灾难性痛苦情境非外部世界。 有强迫症状的性质。 或思维内容，表现为挥之不去。</p></div><div class="course-page" id="src-stress-44"><h4>第 44 页</h4><p>三、应激的心理反应
+（二）情绪性应激反应
+紧张不安、急躁、担忧的情绪状态。 1.焦虑
+消极、悲观的情绪状态，兴趣活动减退，
+2.抑郁
+言语活动减少，无助感、无望感强烈。
+情绪反应
+企图摆脱有特定危险的情境或对象时 3.恐惧
+的情绪状态。
+4.愤怒 与健康和疾病关系最直接的应激情绪反应。</p></div><div class="course-page" id="src-stress-45"><h4>第 45 页</h4><p>三、应激的心理反应
+（三）行为性应激反应 （积极的/ 适应不良的）
+问题解决策略：寻求社会支持；获得解决问题需
+要的信息；制订解决问题需要的计划；面对问题，
+找到切入点。
+1.积极的行为性应激反应
+情绪缓解策略：宣泄情绪；改善认知；行为放松
+训练。</p></div><div class="course-page" id="src-stress-46"><h4>第 46 页</h4><p>三、应激的心理反应
+（三）行为性应激反应
+逃避与回避：远离应激源。
+退化与依赖：退行至小孩的阶段，常伴有依
+2.适应不良的行为性 赖心理和行为。
+应激反应 • 敌对与攻击：愤怒、攻击行为。
+无助与自怜：无能为力、孤芳自赏等。
+物质滥用：饮酒、吸烟或服用某些药物。</p></div></div></details></article><article class="item" id="k05d" data-stars="3"><div class="row"><input data-topic="k05d" type="checkbox" aria-label="标记已掌握：妊娠病例中的应激源、中介与结局"><span class="code">05D</span><h3>妊娠病例中的应激源、中介与结局</h3><span class="stars">★★★</span></div><p>课件以孕24周、有反复流产史且因少量出血和腹部紧缩就诊的案例导入。生物层级包括妊娠、身体不适与既往史；社会层级包括家庭收入依赖丈夫一人、单位裁员带来的经济不确定性；心理层级包括对流产和未来失业的预期、焦虑、个体脆弱性与应对方式。</p><p>丈夫当轮未被裁，患者对未来的灾难性预期仍能构成心理负担。既往经历可加强威胁评价，家庭支持和实际经济保障可成为次级评价中的资源。</p><p>先兆流产是课件案例的躯体临床背景。案例用于分析心理社会变量可能怎样参与反应与病程，单个病例无法归因于心理压力。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 2–3 页；《医学心理学》第8版，书页 75–80</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 2–3 页</summary><div class="course-pages"><div class="course-page" id="src-stress-2"><h4>第 2 页</h4><p>案例：
+病人林某，女，35岁、已婚，孕24周，就诊当天上午病人有腹部间或紧缩感、隐痛、出现阴道少量暗红色流血，病人担心会发生流产而紧急前来医院妇产科就诊。病人消瘦、愁容满面，诉到现在为止平时还有孕吐，频繁干呕、食欲不佳状况，就医时非常焦虑自己是否会流产。
+既往史：病人24岁结婚，初孕年龄25岁，孕5次，流产4次，足月产
+1次（第2次怀孕），存活子女1人（女儿）。既往总体健康，但容易感冒发烧、身体较弱，不能劳累，否认高血压、糖尿病、心脏病等慢性疾病史。
+行各类检查后初步诊断：先兆流产
+询问得知，病人由于身体弱，学历也不高，一直没有工作，平时照顾家庭及9岁的女儿，夫妻两一直有再要一个孩子的想法。丈夫工作是家庭唯一经济来源，但一周前丈夫单位裁员，尽管丈夫不在本次裁员范围，
+但病人非常忧虑丈夫接下来是否也会面临裁员。
+提问：在生物—心理—社会三个维度中，思考从心理和社会两个维度病人形成目前问题的原因。（讨论2-3分钟，产生了什么问题？）</p></div><div class="course-page" id="src-stress-3"><h4>第 3 页</h4><p>第五章 ……心理应激生 物 （其它因素）
+第六章 心身疾病
+丈夫被裁的
+风险
+生活事件社 会
+先兆流产
+既往流产史
+人格（脆弱性）
+人格 认知方式心 理
+情绪风格
+行为风格</p></div></div></details></article><article class="item" id="k05e" data-stars="3"><div class="row"><input data-topic="k05e" type="checkbox" aria-label="标记已掌握：心理应激的双重意义与相关异常"><span class="code">05E</span><h3>心理应激的双重意义与相关异常</h3><span class="stars">★★★</span></div><p>适度应激可动员潜能、维持功能、训练适应。过强或长期应激可伴疲劳、睡眠差、食欲差和情绪不稳，可影响躯体病程及社会功能。“亚健康”是课件用于描述此状态的术语，学习时要写出具体表现。</p><p>课件列急性应激障碍、创伤后应激障碍和适应障碍。急性例强调重大刺激之后很快出现短暂失衡，可有重现、回避、麻木、警觉或分离。PTSD重点在创伤后持续的侵入性回忆或梦、闪回、回避或麻木、警觉增高和功能受损，可延迟出现。</p><p>适应障碍重在生活应激之后的情绪、行为不适应与功能受损，可有心悸、出汗等反应。区分时同时看事件性质、出现和持续时间、核心症状、功能与风险；课件中的时间描述属于教学口径。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 15–20 页；《医学心理学》第8版，书页 77–78、105–115</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 15–20 页</summary><div class="course-pages"><div class="course-page" id="src-stress-15"><h4>第 15 页</h4><p>三、心理应激的意义
+（一）心理应激的积极意义
+适度的心理应激能够激发个人 01 02 适度心理应激对维持人的正常的潜能和动力，帮助其建立抗功能活动有积极作用。
+压与适应的能力。</p></div><div class="course-page" id="src-stress-16"><h4>第 16 页</h4><p>三、心理应激的意义
+（二）心理应激的消极作用
+精神心理障碍 亚健康状态
+急性应激障碍（ASD）、创伤后 常表现为疲劳、失眠、食欲差、情 01 02
+应激障碍（PTSD）、适应障碍等。 绪不稳等。持续发展可进入“潜临床阶段”。</p></div><div class="course-page" id="src-stress-17"><h4>第 17 页</h4><p>三、心理应激的意义
+精神心理障碍
+（1）急性应激障碍（acute stress disorder，ASD）：遭遇强烈的精神刺激（如自然灾害、严重攻击、战争、亲人离丧、性侵犯）后数分钟至数小时起病，出现短暂应激反应，大多历时较短。
+➢症状特点
+创伤性重现体验、回避与麻木、高度警觉。
+分离症状，表现为麻木、情感反应迟钝、人格解体等。
+早期茫然并伴意识障碍。
+精神病性症状，表现为激越、话多、妄想等。</p></div><div class="course-page" id="src-stress-18"><h4>第 18 页</h4><p>2天前的傍晚，患者儿子与女朋友在公园里散步时，被歹
+徒杀害。当晚，患者获知噩耗后，赶往公安机关。在其儿子及
+未婚媳妇尸体旁，患者当即晕厥。数分钟后醒来，出现言语不 精神性抑制连贯，意识清晰度下降，不认识亲人，拒绝承认尸体是自己的孩子。反复念叨：“他们到外面玩去了，你们不要开玩笑，这是什么地方？”“他们不会死的，他们是和妈妈开玩笑，想吓唬妈妈的，他们去旅行结婚了”。给患者服镇静剂后，方安静下来。第二天醒来后，出现情绪波动明显，时常嚎啕大哭。反复责备自己：“那天我要是把他们留在身边就好了”。对别人精神性兴奋的劝解十分反感，容易被激怒,情绪波动非常明显。入院后表现情绪激越，坐立不安，不配合，不愿意多说话，定向力障碍
+，检查不合作，难以建立正常交谈。</p></div><div class="course-page" id="src-stress-19"><h4>第 19 页</h4><p>三、心理应激的意义
+精神心理障碍
+（2）创伤后应激障碍（post-traumatic stress disorder，PTSD）：个体受到异常威胁性或灾难性事件所引发的强烈的无助、恐惧、焦虑或厌恶等心理反应，常延迟出现并长期持续，
+通常延迟在事发1个月后，有些则在创伤后数月至数年延迟发作。
+➢症状特点
+长期的焦虑反应，主要症状包括持续的反复闯入性体验、持续的警觉性增高、对创伤事件持久的回避及对一般事物的麻木。
+侵入性回忆或闪回，创伤体验有时可出现在梦中。
+创伤常引发非常强烈的负性情绪，如恐惧、紧张和焦虑。这些情绪常可持续终身。
+兴趣范围缩小，对创伤有关的人和事出现选择性遗忘。
+个体出现过分警觉、易激惹或易怒、惊跳反应、坐立不安、注意力不集中。</p></div><div class="course-page" id="src-stress-20"><h4>第 20 页</h4><p>三、心理应激的意义
+精神心理障碍
+（3）适应障碍：个体经历应激事件后出现了反应性情绪障碍、适应不良行为障碍和社会功能受损等。
+➢症状特点
+以情绪和行为异常为主，常见焦虑不安、抑郁、胆小害怕、注意力难以集中、
+易激惹。
+常伴有自主神经系统紊乱，如心悸、出汗等。
+适应不良行为包括逃避退缩、攻击敌视等。</p></div></div></details></article><article class="item" id="k05f" data-stars="3"><div class="row"><input data-topic="k05f" type="checkbox" aria-label="标记已掌握：应激源的三种分类与SRRS"><span class="code">05F</span><h3>应激源的三种分类与SRRS</h3><span class="stars">★★★</span></div><p>应激源是触发应激的内外刺激，是否出现紧张还取决于强度、持续时间、个体评价及资源。按性质分躯体性、心理性、社会性、文化性；按生活事件性质分正性与负性；按内容分工作、家庭、人际、经济、自然或社会环境、个人健康、个人成长七类。</p><p>霍姆斯与拉赫1967年的社会再适应评定量表（SRRS）列43种事件，以生活变化单位LCU表示重新适应的负担。课件表中配偶亡故100分，家庭、健康、工作、搬家和成就等都有权重。新婚等正性事件也可能要求适应，故能计入刺激量。</p><p>课件以过去一年累计LCU教学举例：约150以下为无明显问题，150～199轻度、200～299中度、≥300重要生活危机，并列旧研究比例33%、50%、86%。这些数字描述既往研究，不能当作现在的个体患病概率或诊断界值。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 22–28 页；《医学心理学》第8版，书页 78–80</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 22–28 页</summary><div class="course-pages"><div class="course-page" id="src-stress-22"><h4>第 22 页</h4><p>一、应激源的概念
+➢应激源（stressor）：是指引起应激的刺激，通常是指那些触发应激反应的外部或内部刺激。
+➢并非所有应激源均能使个体体验到紧张，这与刺激物的性质、强度、持续时间、新颖性、不可预测性等特点有关。
+➢如果生活变化（生活事件）过大、过多、过快、持续过久，可能会引起过强、过久的心理应激，
+进而损害个体健康。</p></div><div class="course-page" id="src-stress-23"><h4>第 23 页</h4><p>一、应激源的概念
+➢霍姆斯和拉赫编制了社会再适应评定量表（Social Readjustment Rating Scale，
+SRRS），列出了43种生活事件，采用生活变化单位（life change unit，LCU）来表示事件对个体的心理刺激强度</p></div><div class="course-page" id="src-stress-24"><h4>第 24 页</h4><p>社会再适应量表（Holmes &amp; Rahe，1967）
+生活改变事项 压力感* 生活改变事项 压力感*
+1. 配偶亡故 100 18. 改变行业 36
+2. 离婚 73 19. 夫妻争吵加剧 35
+3. 夫妻分居 65 20. 借债过万元（美金） 31
+4. 牢狱之灾 63 21. 负债未还，抵押被没 30
+5. 家族亲人亡故 63 收
+6. 个人患病或受伤 53 22. 改变工作职位 29
+7. 新婚 50 23. 子女成年离家 29
+8. 失业 45 24. 涉讼 29
+9. 夫妻分居恢复同 45 25. 个人有杰出成就 28
+居 26. 妻子新就业或刚离职 26
+10. 退休 45 27. 初入学或毕业 26
+11. 家族中有人生病 44 28. 改变生活条件 25
+12. 怀孕 40 29. 个人改变习惯 24
+13. 性关系适应困难 39 30. 与上司不和睦 23
+14. 家庭添进新人口 39 31. 搬家 20
+15. 失业重新整顿 39 32. 转学 20
+16. 财务状况改变 38 33. 改变休闲方式 19
+17. 亲友亡故 37 …… ……
+*压力感，即指生活变化单位（life change unit，LCU）</p></div><div class="course-page" id="src-stress-25"><h4>第 25 页</h4><p>过去一年中LCU累积加分与疾病的关系
+LCU（分） 严重程度 患病比例（％）
+0－150 无明显问题
+150－199 轻度生活危机 33
+200－299 中度生活危机 50
+≥300 重要生活危机 86
+通过回顾性与前瞻性调查表明，LCU升高与心性猝死、心肌
+梗死、结核病、白血病、糖尿病、多发性硬化等多种疾病有明
+显相关。心理上的丧失感对健康的危害最大，如中年丧偶、老
+年丧子以及意外事故对健康的影响。</p></div><div class="course-page" id="src-stress-26"><h4>第 26 页</h4><p>二、应激源的分类
+1.躯体应激源 2.心理应激源
+按应激源的
+3.社会应激源 性质分类 4.文化应激源</p></div><div class="course-page" id="src-stress-27"><h4>第 27 页</h4><p>二、应激源的分类
+按生活事件 负性生活事件 正性生活事件
+的性质分类</p></div><div class="course-page" id="src-stress-28"><h4>第 28 页</h4><p>二、应激源的分类
+1.工作事件 2.家庭事件
+4.经济事件
+3.人际关系事件
+按生活事件
+的内容分类
+6.个人健康事件
+5.自然/社会环境事件
+7.个人成长事件</p></div></div></details></article><article class="item" id="k05g" data-stars="3"><div class="row"><input data-topic="k05g" type="checkbox" aria-label="标记已掌握：应激生理系统和细胞分子中介"><span class="code">05G</span><h3>应激生理系统和细胞分子中介</h3><span class="stars">★★★</span></div><p>课件介绍克鲁索、戈尔德1992年的应激系统概念：中枢的促皮质激素释放激素系统、蓝斑－去甲肾上腺素/自主神经系统与外周效应器相连，神经、内分泌、免疫相互调节。</p><p>课件列八块：交感－肾上腺髓质系统迅速动员；自主神经交感和副交感调节；HPA轴经下丘脑CRH、垂体ACTH、肾上腺皮质糖皮质激素；内源性阿片参与应激性镇痛或应对；性腺轴可受抑制；肾素－血管紧张素－醛固酮系统参与血压与水钠调节；免疫反应可抑制或紊乱；边缘系统等脑区参与情绪和行为调节。</p><p>细胞与分子机制包括氧化应激、细胞凋亡、代谢异常和神经营养因子分泌异常。要区分中枢或外周调节系统与下游细胞变化。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 35–37 页；《医学心理学》第8版，书页 82–84</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 35–37 页</summary><div class="course-pages"><div class="course-page" id="src-stress-35"><h4>第 35 页</h4><p>二、应激的生理中介
+（一）应激系统
+克鲁索和戈尔德于1992年提出“应激系统”的概念，认为应激系统是应激综合征的效应器。应激系统的概念强调应激相关的生理基础是一个复杂的、互动的整体，应激反应通常是通过神经系统、内分泌系统和免疫系统的中介途径而发生的。
+“应激系统” • 促皮质激素释放激素、蓝斑-去甲肾上腺素/自主神经系统包括 • 外周效应器（垂体-肾上腺皮质轴和自主神经系统支配的组织）</p></div><div class="course-page" id="src-stress-36"><h4>第 36 页</h4><p>（一）应激系统
+1.交感-肾上腺髓质系统 2.自主神经系统
+是机体面对急性应激时，尤其是个体认为具有 由下丘脑进行调节，通过交感神经和副交感神威胁性的情形时发生反应的功能系统。 经的平衡调节机体的放松和应激水平。
+3.下丘脑-垂体-肾上腺皮质轴
+应激 4.内源性阿片系统 下丘脑释放促肾上腺皮质激素释放激素，传送可能在应激时起到积极应对的作用。 到腺垂体，引起腺垂体分泌促肾上腺皮质激素，
+生理 再引起肾上腺皮质分泌肾上腺皮质激素。
+中介 5.性腺轴 6.肾素-血管紧张素-醛固酮系统
+应激时下丘脑-垂体-肾上腺皮质轴激活，作用 应激时，肾素-血管紧张素-醛固酮系统激活，
+相关 于下丘脑，对性腺轴的功能产生影响，可导致 使血压升高，同时促使肾脏对水、钠的重吸收繁殖能力受损。 增加，进而导致水、钠排泄减少。
+成分
+7.免疫系统 8. 情绪脑区
+由免疫器官、免疫细胞和免疫分子组成。当暴 一般认为边缘系统为“情绪脑区”，与情绪反露于不可控制的应激刺激时，一开始人体免疫 应有关的生理活动的控制有关，是下丘脑内控功能受到抑制，随后可能出现免疫增强或紊乱。 制情绪行为反应的中枢。</p></div><div class="course-page" id="src-stress-37"><h4>第 37 页</h4><p>（二）应激生理中介相关的细胞与分子机制
+1.氧化应激 2.细胞凋亡
+应激生理中介相关的
+细胞与分子机制
+4.神经营养因子分泌异常 3.代谢异常</p></div></div></details></article><article class="item" id="k05h" data-stars="3"><div class="row"><input data-topic="k05h" type="checkbox" aria-label="标记已掌握：个体六环节和群体七方面的应激管理"><span class="code">05H</span><h3>个体六环节和群体七方面的应激管理</h3><span class="stars">★★★</span></div><p>个体逐环节管理：处理应激源，修正认知评价，增强有效应对，增加可感知和客观社会支持，考虑人格及一贯应对特征，处理过强的心身反应。例：减少职业冲突、筛查过度灾难化的认知、增加实际支持、在合适情境练习放松或正念。</p><p>课件把寻求支持、发现意义、适当幽默、保持活动、转移注意、宽恕等与过度自我关注、反复沉思、拖延及敌对对照。心率、血压、皮肤反应等可作为生理观察指标，结合病史与情境解释。</p><p>群体措施列增强社会支持、组织健康促进计划、训练应激管理、改善环境、促进参与与归属、危机干预及心理援助、培养积极组织文化。改变制度与环境可直接降低压力源，培训则增加应对资源。</p><div class="detail">复习依据　心理应激（刘欢欢，第8版课件） 第 48–55 页；《医学心理学》第8版，书页 86–89</div><details class="course-material"><summary>心理应激（刘欢欢，第8版课件） · 第 48–55 页</summary><div class="course-pages"><div class="course-page" id="src-stress-48"><h4>第 48 页</h4><p>应激源 应激中介变量 应激反应
+个体层面应激管理： 认知评价 应对方式 心理反应
+生 健康
+活 行为反应
+事 疾病 生理反应
+件 社会支持 人格特征
+应激的过程模型示意图
+群体层面应激管理：</p></div><div class="course-page" id="src-stress-49"><h4>第 49 页</h4><p>一、个体层面的应激管理
+（一）针对应激源刺激的管理
+针对某些职业应激的健康促进项目
+通过减少特定人群的“客观”应激刺激（如与家人相处的时间太少），来减少应激相关的心身疾病的发生。
+在个人层面的应激管理上
+需要对一个人的生活现状有系统和全面的了解，将其置于大的生活框架中，获得包括家庭生活、工作情况、人际关系、经济状况、健康状况等方面的详细信息。</p></div><div class="course-page" id="src-stress-50"><h4>第 50 页</h4><p>一、个体层面的应激管理
+（二）针对认知评价的管理
+对生活事件的认知评价直接影响个体的应对活动和最终的心身反应性质和程度，是生活事件到应激反应的关键中介因素之一。
+对于筛选出来的应激易感个体，可以进行认知层面的干预，对应激的管理有重要意义。
+对初次确诊为乳腺癌的病人进行应激相关认知评价评估，筛选出应激易感个体，进行重点干预，可减轻应激给个体带来的危害。</p></div><div class="course-page" id="src-stress-51"><h4>第 51 页</h4><p>一、个体层面的应激管理
+（三）针对应对方式的管理
+积极的应对方式 消极的应对方式
+积极应对、加强有效的应对过 • 躲避应对、破坏有效的应对过
+程的因素：获得社会支持、寻 程的因素：反复沉思、过度的
+求意义、使用幽默、与他人比 自我关注、拖延、敌对体验等。
+较（向下比较）、暴露秘密、
+保持活跃、转移注意力和正念
+冥想以及宽恕等。</p></div><div class="course-page" id="src-stress-52"><h4>第 52 页</h4><p>一、个体层面的应激管理
+（四）针对社会支持的管理
+社会支持，包括主观体验到的支持，具有减轻应激的作用。例如：
+对经历失业、应激性生活事件、性侵犯和职业应激、无家可归和
+自然灾害的人群的研究表明，社会支持能起缓冲应激的作用。
+针对社会支持
+的管理
+社会隔离、缺少社会联系或社会规范控制本身可以成为非常强大的
+应激刺激。例如：缺乏社交技巧或缺乏社会支持，可以导致孤独、
+无望、焦虑和抑郁，以及持续的误解和失望。</p></div><div class="course-page" id="src-stress-53"><h4>第 53 页</h4><p>一、个体层面的应激管理
+（五）针对人格特征的管理
+人格特征是应激系统模型中的核心因素，是个体层面的应激管理需要考虑的重要内容。
+例如：
+为外向型人格提供更多社会支持。
+为责任心强的人设置合理的工作目标。
+培养个体的自我调节能力，通过心理训练，提高个体控制情绪、管理时间、解决问题的技能。</p></div><div class="course-page" id="src-stress-54"><h4>第 54 页</h4><p>一、个体层面的应激管理
+（六）针对应激反应的管理
+从生理层面的易感性入手，可以利用客观的测量，如测量心率、血压、手掌皮肤湿度、
+尿17-羟皮质类固醇水平等，筛选出在实验条件下处理应激性的信息的过程中生理反应较强烈、深入和持久的个体，为干预创造条件。
+很多精神科疾病与内科疾病共病，在经过恰当的精神科药物和心理治疗后，原有的内科疾病病情得到好转。</p></div><div class="course-page" id="src-stress-55"><h4>第 55 页</h4><p>二、群体层面的应激管理
+（一）增强社会支持
+（二）组织健康促进计划
+群体层面的应激管理涉及在组织、社区
+或社会群体中实施的策略，旨在减轻群 （三）开展应激管理培训
+体成员的压力和应激反应，提升整体的
+（四）改善环境条件
+适应能力和福祉。
+（五）促进参与和归属感
+（六）危机干预和心理援助
+（七）培养积极的组织文化</p></div></div></details></article></section><section class="chapter" id="c06"><h2>06　心身疾病</h2><article class="item" id="k06a" data-stars="3"><div class="row"><input data-topic="k06a" type="checkbox" aria-label="标记已掌握：心身疾病的狭义和广义、流行病学与范围"><span class="code">06A</span><h3>心身疾病的狭义和广义、流行病学与范围</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=06a" aria-label="心身疾病的狭义和广义、流行病学与范围的练习题">练习 3 题 ↗</a></div><p>狭义心身疾病指心理社会因素在发生、发展及转归中起重要作用，且具有明确病理基础和器官形态或组织改变的躯体器质性病。课件说明第8版采用狭义。广义同时纳入有重要心理社会因素参与的躯体功能障碍。</p><p>课件列我国研究中患病率20.5%～43.6%、综合医院门诊的心身相关就诊为26%～36%、住院相关研究为79.99%，以及相对疾病负担约三分之一。它们来自不同样本、范围与定义，不能合并为同一患病率使用。</p><p>分类表示例覆盖心血管（冠心病、阵发性心动过速、心律失常、高血压、原发性低血压、雷诺病）、呼吸（哮喘、过度通气、神经性咳嗽）、消化（胃与十二指肠溃疡、溃疡性结肠炎、肠易激、神经性厌食与呕吐）、内分泌（甲亢、糖尿病、艾迪生病）。</p><p>分类表另列泌尿生殖（夜尿、神经性尿频、性功能和月经或生育问题）、肌骨（类风湿关节炎、慢性痛、痉挛性斜颈）、神经（紧张性或血管性头痛）、皮肤（神经性皮炎、荨麻疹、多汗、瘙痒、湿疹）。该表按广义列举心身相关现象，个案仍需按定义评估。</p><div class="detail">复习依据　心身疾病（刘欢欢，第8版课件） 第 2、7–10 页；《医学心理学》第8版，书页 90–92</div><details class="course-material"><summary>心身疾病（刘欢欢，第8版课件） · 第 2、7–10 页</summary><div class="course-pages"><div class="course-page" id="src-psycho-2"><h4>第 2 页</h4><p>应激与心身疾病
+应激：个体面临并觉察到环境变化对机体有威胁或挑战时做出的适应性和应对性反应的过程。
+长期的应激反应可以损害身体健康，增加患心血管疾病、消化系统疾病等风险。
+（狭义）心身疾病：心理社会因素在疾病的发生、发展与转归过程中起重要作用的躯体器质性疾病。</p></div><div class="course-page" id="src-psycho-7"><h4>第 7 页</h4><p>一、心身疾病的概念
+（一）心身疾病的概念
+心身疾病（psychosomatic disease），又称心理生理疾病（psychophysiological disease）。
+广义的心身疾病：心理社会因素在疾病的发生、发展与转归过程中起重要作用的躯体器质性疾病和躯体功能障碍的总称。
+狭义的心身疾病：心理社会因素在疾病的发生、发展与转归过程中起重要作用的躯体器质性疾病。
+本教材提及的心身疾病采用狭义的概念，心理社会因素在这类疾病的发生、发展与转归过程中起重要作用，有明确的病理基础且器官出现了形态学改变或组织改变。</p></div><div class="course-page" id="src-psycho-8"><h4>第 8 页</h4><p>二、心身疾病的流行病学特征
+我国心身疾病患病率为20.5%～43.6%，近年来亦呈逐年上升的趋势，心身相关障碍就诊的人数占我国综合医院门诊就诊量的26%～36%，而住院病人心身相关障碍的患病率更是高达79.99%，由此造成的疾病负担已达到慢性非传染性疾病的1/3。</p></div><div class="course-page" id="src-psycho-9"><h4>第 9 页</h4><p>三、心身疾病的分类
+心身疾病的分类
+系统 心身疾病
+心血管系统 冠状动脉粥样硬化性心脏病、阵发性心动过速、心律不齐、原发性高血压、原发性低血压、雷诺病呼吸系统 支气管哮喘、通气过度综合征、神经性咳嗽消化系统 胃溃疡、十二指肠溃疡、溃疡性结肠炎、肠易激综合征、神经性厌食、神经性呕吐内分泌系统 甲状腺功能亢进、糖尿病、艾迪生病夜尿症、神经性尿频、勃起功能障碍、性欲减退、早泄、痛经、月经紊乱、功能失调性子宫出血、功能泌尿生殖系统性不孕症肌肉骨骼系统 类风湿关节炎、慢性疼痛、痉挛性斜颈神经系统 紧张性头痛、血管性头痛皮肤系统 神经性皮炎、慢性荨麻疹、多汗症、瘙痒症、湿疹</p></div><div class="course-page" id="src-psycho-10"><h4>第 10 页</h4><p>心
+身
+疾
+病
+的
+范
+畴
+心身图用循环、呼吸、消化、泌尿、皮肤等器官示例说明应激可以伴随多个系统的机能改变。</p></div></div></details></article><article class="item" id="k06b" data-stars="3"><div class="row"><input data-topic="k06b" type="checkbox" aria-label="标记已掌握：心身疾病的三类机制与发病四阶段"><span class="code">06B</span><h3>心身疾病的三类机制与发病四阶段</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=06b" aria-label="心身疾病的三类机制与发病四阶段的练习题">练习 8 题 ↗</a></div><p>心理动力学强调潜意识冲突与转化的历史解释，情感冲突可借躯体症状表达。解释功能性症状的转化举例，与课件狭义器质性定义需区分。</p><p>心理生理学四条路径是应激系统激活、心理－免疫相互作用、心理－行为影响、脑－肠轴。前两条可通过自主神经、HPA和免疫调节影响生理，行为路径可经睡眠、饮食、吸烟、运动和治疗行为，脑肠途径涉及运动、感觉及微生物相关调节。</p><p>行为主义及相关解释包括经典条件作用、操作性条件作用、社会学习、认知行为。课件的四阶段为应激源诱发→生理应激反应→心理与行为反应→功能紊乱及器质性病变。实际过程可能反馈、重叠。</p><div class="detail">复习依据　心身疾病（刘欢欢，第8版课件） 第 12–18 页；《医学心理学》第8版，书页 92–95</div><details class="course-material"><summary>心身疾病（刘欢欢，第8版课件） · 第 12–18 页</summary><div class="course-pages"><div class="course-page" id="src-psycho-12"><h4>第 12 页</h4><p>一、心理动力学理论
+心理动力学理论重视潜意识心理冲突在心身疾病发生中的作用，认为个体特异的潜意识特征决定了⼼理冲突引起特定的⼼⾝疾病。
+弗洛伊德利用转化机制（conversion）解释心身疾病。弗洛伊德认为，在转化过程中，个体会将内心的冲突或情感通过身体的症状象征性地表达出来。比如歇斯底里病人会出现身体症状，如头痛、胃痛、肢体无力等，但医学检查又找不到躯体病变。</p></div><div class="course-page" id="src-psycho-13"><h4>第 13 页</h4><p>二、心理生理学理论
+心理生理学理论关注心理状态与生理过程之间的相互作用，特别是如何通过心理过程影响身体健康和疾病的发展。
+（一）应激理论
+应激理论是心理生理学中最核心的理论之一，它认为应激事件可以激活身体的应激反应系统，
+包括交感神经系统和下丘脑-垂体-肾上腺轴（HPA）。这一过程会导致一系列生理变化，如心率加快、血压升高、皮质醇水平上升等，长期的应激反应可以损害身体健康，增加患心血管疾病、消化系统疾病等的风险。</p></div><div class="course-page" id="src-psycho-14"><h4>第 14 页</h4><p>二、心理生理学理论
+（二）心理-免疫关系
+心理生理学研究表明，心理状态（如压力、抑郁、焦虑）可以通过神经内分泌途径影响免疫系统的功能。例如，长期的心理压力可以抑制免疫系统，降低机体的抗病能力，使个体更易受到感染，或加重某些自身免疫性疾病。</p></div><div class="course-page" id="src-psycho-15"><h4>第 15 页</h4><p>二、心理生理学理论
+（三）心理-行为模式
+心理因素还可以通过影响个体的行为模式间接影响健康，如不良的饮食习惯、吸烟、缺乏运动等。
+这些行为因素可以增加患多种慢性疾病的风险。</p></div><div class="course-page" id="src-psycho-16"><h4>第 16 页</h4><p>二、心理生理学理论
+（四）脑-肠相互作用
+心理生理学研究也关注脑与肠道之间的相互作用，即所谓的“ 脑-肠轴” 。情绪和心理压力可以通过“脑-肠轴”影响肠道功能，如影响肠道运动和肠道菌群，与肠易激综合征等疾病的发生有关。</p></div><div class="course-page" id="src-psycho-17"><h4>第 17 页</h4><p>三、行为主义理论
+（一）经典条件反射
+（二）操作条件反射
+（三）社会学习理论
+（四）认知行为理论</p></div><div class="course-page" id="src-psycho-18"><h4>第 18 页</h4><p>四、心身疾病发病的过程
+应急源诱发阶段
+生理应激反应阶段
+心理和行为反应阶段
+功能紊乱及器质性病变阶段</p></div></div></details></article><article class="item" id="k06c" data-stars="2"><div class="row"><input data-topic="k06c" type="checkbox" aria-label="标记已掌握：哮喘、消化系统、经前期、皮肤及肿瘤例"><span class="code">06C</span><h3>哮喘、消化系统、经前期、皮肤及肿瘤例</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=06c" aria-label="哮喘、消化系统、经前期、皮肤及肿瘤例的练习题">练习 3 题 ↗</a></div><p>课件在高血压、冠心病和糖尿病之后列哮喘、消化性溃疡与功能性胃肠病、经前期综合征、神经性皮炎和肿瘤。课件只列名称的部分，用第8版教材扩充疾病、心理社会因素及管理方向。</p><p>哮喘涉及气道和诱发因素，压力、症状警觉和用药行为可参与波动。消化性溃疡仍需考虑病原及用药，功能性胃肠病可从感觉敏感性和脑肠互动理解。经前症状需联系月经周期和功能影响。</p><p>皮炎可通过瘙痒、抓挠与压力形成维持环路。肿瘤病例看治疗、预后担忧、症状负担、支持和生活质量；历史C型行为关联不能作为发生肿瘤的诊断或预判。</p><div class="detail">复习依据　心身疾病（刘欢欢，第8版课件） 第 33 页；《医学心理学》第8版，书页 96–104</div><details class="course-material"><summary>心身疾病（刘欢欢，第8版课件） · 第 33 页</summary><div class="course-pages"><div class="course-page" id="src-psycho-33"><h4>第 33 页</h4><p>四、哮喘
+五、消化性溃疡和功能性胃肠病
+六、经前期综合征
+七、神经性皮炎
+八、肿瘤</p></div></div></details></article><article class="item" id="k06d" data-stars="3"><div class="row"><input data-topic="k06d" type="checkbox" aria-label="标记已掌握：心身疾病的诊断原则、六项评估与程序"><span class="code">06D</span><h3>心身疾病的诊断原则、六项评估与程序</h3><span class="stars">★★★</span></div><p>课件三项原则：心理社会因素与躯体症状有明确时间联系；有器质性病理或已知病理生理改变；鉴别能主要解释症状的精神或心理障碍。可同时存在抑郁或焦虑，诊断过程需判断各自的病程和作用。</p><p>评估含器质性疾病、情绪障碍严重度与自杀风险、社会心理因素、个性特征、认知功能、心理社会功能和自知力。要同时问应激源、症状时序、治疗及日常功能的变化。</p><p>躯体诊断依诊断学，心理诊断依病史采集、体格检查与已有资料、心理行为检查、综合分析。量表是评估工具之一，单凭量表得分或一次阴性检查无法确诊。</p><div class="detail">复习依据　心身疾病（刘欢欢，第8版课件） 第 20–22 页；《医学心理学》第8版，书页 94–95</div><details class="course-material"><summary>心身疾病（刘欢欢，第8版课件） · 第 20–22 页</summary><div class="course-pages"><div class="course-page" id="src-psycho-20"><h4>第 20 页</h4><p>一、心身疾病的诊断
+（一）心身疾病的诊断原则
+1.疾病的发生包括心理社会因素，其与躯体症状有明确的时间关系。
+2.躯体症状有明确的器质性病理改变或存在已知的病理生理学变化。
+3.排除精神、心理障碍。</p></div><div class="course-page" id="src-psycho-21"><h4>第 21 页</h4><p>一、心身疾病的诊断
+（二）心身疾病的评估
+根据《中国心身相关障碍规范化诊疗指南》，心身相关障碍的评估主要包括：
+有无器质性疾病。
+情绪障碍严重程度和自杀风险。
+社会心理因素。
+个性特征。
+认知功能。
+心理社会功能和自知力。</p></div><div class="course-page" id="src-psycho-22"><h4>第 22 页</h4><p>一、心身疾病的诊断
+（三）心身疾病的诊断程序
+心身疾病的诊断程序包括：躯体诊断和心理诊断。
+躯体诊断的方法、原则与诊断学相同。
+心理诊断主要包括：
+病史采集。
+体格检查。
+心理行为检查。
+综合分析。</p></div></div></details></article><article class="item" id="k06e" data-stars="3"><div class="row"><input data-topic="k06e" type="checkbox" aria-label="标记已掌握：心身同治与个人、社会层面的预防"><span class="code">06E</span><h3>心身同治与个人、社会层面的预防</h3><span class="stars">★★★</span></div><p>心身同治包含药物、物理、心理治疗。急性发作且躯体症状重，优先躯体处理并给予心理支持；病程慢或心理症状显著，在常规医学治疗同时加强心理干预。按病情轻重与患者需求安排侧重。</p><p>可用健康教育、认知行为方法、适宜的放松或生物反馈、社会支持等处理可改变的中介。课件强调实际治疗应看身体指标、症状、生活功能与执行情况。</p><p>预防从早开始，促进人格和应对发展、纠正有害行为、减轻应激源、及时疏导、兼顾身心。个人层面做行为和情绪管理，社会层面改善生活与工作条件及获得支持的途径。</p><div class="detail">复习依据　心身疾病（刘欢欢，第8版课件） 第 23–25 页；《医学心理学》第8版，书页 95–96</div><details class="course-material"><summary>心身疾病（刘欢欢，第8版课件） · 第 23–25 页</summary><div class="course-pages"><div class="course-page" id="src-psycho-23"><h4>第 23 页</h4><p>二、心身疾病的治疗
+（一）心身疾病的治疗原则
+心身疾病的治疗应提倡心身整合治疗，即同时兼顾药物、物理和心理治疗三个方面。
+主要原则是心身同治。
+对于具体病例应有所侧重：
+对于急性发病而躯体症状严重的病人，应以躯体对症治疗为主，辅以心理治疗。
+对于以心理症状为主、躯体症状为辅的疾病，或虽然以躯体症状为主但已呈慢性的心身疾病，则可在实施常规躯体治疗的同时，重点安排心理治疗。</p></div><div class="course-page" id="src-psycho-24"><h4>第 24 页</h4><p>二、心身疾病的治疗
+（二）药物治疗
+（三）物理治疗
+（四）心理治疗</p></div><div class="course-page" id="src-psycho-25"><h4>第 25 页</h4><p>三、心身疾病的预防
+主要原则包括：从早做起（从小做起）、健全人格、矫正行为、消除刺激、积极疏导、
+兼顾身心等。
+具体的预防措施应包括：
+个人层面：从个体预防做起。
+社会层面：以预防心身疾病为目的，并通过改善个体社会生活环境而实现。</p></div></div></details></article><article class="item" id="k06f" data-stars="3"><div class="row"><input data-topic="k06f" type="checkbox" aria-label="标记已掌握：原发性高血压的心理社会因素和干预"><span class="code">06F</span><h3>原发性高血压的心理社会因素和干预</h3><span class="stars">★★★</span></div><p>原发性高血压与遗传、环境等多因素相关。课件依次列不良行为、童年应激、负性情绪、慢性应激、人格特征和精神障碍。短期应激可升高血压，长期血压需按医学方法复测和解释。</p><p>课件的健康教育和行为干预列放松训练、运动疗法、改变生活方式、生物反馈、对伴随负性情绪的积极处理。它们可支持血压管理、自我监测和长期配合。</p><p>作答可把诱发或维持因素与可改变的干预靶点对应，例如长期紧张对接放松与应对训练，久坐对接按身体状态安排活动，情绪问题对接进一步评估。</p><div class="detail">复习依据　心身疾病（刘欢欢，第8版课件） 第 27–28 页；《医学心理学》第8版，书页 96–97</div><details class="course-material"><summary>心身疾病（刘欢欢，第8版课件） · 第 27–28 页</summary><div class="course-pages"><div class="course-page" id="src-psycho-27"><h4>第 27 页</h4><p>一、原发性高血压
+原发性高血压（essential hypertension）作为人类复杂性疾病，其病因是遗传与环境等多个因素交互作用的结果。
+（一）心理社会因素
+1.不良行为因素
+2.童年应激
+3.负性情绪
+4.慢性应激
+5.人格特征
+6.精神障碍</p></div><div class="course-page" id="src-psycho-28"><h4>第 28 页</h4><p>一、原发性高血压
+（四）健康教育与行为干预
+1.放松训练。
+2.运动疗法。
+3.改变生活方式。
+4.生物反馈治疗。
+5.对伴发的负性情绪进行积极治疗。</p></div></div></details></article><article class="item" id="k06g" data-stars="3"><div class="row"><input data-topic="k06g" type="checkbox" aria-label="标记已掌握：冠心病和糖尿病的因素与心理行为干预"><span class="code">06G</span><h3>冠心病和糖尿病的因素与心理行为干预</h3><span class="stars">★★★</span></div><p>冠心病课件列生活事件、A型行为模式、负性情绪和不良行为因素。健康教育、矫正行为、改善生活方式及处理抑郁焦虑可与常规医疗共同开展。A型行为的时间紧迫、竞争与敌意属于历史风险研究口径。</p><p>糖尿病课件列生活事件、负性情绪与人格特征，强调健康教育、改善生活方式、心理治疗和药物治疗。心理因素可经饮食、活动、用药、反馈及照护负担改变管理过程。</p><p>两病都需写明躯体疾病本身、影响病程的应激与行为，以及具体的协作措施。生活事件或性格线索不能单独判定患病。</p><div class="detail">复习依据　心身疾病（刘欢欢，第8版课件） 第 29–32 页；《医学心理学》第8版，书页 97–100</div><details class="course-material"><summary>心身疾病（刘欢欢，第8版课件） · 第 29–32 页</summary><div class="course-pages"><div class="course-page" id="src-psycho-29"><h4>第 29 页</h4><p>二、冠状动脉粥样硬化性心脏病
+（一）心理社会因素
+1.生活事件
+2.A型行为模式
+3.负性情绪
+4.不良行为因素</p></div><div class="course-page" id="src-psycho-30"><h4>第 30 页</h4><p>二、冠状动脉粥样硬化性心脏病
+（三）心理行为干预
+1.健康教育。
+2.矫正行为。
+3.改变不良生活方式。
+4.治疗焦虑与抑郁情绪。</p></div><div class="course-page" id="src-psycho-31"><h4>第 31 页</h4><p>三、糖尿病
+（一）心理社会因素
+1.生活事件
+2.负性情绪
+3.人格特征</p></div><div class="course-page" id="src-psycho-32"><h4>第 32 页</h4><p>三、糖尿病
+（三）心理行为干预
+1.健康教育
+2.改变不良生活方式
+3.心理治疗
+4.药物治疗</p></div></div></details></article></section><section class="chapter" id="c07"><h2>07　异常心理</h2><article class="item" id="k07a" data-stars="2"><div class="row"><input data-topic="k07a" type="checkbox" aria-label="标记已掌握：异常心理的识别原则与影响因素"><span class="code">07A</span><h3>异常心理的识别原则与影响因素</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=07a" aria-label="异常心理的识别原则与影响因素的练习题">练习 2 题 ↗</a></div><p>第8版的“病与非病三原则”是主观世界与客观世界的统一性、心理活动的内在协调性、人格的相对稳定性。评估还应结合个体痛苦、功能受损、行为风险、文化背景和持续时间。统计罕见、与文化习惯不同或一时情绪不佳，各自不能直接等同于病理。</p><p>病因分析考虑生物易感、成长经历、认知和应对方式、家庭与社会环境。识别时描述具体症状、出现时间、频率、环境诱因和功能影响，并检查躯体状况、物质或药物影响。</p><p>研究和考试可练习从现象到可能分类的推理，实际诊断还要做病史采集和鉴别。</p><div class="detail">复习依据　《医学心理学》第8版，书页 105–108</div></article><article class="item" id="k07b" data-stars="2"><div class="row"><input data-topic="k07b" type="checkbox" aria-label="标记已掌握：感知、思维和精神病性现象"><span class="code">07B</span><h3>感知、思维和精神病性现象</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=07b" aria-label="感知、思维和精神病性现象的练习题">练习 1 题 ↗</a></div><p>错觉是对真实刺激的错误感知；幻觉是无对应外界刺激时的知觉样体验。妄想主要表现为信念内容异常，解释时要考虑文化背景及信念对反证的反应。可从内容、形式、言语组织和行为影响分别描述思维异常。</p><p>精神病性症状可在不同障碍或器质性状态出现，单个症状无法完成疾病诊断。病程、其他伴随症状、用药和意识状态有助于鉴别。</p><p>判断例题时，先区分“误把真实物体认错”“没有声音却听到声音”和“持有坚定异常信念”三种线索。</p><div class="detail">复习依据　《医学心理学》第8版，书页 108–111</div></article><article class="item" id="k07c" data-stars="3"><div class="row"><input data-topic="k07c" type="checkbox" aria-label="标记已掌握：抑郁、焦虑、强迫及相关表现"><span class="code">07C</span><h3>抑郁、焦虑、强迫及相关表现</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=07c" aria-label="抑郁、焦虑、强迫及相关表现的练习题">练习 1 题 ↗</a></div><p>抑郁状态可有心境低落、兴趣减退、精力下降、消极评价，关注持续时间和对生活功能的影响。焦虑以过度担忧或威胁预期为线索，可伴自主神经唤醒；惊恐发作为短时间内迅速升高的强烈恐惧。</p><p>强迫思维是反复闯入、难以忽略的思想、冲动或意象；强迫行为是反复进行的举动或心理仪式，可暂时降低焦虑。创伤后表现可涉及侵入性回忆、回避和警觉增强，需结合创伤经历和病程理解。</p><p>功能受损和风险影响处理优先级。出现自伤或自杀线索的教学案例，应先评估安全，联系合适的专业支持。</p><div class="detail">复习依据　《医学心理学》第8版，书页 108–115</div></article><article class="item" id="k07d" data-stars="2"><div class="row"><input data-topic="k07d" type="checkbox" aria-label="标记已掌握：躯体形式、人格及物质相关异常"><span class="code">07D</span><h3>躯体形式、人格及物质相关异常</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=07d" aria-label="躯体形式、人格及物质相关异常的练习题">练习 1 题 ↗</a></div><p>教材在本章介绍躯体形式障碍、人格障碍及物质相关问题。躯体形式相关表现可有持续的身体症状和健康顾虑，评估要结合身体风险、功能影响、认知与就医模式。</p><p>人格障碍的教学重点是较长期、广泛存在、跨情境的适应不良模式，需区别一时心情和压力下的短暂行为。评估要考虑发展史、持续性、文化背景及功能影响。</p><p>物质相关问题需了解物质种类、使用频率、损害、控制受损和戒断或耐受等线索。耐受是原有效果下降或需增加用量，戒断是减少或停止后出现相关症状。</p><div class="detail">复习依据　《医学心理学》第8版，书页 110–115</div></article></section><section class="chapter" id="c08"><h2>08　心理评估</h2><article class="item" id="k08a" data-stars="3"><div class="row"><input data-topic="k08a" type="checkbox" aria-label="标记已掌握：心理评估的用途、四类方法与实施过程"><span class="code">08A</span><h3>心理评估的用途、四类方法与实施过程</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08a" aria-label="心理评估的用途、四类方法与实施过程的练习题">练习 22 题 ↗</a></div><p>心理评估依据心理学理论和方法对心理现象作判断。课件列辅助诊断、人才选拔、司法鉴定、心理咨询及疗效评价。量表可支持判定，结论还依赖病史、情境、其他资料及专业综合分析。</p><p>常用方法含观察、会谈、调查和心理测验。观察可在自然或特定环境，记录仪表、行为、语言沟通、思维内容、认识功能、情绪、自知力与判断。会谈最常用，自由式有利于获取开放信息但耗时，结构式按预定问题和程序更便于比较。调查从其他人或资料间接了解。测验按规则量化反应与心理行为。</p><p>评估的一般过程是确定目的、明确问题与方法、了解特殊问题、描述和报告结果。课堂案例一用持续健康忧虑和反复就诊引出躯体及心理并行评估；案例二用低落、兴趣减退、失眠和学习受损说明需结合SCL-90、SDS、SAS和访谈。课件给SCL-90抑郁4、焦虑3.8、人际2.6、躯体2.8，SDS原报告总分60、SAS 48；先辨原分和标准分，进一步询问功能、安全和病程，避免分数直接等同于诊断。</p><div class="detail">复习依据　心理评估1·概述（肖蓉） 第 5–7、9–10 页；《医学心理学》第8版，书页 116–121</div><details class="course-material"><summary>心理评估1·概述（肖蓉） · 第 5–7、9–10 页</summary><div class="course-pages"><div class="course-page" id="src-eval-5"><h4>第 5 页</h4><p>案例1：
+患者男，45岁，已婚，大学文化，公务员，因右腹部不适，前来就诊主诉：两年前，患者发现一下属总是捶右腹部，
+经其建议到医院检查，结果发现是肝癌，不到半年就 问题：
+去世了。患者自觉有时候右腹部也不舒服，也喜欢捶 1、该患者的主要症状是什么？打右腹部，联想到下属，感到很害怕。平时应酬喝酒
+2、对该患者的较多，喝酒伤肝，担心自己也得了肝癌，因此到处去初步诊断是什么？
+看病，广州的大医院都去了，但没能查出病来。
+3、该求助者是
+最近两年，因为担心得病，心情很不好。有时连 心理问题还是身
+班都懒得上，晚上经常失眠，要靠安眠药才能勉强入 体问题？
+睡。胃口也不好，并且经常感到头、胸、肩等部位疼 4、如何对患者痛，多次到医院就诊，医生也给开了很多药物，但都 进行检查？
+无效。
+患者每日忧心忡忡，感到全身乏力，休息后也不
+能缓解。性格烦躁易怒，有时为一点小事与家人或下
+属争吵，常借故不参加集体活动。</p></div><div class="course-page" id="src-eval-6"><h4>第 6 页</h4><p>案例2：
+患者男，21岁，高校大四学生，因失眠，烦躁近三年前来就诊
+主诉：觉得生活没意义，对什么事情都不 心理测验结果：
+感兴趣，情绪低落，一直打不起精神，总想大
+1、SCL-90:
+哭一场。不能正常地学习，注意力不集中，对
+抑郁4分，焦虑3.8分，人际关任何事情都没有兴趣，极度地痛苦，觉得自己活着没有一点价值，感到自己的生物钟错乱。 系为2.6分，躯体症状为2.8分平时不太愿意参与集体活动，很少与人交 2、SDS:总分60分流，独来独往，我行我素。 3、SAS:总分48分学习很勤奋，但学习成绩一般。家长认为其不活泼，但很听话。 问题：
+多次去校医院就诊，未发现器质性病变， 以上测验结果可以说明什么问医生考虑其为“神经衰弱”、“神经官能症”， 题，还可选用什么测验，选择测验的标准是什么？建议看心理门诊，自己也认为有心理问题而主动前来求助。</p></div><div class="course-page" id="src-eval-7"><h4>第 7 页</h4><p>一、心理评估的概念、作用和性质
+1、概念：是依据心理学的理论和方法对个体的心理现
+象所作出的评定。
+２、作用：
+临床心理评估：
+辅助诊断，如智力低下诊断。
+人才选拔，如飞行员选拔。
+司法鉴定，如是否精神病。
+心理咨询，如有无心理问题。
+临床心理干预
+疗效评价，如心理功能恢复如何。</p></div><div class="course-page" id="src-eval-9"><h4>第 9 页</h4><p>二、心理评估的方法
+1、观察法：
+自然情境观察：仪表和行为、言语和沟通过程、思想内
+容、感觉和认识功能、情绪、自知力和判断
+特定情境观察：
+２、会谈法：是心理评估中最常用的一种方法
+自由式会谈：开放式的自由交谈，气氛轻松。费时，效率低
+结构式会谈：根据评估目的预先设计一定的结构和程序，限定谈
+话内容，或编制评估大纲提问，省时，效率高
+３、调查法：从相关的人或材料处得到。是间接性的评
+估。
+４、心理测验法（心理测量）：依据一定的法则，用量
+化的方法对心理现象或行为加以确定和测量。</p></div><div class="course-page" id="src-eval-10"><h4>第 10 页</h4><p>三、心理评估的一般过程
+1、明确评估目的
+2、明确评估问题与方法
+3、了解特殊问题
+4、结果描述与报告</p></div></div></details></article><article class="item" id="k08b" data-stars="3"><div class="row"><input data-topic="k08b" type="checkbox" aria-label="标记已掌握：智力、比率智商与两种离差分级"><span class="code">08B</span><h3>智力、比率智商与两种离差分级</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08b" aria-label="智力、比率智商与两种离差分级的练习题">练习 22 题 ↗</a></div><p>智力是学习、适应、抽象思维等综合认知能力。比率智商IQ＝MA/CA×100（心理年龄除以实足年龄），课件记1916年斯坦福－比内首次用这种计分，适用于16岁以下的历史教学口径。心理年龄和实足年龄在成年后不同步，故这种比率不宜比较成人。</p><p>离差智商IQ＝100＋15(X－M)/SD，描述在同龄常模中距均值的位置。100是均值，15是标准差。只知道某分测验得分不足以计算全智商。</p><p>课件标准差分级依次为天才145～160、极超常130～144、超常115～129、平常85～114、边界70～84、≤69为表列低分区。普通分级为天才≥140、极超常130～139、超常120～129、高于平常110～119、平常90～109、低于平常80～89、边界70～79、≤69为表列低分区。118在两套表分别是超常和高于平常。70以下是进一步综合评估的线索，实际解释要结合适应行为。</p><div class="detail">复习依据　心理评估2·智力测验（肖蓉） 第 2–4 页；《医学心理学》第8版，书页 122–126</div><details class="course-material"><summary>心理评估2·智力测验（肖蓉） · 第 2–4 页</summary><div class="course-pages"><div class="course-page" id="src-iq-2"><h4>第 2 页</h4><p>一、智力、智商与智力水平的分级
+（一）什么是智力？
+是一种一般性的综合认知能力，包括学习能力、适应
+能力和抽象思维能力等
+（二）智商
+1、比率智商(Ratio IQ)
+1916年斯坦福-比内量表首次采用。
+计算公式：心理年龄（MA）/实足年龄（CA）*100。
+心理年龄与实足年龄并不同步增长，因此其不适合于年
+龄较大的被试，只适用于16岁以下的人群。</p></div><div class="course-page" id="src-iq-3"><h4>第 3 页</h4><p>（二）智商
+2、离差智商（Deviation IQ）
+韦克斯勒最早提出，用统计学的标准分概念来计
+算智商，表示被试者的成绩偏离同年龄组平均成
+绩的距离（以标准差为单位），其平均数为100，
+标准差为15。
+计算公式:IQ＝100+15（X-M）/SD
+表示的是个体智力测验成绩与同年龄组被试平均
+水平比较后得出的相对分数，可清楚地表明其在
+人群中所处的位置，是表示智力高低的一种理想
+的指标。</p></div><div class="course-page" id="src-iq-4"><h4>第 4 页</h4><p>（三）智力水平的分级
+1、标准差划分标准：15IQ值为波动范围来划分
+将智商平均值±1个标准差的范围定义为“平常智力”。
+2、普通划分标准：10IQ值为波动范围来划分
+将智商平均值±10IQ的范围定义为“平常智力”。
+标准差划分 IQ值（±15） 普通划分 IQ值（±10）
+天才 145～160 天才 140～
+极超常 130～144 极超常 130～139
+超常 115～129 超常 120～129
+/ / 高于平常 110～119
+平常 85～114 平常 90～109
+/ / 低于平常 80～89
+边界 70～84 边界 70～79
+智力缺陷 ≤69 智力缺陷 ≤69</p></div></div></details></article><article class="item" id="k08c" data-stars="3"><div class="row"><input data-topic="k08c" type="checkbox" aria-label="标记已掌握：人格量表和EPQ小测解读"><span class="code">08C</span><h3>人格量表和EPQ小测解读</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08c" aria-label="人格量表和EPQ小测解读的练习题">练习 22 题 ↗</a></div><p>人格测验以MMPI、EPQ、16PF等为例。MMPI要先看作答有效性，再解释临床剖面。EPQ课程案例采用88题、二级作答、E/N/P三个主要人格维度及L掩饰相关分量表。E反映内外向、N反映情绪反应性，P反映所测人格特质，L用于参考作答风格。</p><p>雨课堂小测N35对应典型情绪稳定倾向，E40偏内向，E低N低与黏液质配对。P40在该课件被描述为相对温和、少有不寻常行为，L50在平均附近，用于参考掩饰倾向。L单项无法独立保证整份结果有效。</p><p>作答顺序可写工具名称与用途、维度功能、各分数相对位置、E/N组合类型和解释边界。16PF常用十分量尺解释端点，投射技术使用含混刺激及专业解释。</p><p>教材补充。经典MMPI评估时先核查反应有效性，再解释临床剖面。16PF常按1～3分为低分、8～10分为高分，两端是不同倾向。</p><div class="detail">复习依据　自主学习作业解析（雨课堂） 第 2 页；《医学心理学》第8版，书页 126–129</div><p class="course-origin"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂） · P2</a> <span>对应知识点已整合到上方详解。</span></p></article><article class="item" id="k08d" data-stars="3"><div class="row"><input data-topic="k08d" type="checkbox" aria-label="标记已掌握：评定量表与SCL-90小测的计算"><span class="code">08D</span><h3>评定量表与SCL-90小测的计算</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08d" aria-label="评定量表与SCL-90小测的计算的练习题">练习 24 题 ↗</a></div><p>自评由本人报告，适于群体筛查；他评主要依据受训人员访谈和观察。SAS、SDS评价焦虑与抑郁，HAMA、HAMD为相应他评。SCL-90有90条、五级评分，依版本可用1～5或0～4。按课程例，1～5计分时1分为阴性项目，其余可计阳性。</p><p>已知总平均分2.2，则总分为198；阴性40项、阳性50项，阳性症状均分＝(198－40×1)/50＝3.16。课件括号省略，计算时必须先扣除阴性项目分，再除以阳性项目数。0～4编码中阴性项目为0分，须用对应的换算和解释。</p><p>雨课堂把总平均2.2描述为心理亚健康，抑郁因子3.3描述为中度，焦虑2.3为轻度，其他因子4.4提示睡眠、饮食条目较突出，阳性平均3.16解读为中度痛苦。以上为小测解释口径，临床需结合条目内容、常模、访谈及功能，不把这些描述作为诊断。</p><p>教材补充。SCL-90常列躯体化、强迫、人际关系敏感、抑郁、焦虑、敌对、恐怖、偏执、精神病性九类因子及其他项目。SDS按原始总分除以80得到严重指数，SAS的教材口径为原始总分超过40考虑筛查阳性。LES记录事件影响程度、持续时间和次数，反映生活事件刺激量。</p><div class="detail">复习依据　自主学习作业解析（雨课堂） 第 4 页；《医学心理学》第8版，书页 129–135</div><p class="course-origin"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂） · P4</a> <span>对应知识点已整合到上方详解。</span></p></article><article class="item" id="k08e" data-stars="3"><div class="row"><input data-topic="k08e" type="checkbox" aria-label="标记已掌握：心理测验的性质、历史、标准化与伦理"><span class="code">08E</span><h3>心理测验的性质、历史、标准化与伦理</h3><span class="stars">★★★</span></div><p>测验有间接性、相对性、客观性。通过题项或任务表现推断心理特征，需与相应参照组比较，实施、评分和解释都应按规则。标准化一方面控制施测环境、指导语、主试的态度和情绪、受试者的动机及当时生理心理状态；另一方面要求工具本身有适用常模、信度及效度证据。</p><p>历史线索从古代中国选拔实践，到冯特1879年莱比锡实验室、高尔顿研究感觉与个体差异并引入统计、卡特尔1890年提出心理测验概念、比内－西蒙1905年量表、韦克斯勒智力测验。</p><p>应用原则为标准化、保密、客观。使用符合目标及人群的工具，规范施测并保护题本及个人分数，综合解释结果。课件强调涉及个人或社会重大安全风险时，保密需按专业要求处理。</p><div class="detail">复习依据　心理评估1·概述（肖蓉） 第 8、11–12、21 页；《医学心理学》第8版，书页 118–121</div><details class="course-material"><summary>心理评估1·概述（肖蓉） · 第 8、11–12、21 页</summary><div class="course-pages"><div class="course-page" id="src-eval-8"><h4>第 8 页</h4><p>３、心理测验的性质
+间接性
+根据对测验项目的反应推论心理特质
+相对性
+结果是与团体行为进行比较而言
+客观性
+实施、评分和解释标准化</p></div><div class="course-page" id="src-eval-11"><h4>第 11 页</h4><p>四、心理测验的发展
+最早的心理测验实践起源于古代中国
+冯特：1879年在德国莱比锡大学建立了世界上第一个心
+理学实验，是科学心理学奠基的标志
+高尔顿：进行了一系列感知觉测验研究个体差异，将统
+计学方法应用于心理测量。
+卡特尔：1890年，首先提出“心理测验”的概念
+比内：1905年，研制了世界上最早的智力测验比内－西
+蒙量表
+韦克斯勒：研制了韦氏智力测验，是目前最常用的智力
+测验</p></div><div class="course-page" id="src-eval-12"><h4>第 12 页</h4><p>五、标准化心理测验的基本条件
+1、实施的规范性：控制测验误差
+（1）施测条件
+（2）主试者因素：态度、情绪、指导语等
+（3）受试者因素：应试动机、测验焦虑、生理心
+理状况
+2、所选取测验的科学性：
+（1）常模：提供比较的标准化。
+（2）信度：反映测验结果稳定性和可靠性的指标。
+（3）效度：反映测验有效性的指标。</p></div><div class="course-page" id="src-eval-21"><h4>第 21 页</h4><p>六、应用心理测验的基本原则
+1、标准化原则
+选用标准化的工具，根据标准化的施测程序来实施测验。
+2、保密原则
+是心理测验的伦理道德标准。
+测验的保密与控制使用：保证测验的价值，避免滥
+用和误用测验
+测验中个人隐私的保护：非对个人或社会可能造成
+危害的情况下，均需保密。
+3、客观性原则：结果评价要综合全面。</p></div></div></details></article><article class="item" id="k08f" data-stars="3"><div class="row"><input data-topic="k08f" type="checkbox" aria-label="标记已掌握：常模、正态分布与标准分换算"><span class="code">08F</span><h3>常模、正态分布与标准分换算</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08f" aria-label="常模、正态分布与标准分换算的练习题">练习 3 题 ↗</a></div><p>常模是某测验在特定参照群体的标准量数，需有代表性样本，课件介绍分层抽样。形式包括平均数、标准分、百分位数、划界分。百分位表达相对于人群的位置，例如第84百分位大致高于84%参照者，和答对题目的百分数不同。</p><p>基本z＝(X－M)/SD，转换分Z＝A＋Bz，A为新量尺均值，B为新标准差。课件表列标准九分A＝5、B＝2，标准十分5、1.5（16PF），韦氏分测验标准二十分10、3，T分50、10（MMPI、EPQ），离差智商100、15。具体量表如另有查表与转换程序，应按指定版本。</p><p>近似正态下，z＝0对应第50百分位，＋1约第84、－1约第16，＋2约第98、－2约第2。同分数换算到不同尺度时应保留z上的相对位置。第16页的网络“一眼验智商”截图用于辨别缺乏常模与信效度的流行测试。</p><div class="detail">复习依据　心理评估1·概述（肖蓉） 第 13–17 页；《医学心理学》第8版，书页 119–120</div><details class="course-material"><summary>心理评估1·概述（肖蓉） · 第 13–17 页</summary><div class="course-pages"><div class="course-page" id="src-eval-13"><h4>第 13 页</h4><p>1、常模
+定义：是指某种测验在某种人群中测查结果的
+标准量数。即比较标准化。
+建立常模的依据：选择有代表性的样本。
+建立常模的方法：分层抽样
+常模的形式
+（1）平均数：最简单
+（2）标准分：最科学
+（3）百分位数:最直观
+（4）划界分</p></div><div class="course-page" id="src-eval-14"><h4>第 14 页</h4><p>（2）标准分
+基于统计学的正态分布理论衍化而来。
+将原始分数与平均数的距离以标准差为单位表
+示出来。常见的标准分数有：z分数、Z分数、
+T分数、标准九分数、IQ等。
+z=(X-M)/SD Z=A+Bz
+z分是最基本的标准分，其它各种形式的标准
+分都是由Z分转换而来的。</p></div><div class="course-page" id="src-eval-15"><h4>第 15 页</h4><p>正态分布与标准化的关系
+正态曲线把z、百分位、T分、韦氏IQ及标准二十分并列，中央附近的刻度不同但相对位置一致。</p></div><div class="course-page" id="src-eval-16"><h4>第 16 页</h4><p>你
+敢
+来
+测
+这
+样
+的
+智
+商
+试
+吗
+网络速测图片作为课堂辨伪例。看见某种图案不能用来判断智力水平或建立群体常模。</p></div><div class="course-page" id="src-eval-17"><h4>第 17 页</h4><p>常见的几种标准分
+z=(X-M)/SD Z=A+Bz
+注：A和B是人为定义的常数，旨在将分数放大
+名称 使用的量表 平均数A 标准差B
+标准九分 5 2
+标准十分 5 1.5 16PF
+标准二十分 10 3 韦氏量表分
+T分 50 10 MMPI、EPQ
+离差智商 100 15 韦氏智力</p></div></div></details></article><article class="item" id="k08g" data-stars="3"><div class="row"><input data-topic="k08g" type="checkbox" aria-label="标记已掌握：信度、效度及其常考关系"><span class="code">08G</span><h3>信度、效度及其常考关系</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08g" aria-label="信度、效度及其常考关系的练习题">练习 1 题 ↗</a></div><p>信度是结果稳定可靠和一致的程度。重测看不同时间同一工具，分半看同次奇偶或其他等半的一致，复本看两个等值版本，内部一致性用α等指标，评分者信度看评定者间一致程度。课件参考要求为能力测验信度0.8以上、人格测验0.7以上，实际还要看解释用途和效果。</p><p>效度关注分数是否有效地支持所测构念与应用。内容效度看题项覆盖内容，由专家判断是否顾及主观体验、行为、生理等目标维度；结构效度看结果能否支持编制理论；效标效度看得分与外部标准的关系。</p><p>效度高需要足够信度，高信度无法独立保证高效度。课件用靶心图说明测量可很集中但偏离目标。作答时把“一致性”和“测到预期对象”分别落到信度和效度。</p><div class="detail">复习依据　心理评估1·概述（肖蓉） 第 18–20 页；《医学心理学》第8版，书页 119–120</div><details class="course-material"><summary>心理评估1·概述（肖蓉） · 第 18–20 页</summary><div class="course-pages"><div class="course-page" id="src-eval-18"><h4>第 18 页</h4><p>2、信度
+定义：
+是指一个测验工具对同一对象的几次测量中所得结果的一致
+性程度。是反映测验稳定性、可靠性、一致性程度的指标。
+信度评价的方法：
+（1）重测信度：同一组受试在两次不同时间作同一套测验所
+得结果的相关性检验。
+（2）分半信度：
+（3）复本信度：
+（4）内部一致性信度：α系数
+（5）评分者信度：
+要求：
+能力测验的信度要求在0.8以上，人格测验要求在0.7以上。</p></div><div class="course-page" id="src-eval-19"><h4>第 19 页</h4><p>3、效度
+定义：
+是指一个测量工具能够测量出其所要测量东西的真
+实程度，它是反映测验有效性和真实性的指标。
+效度评价的方法：
+（1）内容效度：指测验项目反映所测量内容的程度。
+如情绪状态测定项目中应包括情绪体验、行为表现
+和生理反应几方面内容等。内容效度一般由专家来
+判断。
+（2）结构效度：反映编制此测验所依据理论的程度。
+（3）效标效度：即将测验结果与某一标准行为进行
+相关检查。</p></div><div class="course-page" id="src-eval-20"><h4>第 20 页</h4><p>4、信度与效度的关系
+有效的测验，必是可信的测验；
+但可信的测验，却未必是有效的测验；
+效度高是测验之终极目标。
+* 信度低 →→ 效度必低
+* 信度高 →→ 效度未必高
+* 效度低 →→ 信度未必低
+* 效度高 →→ 信度必高
+靶心图用箭落点的分散程度说明信度，用箭群是否靠近目标说明效度。</p></div></div></details></article><article class="item" id="k08h" data-stars="3"><div class="row"><input data-topic="k08h" type="checkbox" aria-label="标记已掌握：测验分类、选表和大学生团体筛查"><span class="code">08H</span><h3>测验分类、选表和大学生团体筛查</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08h" aria-label="测验分类、选表和大学生团体筛查的练习题">练习 2 题 ↗</a></div><p>按目的分智力、人格、神经心理、心理健康评定量表。智力用于能力与发展评估；人格描述稳定特质；神经心理测验评估感知、运动、言语、注意、记忆和思维等脑功能；症状量表测症状维度或严重程度并用于随访。按方法有问卷、非文字作业、投射测验，如罗夏和主题统觉。还可按实施分个别或团体，按材料分言语或非言语。</p><p>选工具先明确目标、对象、常模、信效度、负担和实施条件。大学生团体筛查常优先选SAS、SDS、SCL-90、睡眠、风险等自评工具，也可用WHO生活质量量表，测幸福感、生命意义、支持与情绪调节。人格特征为目标时可用EPQ或大五；课程认为MMPI题量较多且测量重点偏临床，普查不宜默认采用。</p><p>一般学生心理状况筛查无需常规智力测验，无个人访谈或观察条件时不将他评量表用于集体自填。课件说明“为何选”要写工具内容、适用范围、评估目的与可行性。报告时区分筛查分数和诊断，需要进一步了解者有后续评估路径。</p><div class="detail">复习依据　心理评估1·概述（肖蓉） 第 22–24 页；自主学习作业解析（雨课堂） 第 5 页；《医学心理学》第8版，书页 121–135</div><details class="course-material"><summary>心理评估1·概述（肖蓉） · 第 22–24 页</summary><div class="course-pages"><div class="course-page" id="src-eval-22"><h4>第 22 页</h4><p>七、心理测验的类型及应用
+（一）心理测验的分类
+1、按测验的目的和功能分类
+2、按测验的方法分类
+问卷法：MMPI、EPQ等
+作业法：非文字的，进行实际操作
+投射法：测量人格，如洛夏测验、TAT等
+3、其它分类
+个别测验与团体测验；言语和非言语测验</p></div><div class="course-page" id="src-eval-23"><h4>第 23 页</h4><p>（一）心理测验的分类
+1、按测验的目的和功能分类
+（1）智力测验：应用于儿童智力发育的鉴定及作为脑
+器质性损害及退行性病变的参考指标。如比内－西蒙
+量表、韦氏量表等。
+（2）人格测验：如艾森克个性问卷，测量性格、需要、
+动机、兴趣、态度等个性心理特征。
+（3）神经心理测验：用于感知觉、运动、言语、注意、
+记忆、思维等脑功能的评估。
+（4）心理健康评定量表：如SCL-90，抑郁自评量表，
+焦虑自评量表等，测查精神症状或心理健康状况等。</p></div><div class="course-page" id="src-eval-24"><h4>第 24 页</h4><p>（二）心理测验的应用
+1.智力测验
+中国比内测验、韦氏量表、瑞文测验等。
+辅助诊断，有特殊要求及有可疑智力障碍时用
+2.人格测验
+EPQ、16PF、MMPI等
+了解求助者的人格特征，加深对其问题的理解
+MMPI有助于了解对方是否有精神异常
+3.评定量表
+精神病评定量表、症状评定量表等，如SCL-90，SAS，
+SDS等
+疗效评价。了解心理障碍与否、程度、病情演变</p></div></div></details><p class="course-origin"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂） · P5</a> <span>对应知识点已整合到上方详解。</span></p></article><article class="item" id="k08i" data-stars="3"><div class="row"><input data-topic="k08i" type="checkbox" aria-label="标记已掌握：比内、韦氏版本和儿童发展、适应行为量表"><span class="code">08I</span><h3>比内、韦氏版本和儿童发展、适应行为量表</h3><span class="stars">★★★</span></div><p>课件的比内沿革为1905年比内－西蒙30题，1908年采用智龄和常模，1916年推孟修订成斯坦福－比内并引入比率智商。国内记陆志韦1937年修订与吴天敏1986年修订。早期7岁例含识图错误、找共同点、临摹、情境理解、类别、顺背与倒背，七项中有一项备选。</p><p>韦氏不同年龄版本在课件中为韦氏儿童WISC（6～16岁）、韦氏成人WAIS（16岁以上）及韦氏学龄前WPPSI（课件为4岁至约6岁9个月）。具体年龄范围与常模随修订版本而异。</p><p>儿童发展量表适用于了解多个发展领域的当前水平；适应行为量表着重交流、日常自理和社会功能等真实生活表现。智力、发展和适应行为分数分别回答不同问题。</p><div class="detail">复习依据　心理评估2·智力测验（肖蓉） 第 5–8 页；《医学心理学》第8版，书页 124–126</div><details class="course-material"><summary>心理评估2·智力测验（肖蓉） · 第 5–8 页</summary><div class="course-pages"><div class="course-page" id="src-iq-5"><h4>第 5 页</h4><p>二、常用智力测验和发展量表
+（一）比内测验
+（二）韦氏智力测验
+（三）儿童发展量表
+（四）适应行为量表</p></div><div class="course-page" id="src-iq-6"><h4>第 6 页</h4><p>（一）斯坦福－比内测验
+（Stanford-Binet Scale,S-B）
+1、比内测验的发展：
+1905年，由法国比内-西蒙编制了比内量表（B-S），
+是世界上第一个正式的心理测验，共30个题目。
+1908年，首先采用了智龄（MA）的概念，并建立了
+常模，这是心理测验史上的一个创新。
+1916年，美国斯坦福大学的推孟教授修订而成斯-
+比测验(S-B)，首次引入了比率智商（MA/CA*100）
+的概念。
+1937年，我国陆志韦修订了S-B量表，1986年吴天
+敏再作修订。</p></div><div class="course-page" id="src-iq-7"><h4>第 7 页</h4><p>2、早期的比内智力量表
+（7岁儿童测试内容举例）
+1．指出图画中的错误 5张图。
+2．指出两种事物的相同点 苹果-桃子。
+3．临摹菱形
+4．理解问题
+例：当你把别人的东西弄坏了，你该怎么办？
+5．类别问题 例：雪是白的，煤是 的？
+6．顺背5位数。
+7．倒背3位数。
+注：儿童只需完成6题即可，有一题为备选题。</p></div><div class="course-page" id="src-iq-8"><h4>第 8 页</h4><p>（二）韦氏智力量表
+(Wechsler intelligence scale,W-S)
+1、概述
+韦氏智力量表由美国心理学家韦克斯勒所编制，是继S-B智
+力量表之后为国际通用的另一套智力量表。
+包括三个年龄版本：
+韦氏儿童智力量表(Wechsler Intelligence Scale for
+Children,WISC)。适用于6-16岁儿童
+韦氏成人智力量表(Wechsler adult intellingence
+scale,WAIS)，与WISC相衔接。适用于16岁以上成人。
+韦氏学龄前及幼儿智力量表(Wechsler Preschool and
+Primary Scale of Intelligence, WPPSI)。适用于4-6.3/4幼儿。</p></div></div></details></article><article class="item" id="k08j" data-stars="3"><div class="row"><input data-topic="k08j" type="checkbox" aria-label="标记已掌握：WAIS-RC结构和六项言语测验"><span class="code">08J</span><h3>WAIS-RC结构和六项言语测验</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08j" aria-label="WAIS-RC结构和六项言语测验的练习题">练习 1 题 ↗</a></div><p>中国修订WAIS-RC以WAIS为蓝本，调整部分文化项目，使用城、乡两套常模。共11项：6个言语分测验可估VIQ，5个操作分测验可估PIQ，全量表提供FIQ。施测材料包括图卡、记录及计分材料、积木和拼物等。</p><p>言语六项是知识（一般知识、兴趣范围和长时提取）、领悟（社会适应、实际判断与规范理解）、算术（数概念、运算和解决问题）、相似性（抽象与概括）、背数或数字广度（短时记忆与注意）、词汇（词语理解及表达）。</p><p>课件示例分别用生活常识、情境中怎么做、多步心算、指出两事物共性、复述数字序列和解释词义。题干若问“空间知觉”或“手眼协调”则应考虑操作分测验。</p><div class="detail">复习依据　心理评估2·智力测验（肖蓉） 第 9–16 页；《医学心理学》第8版，书页 124–126</div><details class="course-material"><summary>心理评估2·智力测验（肖蓉） · 第 9–16 页</summary><div class="course-pages"><div class="course-page" id="src-iq-9"><h4>第 9 页</h4><p>2、中国修订韦氏成人智力测验（WAIS-RC）
+以WAIS为蓝本，保持原测验的结构，只对某些不适
+合中国文化背景的项目作了修改，并通过全国取样，
+制定了城、乡两套常模。
+全量表（Full Scale,FS）：共11个分测验,可获得全智商（FIQ）。
+言语量表（Verbal Scale,VS）：共6个分测验，可获得言语智商（VIQ）。
+知识、领悟、算术、相似性、背数、词汇测验
+操作量表（Performance Scale,PS）：共5个分测验，可获得操作智商（PIQ）。
+数字符号、填图、积木图案、图片排列、拼物</p></div><div class="course-page" id="src-iq-10"><h4>第 10 页</h4><p>3、韦氏测验工具
+测验工具图显示成套施测材料，包括计分与记录材料、积木、图卡及拼物。</p></div><div class="course-page" id="src-iq-11"><h4>第 11 页</h4><p>4、 WAIS-RC量表的构成和内容
+4.1　言语分量表
+①知识分测验：
+测量知识及兴趣范围、长时记忆等能力
+例 阳历和阴历的差别？</p></div><div class="course-page" id="src-iq-12"><h4>第 12 页</h4><p>4、 WAIS-RC量表的构成和内容
+4.1　言语分量表
+①知识分测验：
+②领悟测验：测量社会适应和道德判断能力
+例：捡到一封信，怎么办？</p></div><div class="course-page" id="src-iq-13"><h4>第 13 页</h4><p>4、 WAIS-RC量表的构成和内容
+4.1　言语分量表
+①知识测验
+②领悟测验
+③算术测验：测量数的概念、操作和解决问题
+例 买米 1.8元/斤，10元可
+买多少？剩多少钱？</p></div><div class="course-page" id="src-iq-14"><h4>第 14 页</h4><p>4、 WAIS-RC量表的构成和内容
+4.1　言语分量表
+①知识测验
+②领悟测验
+③算术测验
+④相似性测验：测量抽象和概括能力
+例 斧头和锯子</p></div><div class="course-page" id="src-iq-15"><h4>第 15 页</h4><p>4、 WAIS-RC量表的构成和内容
+4.1　言语分量表
+①知识测验
+②领悟测验
+例 83548237
+③算术测验
+④相似性测验
+⑤背数测验（数字广度）：测量短时记忆和注
+意力。</p></div><div class="course-page" id="src-iq-16"><h4>第 16 页</h4><p>4、 WAIS-RC量表的构成和内容
+4.1　言语分量表
+①知识测验
+②领悟测验
+③算术测验
+例 堡垒　机关
+④相似性测验
+⑤背数测验
+⑥词汇测验：测量词语的理解和表达能力。</p></div></div></details></article><article class="item" id="k08k" data-stars="3"><div class="row"><input data-topic="k08k" type="checkbox" aria-label="标记已掌握：WAIS-RC五项操作测验和测量功能"><span class="code">08K</span><h3>WAIS-RC五项操作测验和测量功能</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08k" aria-label="WAIS-RC五项操作测验和测量功能的练习题">练习 1 题 ↗</a></div><p>数字符号按数字1～9匹配相应符号，课件90项，主要反映手眼协调、注意和操作速度。填图用21幅缺陷图片辨认遗漏细节，考视觉辨认。</p><p>积木图案根据10张图卡，用4或9块红白积木重组几何图，考空间知觉、视觉分析与综合。图片排列共8项，将散乱图排成有意义的故事，考逻辑联想、部分与整体关系及思维灵活性。</p><p>拼物共4项，依据碎片复原物体，考想象、抓线索与手眼协调。第23～24页用碎片和复原图展示任务形式。填图是发现缺失，排列是理出时序，拼物是重组成整体。</p><div class="detail">复习依据　心理评估2·智力测验（肖蓉） 第 17–24 页；《医学心理学》第8版，书页 124–126</div><details class="course-material"><summary>心理评估2·智力测验（肖蓉） · 第 17–24 页</summary><div class="course-pages"><div class="course-page" id="src-iq-17"><h4>第 17 页</h4><p>4、 WAIS-RC量表的构成和内容
+4.2　操作分量表
+①数字符号测验
+②填图测验
+③积木图案测验
+④图片排列测验
+⑤拼图测验</p></div><div class="course-page" id="src-iq-18"><h4>第 18 页</h4><p>①数字符号测验
+内容与功能
+要求给数字（1－9）配上相应的符号，共90项。主
+要测量手－眼协调、注意集中和操作速度。</p></div><div class="course-page" id="src-iq-19"><h4>第 19 页</h4><p>②填图测验
+内容与功能
+由21幅有缺失的图画
+构成，要求找出缺的
+部分。主要测量人的
+视觉辨认能力。</p></div><div class="course-page" id="src-iq-20"><h4>第 20 页</h4><p>③积木图案测验
+内容：
+主试者呈现10张几何图案
+卡片，令被试者用4块或9
+块红白两色的立方体积木
+照样摆出来。
+功能：
+主要测量空间知觉、视觉
+分析和综合能力。</p></div><div class="course-page" id="src-iq-21"><h4>第 21 页</h4><p>④图片排列测验
+内容与功能
+调整散乱的图片，使之成为有意义的故事，共8项。
+测量逻辑联想，部分与整体的关系及思维灵活性。</p></div><div class="course-page" id="src-iq-22"><h4>第 22 页</h4><p>⑤拼物
+内容与功能
+将物体碎片复原，共4项。
+测量想象力、抓住线索的能力以及手－眼
+协调能力。</p></div><div class="course-page" id="src-iq-23"><h4>第 23 页</h4><p>示例：
+拼物例图给出分开的形状碎片，要求依线索理解局部与整体。</p></div><div class="course-page" id="src-iq-24"><h4>第 24 页</h4><p>完成图形：
+完成图显示局部碎片怎样形成一个可识别对象，体现拼物项目的基本要求。</p></div></div></details></article><article class="item" id="k08l" data-stars="3"><div class="row"><input data-topic="k08l" type="checkbox" aria-label="标记已掌握：韦氏量表分、三种智商及剖面报告"><span class="code">08L</span><h3>韦氏量表分、三种智商及剖面报告</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=08l" aria-label="韦氏量表分、三种智商及剖面报告的练习题">练习 1 题 ↗</a></div><p>分测验量表分＝10＋3z；均值10、标准差3。16是＋2 SD约P98，13是＋1 SD约P84，7是－1 SD约P16，4是－2 SD约P2。根据该分测验功能说明相对长短，避免用个别任务概括全部能力。</p><p>IQ均值100、标准差15，VIQ估言语、PIQ估操作、FIQ估总体。课件小练习为知识16、算术7、数字符号4、积木图案7，说明一般知识较强，数字操作与空间任务偏低，数字符号涉及速度、注意与协调。课件页未给全智商，不能由这四个分数推算。</p><p>雨课堂是另一组：知识16、算术13、积木图案7，VIQ 116、PIQ 84、FIQ 98。雨课堂分别概括为言语中上、操作中下、总体中等，VIQ与PIQ相差32分，建议进一步检查。解读要写常模位置、各项所测功能，并结合版本和测量误差判断差异。两组数据不要混用。</p><div class="detail">复习依据　心理评估2·智力测验（肖蓉） 第 25–26 页；自主学习作业解析（雨课堂） 第 3 页；《医学心理学》第8版，书页 122–126</div><details class="course-material"><summary>心理评估2·智力测验（肖蓉） · 第 25–26 页</summary><div class="course-pages"><div class="course-page" id="src-iq-25"><h4>第 25 页</h4><p>5、智力测验结果
+（1）量表分：
+计算：量表分（标准20分）＝10+3（X-M）/SD
+分测验量表分反映了受试者各个测验所代表的心理功能能力的
+强弱。
+结果解释：量表分平均分为10，低分反映能力弱项，高
+分反映能力强项。
+（2）IQ分
+计算：IQ＝100+15（X-M）/SD
+FIQ：受试者总智力水平的估计值
+VIQ：代表受试者言语能力水平的估计值
+PIQ：代表受试者操作能力水平的估计值
+结果解释：智商的平均值为100，70分以下则考虑有智
+力受损的可能。</p></div><div class="course-page" id="src-iq-26"><h4>第 26 页</h4><p>小测验1
+知识分测验分为16
+算术分测验分为7
+数字符号分测验分为4
+积木图案分测验分为7
+这是什么测验的结果？
+如何分析和报告此结果？</p></div></div></details><p class="course-origin"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂） · P3</a> <span>对应知识点已整合到上方详解。</span></p></article></section><section class="chapter" id="c09"><h2>09　心理干预</h2><article class="item" id="k09a" data-stars="3"><div class="row"><input data-topic="k09a" type="checkbox" aria-label="标记已掌握：心理干预、治疗关系和支持性治疗"><span class="code">09A</span><h3>心理干预、治疗关系和支持性治疗</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09a" aria-label="心理干预、治疗关系和支持性治疗的练习题">练习 1 题 ↗</a></div><p>心理干预包含心理健康促进、咨询、治疗及危机干预。治疗过程通常先评估、建立关系和确定目标，再实施干预、跟踪功能与症状，评估结局并作结束和复发准备。初始阶段要明确保密及其例外、专业边界和双方责任。</p><p>心理咨询与治疗在助人关系和技术方面有重叠，具体区别同问题性质、严重度、工作场所和训练要求有关。开放式提问、澄清、反映和总结有助于获得信息，目标应可观察并由双方协商。</p><p>支持性心理治疗用倾听、支持、自我效能和资源动员稳定功能，以现实困难、适应和现有应对能力为切入点。</p><div class="detail">复习依据　《医学心理学》第8版，书页 136–146</div></article><article class="item" id="k09b" data-stars="3"><div class="row"><input data-topic="k09b" type="checkbox" aria-label="标记已掌握：精神分析治疗的技术与治疗关系"><span class="code">09B</span><h3>精神分析治疗的技术与治疗关系</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09b" aria-label="精神分析治疗的技术与治疗关系的练习题">练习 12 题 ↗</a></div><p>自由联想邀请来访者尽量不筛选地报告想法，释梦关注从显梦及联想理解潜在意义，解释帮助将反复出现的情绪和关系模式与早期体验或冲突联系起来。</p><p>阻抗可表现为回避特定话题、沉默、反复迟到等，需要在个案语境中探索和选择处理时机。移情是来访者把旧关系中的感受和期待带入治疗关系；反移情是治疗者对来访者的反应，可经觉察、督导或分析用于理解互动。</p><p>评估适合性要考虑现实检验、自我功能、风险、动机及能否维持治疗框架。急性严重症状首先要确保安全和整体评估。</p><div class="detail">复习依据　《医学心理学》第8版，书页 147–150</div></article><article class="item" id="k09c" data-stars="3"><div class="row"><input data-topic="k09c" type="checkbox" aria-label="标记已掌握：行为疗法的技术与作用机制"><span class="code">09C</span><h3>行为疗法的技术与作用机制</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09c" aria-label="行为疗法的技术与作用机制的练习题">练习 3 题 ↗</a></div><p>先做行为评估，记录目标行为的前因、行为及后果，设定可观察、可测量的目标。系统脱敏常用放松训练、建立恐惧等级、由低到高逐级接触；暴露疗法通过计划性地接触恐惧线索改变回避与威胁预期。</p><p>操作性技术包括用强化逐步塑造行为、用代币等奖励提高目标行为、减少维持问题行为的强化；示范和角色练习可帮助习得技能。</p><p>判断系统脱敏看“放松＋等级＋逐级接触”。回避后焦虑减轻使回避变多，属于负强化。治疗中选用暴露等方法应以评估、知情与监测为基础。</p><div class="detail">复习依据　《医学心理学》第8版，书页 151–155</div></article><article class="item" id="k09d" data-stars="3"><div class="row"><input data-topic="k09d" type="checkbox" aria-label="标记已掌握：以人为中心疗法的三个条件"><span class="code">09D</span><h3>以人为中心疗法的三个条件</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09d" aria-label="以人为中心疗法的三个条件的练习题">练习 8 题 ↗</a></div><p>罗杰斯认为来访者具有自我理解、调节与成长潜能。治疗者营造可安全表达和探索的关系，使个体能觉察并接纳以往回避的体验，减少自我概念与经验的不一致。</p><p>真诚是治疗者在专业关系中保持一致与真实；无条件积极关注是尊重来访者的价值、个人经验和感受；共情是从来访者参照框架理解其体验并检验自己是否理解准确。</p><p>共情可用“听起来你既担心失去工作，也怕被家人误解，我理解得对吗”呈现。价值接纳允许对风险行为设定边界。</p><div class="detail">复习依据　《医学心理学》第8版，书页 156–158</div></article><article class="item" id="k09e" data-stars="3"><div class="row"><input data-topic="k09e" type="checkbox" aria-label="标记已掌握：认知疗法与理性情绪行为疗法"><span class="code">09E</span><h3>认知疗法与理性情绪行为疗法</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09e" aria-label="认知疗法与理性情绪行为疗法的练习题">练习 3 题 ↗</a></div><p>埃利斯的ABC框架之后常加入D（质疑非理性信念）和E（形成较有用的信念及新的效果）。查找绝对化要求、以偏概全等信念，将“我必须得到所有人的认可”转化为“我希望被认可，仍能应对不被认可”。</p><p>贝克认知疗法通常记录情境、情绪与自动思维，检验证据、形成平衡解释、用行为实验验证预测，并在需要时深入到中间信念和核心信念。</p><p>病例里“同学没回消息”是事件，“他一定讨厌我”是解释，“焦虑、停止联系”是后果。治疗靠共同检验题干中的假设及行为反馈。</p><div class="detail">复习依据　《医学心理学》第8版，书页 158–162</div></article><article class="item" id="k09f" data-stars="2"><div class="row"><input data-topic="k09f" type="checkbox" aria-label="标记已掌握：其他心理疗法"><span class="code">09F</span><h3>其他心理疗法</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=09f" aria-label="其他心理疗法的练习题">练习 1 题 ↗</a></div><p>放松疗法通过呼吸或肌肉松弛练习帮助降低紧张，生物反馈将难以直接觉察的肌电、皮温等信号转成可见信息，训练对生理过程的调节。</p><p>暗示和催眠借助注意集中与暗示性，在明确目标和专业评估后使用。团体或家庭取向可利用成员互动与关系模式，理解问题在系统中的维持方式。不同技术的选择依据个案目标、接受度和具体情境。</p><p>识别技术时看标志性步骤：使用仪器即时反馈指向生物反馈，轮流收紧和放松肌群指向渐进性肌肉放松。</p><div class="detail">复习依据　课程笔记 PDF 第 32–34 页、Word 心理干预部分</div></article><article class="item" id="k09g" data-stars="3"><div class="row"><input data-topic="k09g" type="checkbox" aria-label="标记已掌握：危机识别、类型与干预顺序"><span class="code">09G</span><h3>危机识别、类型与干预顺序</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09g" aria-label="危机识别、类型与干预顺序的练习题">练习 6 题 ↗</a></div><p>危机发生于个体认为事件超越其应对资源，原有解决方式失效而出现短暂失衡。境遇性危机源自突然意外或损失，发展性危机源自生命周期转换，存在性危机围绕生命意义、责任或价值，可能同时存在。</p><p>干预优先评估即时危险和功能，建立联系、澄清问题、提供现实支持，和当事人共同探索可行行动与支持资源，落实随访。若已出现自伤或伤人风险，先处理安全与及时转介。</p><p>退休同时引发角色转变和生命意义困扰，可兼有发展性和存在性危机。危机干预的近期目标是恢复稳定与基本应对。</p><div class="detail">复习依据　《医学心理学》第8版，书页 169–172</div></article><article class="item" id="k09h" data-stars="2"><div class="row"><input data-topic="k09h" type="checkbox" aria-label="标记已掌握：森田、家庭、人际和艺术疗法"><span class="code">09H</span><h3>森田、家庭、人际和艺术疗法</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=09h" aria-label="森田、家庭、人际和艺术疗法的练习题">练习 1 题 ↗</a></div><p>森田疗法强调顺应当下情绪体验，同时按实际需要行动，重点由反复控制症状转为生活行动。家庭治疗关注互动循环、关系边界及家庭对问题的维持或缓冲。</p><p>人际心理治疗连接症状与当前人际处境，可能围绕哀伤、角色转换、角色争执或人际困难工作。艺术疗法可借绘画、音乐等表达及探索体验，材料需符合个案需要。</p><p>辨别技术时看主要切入点：超越症状控制并行动指向森田，反复的家庭互动模式指向家庭治疗，症状与近期角色冲突指向人际心理治疗。</p><div class="detail">复习依据　《医学心理学》第8版，书页 162–169</div></article><article class="item" id="k09i" data-stars="2"><div class="row"><input data-topic="k09i" type="checkbox" aria-label="标记已掌握：心理治疗简史与皮奈尔"><span class="code">09I</span><h3>心理治疗简史与皮奈尔</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=09i" aria-label="心理治疗简史与皮奈尔的练习题">练习 1 题 ↗</a></div><p>18 世纪末，法国精神科医生皮奈尔倡导以较人道的方式照护精神障碍患者，是近代法国精神医学改革的代表。</p><p>皮奈尔先后在比塞特和萨尔佩特里埃任职。爱课原题用“首次建立精神病医院”考人物归属，做题选皮奈尔。</p><p>区分常考人物：埃利斯对应理性情绪行为疗法，华生对应行为主义，班杜拉对应观察学习，巴甫洛夫对应经典条件反射。</p><div class="detail">复习依据　课程笔记 PDF 第 23 页</div></article><article class="item" id="k09j" data-stars="3"><div class="row"><input data-topic="k09j" type="checkbox" aria-label="标记已掌握：心理咨询与治疗的区别和原则"><span class="code">09J</span><h3>心理咨询与治疗的区别和原则</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09j" aria-label="心理咨询与治疗的区别和原则的练习题">练习 2 题 ↗</a></div><p>心理咨询常帮助来访者处理现实困扰或促进个人成长，侧重支持、启发、教育与指导。心理治疗常处理影响生活与功能的症状，进一步理解维持症状的认知、行为或人际模式。</p><p>教材列出信赖性、整体性、发展性、个性化、中立性、保密性。整体性要求把问题放回完整的身心与社会情境，个性化要求按个人特点制定方案。</p><p>中立性要求避免强加个人价值判断。保密性要求尊重隐私，并在工作开始时说明保密边界。</p><div class="detail">复习依据　《医学心理学》第8版，书页 140–141、143</div></article><article class="item" id="k09k" data-stars="3"><div class="row"><input data-topic="k09k" type="checkbox" aria-label="标记已掌握：心理干预的三级框架与对象"><span class="code">09K</span><h3>心理干预的三级框架与对象</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09k" aria-label="心理干预的三级框架与对象的练习题">练习 3 题 ↗</a></div><p>健康促进着眼于普通人群的心理健康和幸福感，帮助建立适应良好的行为、思想和生活方式。预防性干预瞄准危险因素，降低出现心理障碍的风险。治疗性干预针对已有明显心理问题或障碍者，着眼于减轻症状、恢复功能。</p><p>第 2 级的预防性干预可分为普遍性、选择性和指导性干预。普遍性针对群体中共同的危险因素，选择性针对风险较高的人群，指导性针对已有轻微先兆或体征的人群。</p><p>作答时同时看对象和直接目标。面向全体学生普及健康习惯属于健康促进。面向全体学生处理明确的群体危险因素，也可属于普遍性预防。</p><div class="detail">复习依据　《医学心理学》第8版，书页 136–138</div></article><article class="item" id="k09l" data-stars="3"><div class="row"><input data-topic="k09l" type="checkbox" aria-label="标记已掌握：心理咨询与治疗的基本技术"><span class="code">09L</span><h3>心理咨询与治疗的基本技术</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=09l" aria-label="心理咨询与治疗的基本技术的练习题">练习 4 题 ↗</a></div><p>倾听重在理解经验，提问用于获取或澄清信息，鼓励用于促进继续表达。内容反映概括事件与想法，情感反应帮助辨认和表达感受。</p><p>面质是在治疗关系和事实基础上指出不一致，例如言语与行为之间的矛盾。解释综合来访者的线索，提出行为或感受的可能意义，帮助其形成新的理解。</p><p>遇到题干里的“综合整理后反馈”先看反馈的是什么：言谈和想法对应内容反映，情绪和感受对应情感反应。直接指出矛盾对应面质。</p><div class="detail">复习依据　《医学心理学》第8版，书页 141–142</div></article></section><section class="chapter" id="c10"><h2>10　病人心理</h2><article class="item" id="k10a" data-stars="3"><div class="row"><input data-topic="k10a" type="checkbox" aria-label="标记已掌握：病人角色、求医行为和遵医行为"><span class="code">10A</span><h3>病人角色、求医行为和遵医行为</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=10a" aria-label="病人角色、求医行为和遵医行为的练习题">练习 10 题 ↗</a></div><p>病人角色涉及适当免除部分社会责任、获得照顾的权利，以及希望康复和配合合理治疗的义务。求医是识别症状、判断严重性后寻求专业帮助；遵医涉及对评估、治疗、康复与行为调整计划的执行。</p><p>角色缺如指未进入病人角色；角色冲突指病人身份与其他角色要求相抵触；角色减退指已接受病人角色但过早回到原角色；角色强化指康复后仍过度依赖病人角色；角色异常表现为与该角色不相称的过激或异常行为。</p><p>遵医困难可来自副作用、费用、流程、理解不足或价值冲突。询问具体障碍并协商可执行的方案，比将其直接归因为不合作更有信息量。</p><div class="detail">复习依据　《医学心理学》第8版，书页 173–178</div></article><article class="item" id="k10b" data-stars="2"><div class="row"><input data-topic="k10b" type="checkbox" aria-label="标记已掌握：病人的常见心理需要与患者视角"><span class="code">10B</span><h3>病人的常见心理需要与患者视角</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=10b" aria-label="病人的常见心理需要与患者视角的练习题">练习 8 题 ↗</a></div><p>雨课堂第3题列五项：恢复生理和心理功能，获得安全感，被接纳和关心，受尊重和平等对待，维持社会联系与交往。每一项应能连接一个临床动作，如解释风险、保护隐私、邀请家属支持或讨论如何维持社会角色。</p><p>“期望遇到什么样的医生”可写专业可靠、愿意倾听并清晰解释、尊重自主、保护隐私、商量治疗且能提供后续支持。用一两个实际沟通例子体现关心、理解和尊重。</p><p>患者群体的担心不同，术前常关心麻醉、疼痛与安排，慢病患者常关注负担、功能和长期执行，儿童及老年患者还需考虑语言、感官和照护资源。</p><p>教材补充。对重症、癌症与临终患者，持续询问对病情信息的期望、个人价值、症状负担、隐私与家属参与。</p><div class="detail">复习依据　自主学习作业解析（雨课堂） 第 6 页；《医学心理学》第8版，书页 179–185</div><p class="course-origin"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂） · P6</a> <span>对应知识点已整合到上方详解。</span></p></article><article class="item" id="k10c" data-stars="2"><div class="row"><input data-topic="k10c" type="checkbox" aria-label="标记已掌握：癌症、移植和临终照护中的心理需要"><span class="code">10C</span><h3>癌症、移植和临终照护中的心理需要</h3><span class="stars">★★</span><a class="jump" href="bank.html?topic=10c" aria-label="癌症、移植和临终照护中的心理需要的练习题">练习 1 题 ↗</a></div><p>癌症病人的心理需求会随诊断、治疗、复发或随访而改变，常涉及不确定性、症状、形象或功能改变和家庭角色。应询问患者希望了解什么、希望谁参与以及当前压力。</p><p>器官移植病人可能同时期待功能改善并担心供体、治疗不确定性、排斥、长期维护和费用，需要清晰说明过程与支持渠道。</p><p>临终关怀重视尊严、症状缓解、心理与社会支持。询问患者优先事项、偏好的信息量和照护安排，沟通时容许情绪、保留参与并提供实际帮助。</p><div class="detail">复习依据　《医学心理学》第8版，书页 182–185</div></article></section><section class="chapter" id="c11"><h2>11　医患关系与医患沟通</h2><article class="item" id="k11a" data-stars="3"><div class="row"><input data-topic="k11a" type="checkbox" aria-label="标记已掌握：医患关系三模式的角色、任务和适用场景"><span class="code">11A</span><h3>医患关系三模式的角色、任务和适用场景</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=11a" aria-label="医患关系三模式的角色、任务和适用场景的练习题">练习 10 题 ↗</a></div><p>主动－被动型中，医生代患者完成必要处理，患者主要接受，课件典型场景为昏迷、休克、全麻、严重创伤。指导－合作型由医生解释要做什么及怎么做，患者理解与合作，典型为意识清楚、可以合作的急性疾病。</p><p>共同参与型中，医方协助患者自我恢复和管理，患者作为伙伴共同决定目标和方案，多见于慢性病。病人参与能力和决策情境改变，同一病人可在阶段之间转换模式。</p><p>记忆时分别写医生地位、患者地位和适用场景。紧急时的医疗主导和稳定后的共同参与可以属于同一病程。</p><div class="detail">复习依据　自主学习作业解析（雨课堂） 第 7 页；《医学心理学》第8版，书页 186–191</div><p class="course-origin"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂） · P7</a> <span>对应知识点已整合到上方详解。</span></p></article><article class="item" id="k11b" data-stars="3"><div class="row"><input data-topic="k11b" type="checkbox" aria-label="标记已掌握：医患关系的影响因素及建立策略"><span class="code">11B</span><h3>医患关系的影响因素及建立策略</h3><span class="stars">★★★</span><a class="jump" href="bank.html?topic=11b" aria-label="医患关系的影响因素及建立策略的练习题">练习 4 题 ↗</a></div><p>医患关系是医疗服务中形成的特殊人际关系，良好沟通是建立信任的基础。课件分医务人员、患者、社会环境三个层面。医方有沟通不足、方式或语言不当、态度欠妥、忽视倾听；患者有期待过高、信任不足、防备、负性情绪或专业知识欠缺；社会包括医疗制度、媒体和舆论。</p><p>建立关系时可先开放提问和倾听，核实担忧，反映情绪。一段一段说明疾病、选择、获益和风险，用患者自己的话复述来检验理解，再共同定下一步及随访。</p><p>当有误解或冲突，分别回应信息、情绪和现实资源问题。保护隐私和自主选择，留出发问和表达不同意见的机会；必要时明确谁负责、何时回访、什么情况再求助。</p><div class="detail">复习依据　自主学习作业解析（雨课堂） 第 8 页；《医学心理学》第8版，书页 191–195</div><p class="course-origin"><a href="https://changjiang.yuketang.cn/m/v2/lesson/student/1838099175557663360/presentation/1838110325510576896">自主学习作业解析（雨课堂） · P8</a> <span>对应知识点已整合到上方详解。</span></p></article></section><footer class="sources-note">详解优先采用课程课件和雨课堂作业口径，参考第 8 版教材及原课程资料补充。页码标作“书页”时，使用正文印刷页码。勾选记录保存在当前浏览器。</footer></main><details class="rail chapters-rail" open><summary>章节</summary><nav class="rail-body" aria-label="章节导航"><a href="#c01">01　绪论</a><a href="#c02">02　主要理论流派</a><a href="#c03">03　心理学基础</a><a href="#c04">04　心理发展与心理健康</a><a href="#c05">05　心理应激</a><a href="#c06">06　心身疾病</a><a href="#c07">07　异常心理</a><a href="#c08">08　心理评估</a><a href="#c09">09　心理干预</a><a href="#c10">10　病人心理</a><a href="#c11">11　医患关系与医患沟通</a></nav></details></div><script>function readStore(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{return {}}}
+function saveStore(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch{}}
+
+const checks=readStore('medpsych-checklist-v1');
+const items=[...document.querySelectorAll('.item')];
+const chapters=[...document.querySelectorAll('.chapter')];
+const search=document.querySelector('#search'), level=document.querySelector('#level'), pending=document.querySelector('#pending'), status=document.querySelector('#status');
+function filter(){
+ const term=search.value.trim().toLowerCase();
+ let shown=0,done=0;
+ for(const item of items){
+  const checked=!!checks[item.id];
+  item.querySelector('input').checked=checked;
+  item.classList.toggle('done',checked);
+  item.hidden=Boolean((pending.checked&&checked)||(level.value&&level.value!==item.dataset.stars)||(term&&!item.textContent.toLowerCase().includes(term)));
+  if(!item.hidden) shown++;
+  if(checked) done++;
+ }
+ for(const chapter of chapters)chapter.hidden=!chapter.querySelector('.item:not([hidden])');
+ status.textContent='显示 '+shown+' / '+items.length+' 个知识点，已掌握 '+done+' 个';
+ document.querySelector('#nothing').hidden=shown!==0;
+}
+document.querySelector('main').addEventListener('change',e=>{
+ if(e.target.dataset.topic){checks[e.target.dataset.topic]=e.target.checked;saveStore('medpsych-checklist-v1',checks)}
+ filter();
+});
+search.addEventListener('input',filter);
+document.querySelector('#clear').addEventListener('click',()=>{search.value='';level.value='';pending.checked=false;filter()});
+function current(){
+ const id=location.hash.slice(1);
+ const c=document.getElementById(id)?.closest('.chapter')?.id;
+ document.querySelectorAll('.chapters-rail a').forEach(a=>{
+  if(a.hash==='#'+c)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
+ });
+}
+window.addEventListener('hashchange',current);
+if(matchMedia('(max-width: 660px)').matches)document.querySelector('.chapters-rail').open=false;
+filter();current();
+
+</script><nav class="mobile-tabs" aria-label="应用导航"><a href="/index.html">首页</a><a href="/checklist.html" aria-current="location">复习清单</a><a href="/bank.html">题库</a><a href="/settings.html">设置</a></nav></body></html>

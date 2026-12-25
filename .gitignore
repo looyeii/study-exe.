@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+out/
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.Rhistory
+
+# Large third-party ONNX model (>50MB, fetched via `npm run download-models`)
+renderer/import/paddle/ch_PP-OCRv5_rec_server_infer.onnx
+
+# Local runtime caches & secrets
+.env
+.env.local
+*.local.json

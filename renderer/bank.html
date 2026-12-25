@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>题库 · 课程随身练</title>
+  <link rel="icon" href="/physiology/app-icon-192.png">
+  <link rel="stylesheet" href="/physiology/themes.css">
+  <link rel="stylesheet" href="/physiology/android.css">
+  <link rel="stylesheet" href="/import/local.css">
+  <link rel="stylesheet" href="/desktop/desktop.css">
+  <script src="/preferences.js"></script>
+  <script defer src="/desktop/desktop-ui.js"></script>
+  <script defer src="/import/local.js?v=3.1.13"></script>
+<link rel="stylesheet" href="/sync.css">
+  <script src="/progress.js"></script><script defer src="/sync.js?v=3.1.13"></script>
+</head>
+<body class="desk-shell d-ap d-hub-page">
+  <main class="desk-main">
+    <div class="d-page">
+      <header class="d-page-head">
+        <div class="d-page-head-copy">
+          <p class="d-eyebrow">Question Bank</p>
+          <h1>题库</h1>
+          <p>内置课程题库按章节、题型和题源筛选练习；也可以导入自己的 Word、PDF、图片或网页题库，集中在一个地方复习。</p>
+        </div>
+        <div class="d-page-head-side">
+          <a class="d-btn d-btn-primary" href="/local.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.2M8.2 7.8 12 4l3.8 3.8"/><path d="M5 13.5v4.7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.7"/></svg>导入题库</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="builtin-banks-title">
+        <div class="d-section-head">
+          <div>
+            <h2 id="builtin-banks-title">内置题库</h2>
+            <p>章节练习、错题记录与答题进度均保存在本机。</p>
+          </div>
+        </div>
+        <div class="d-hub-grid">
+          <article class="d-hub-card phys" data-bank-progress="physiology">
+            <div class="d-hub-card-top">
+              <span class="d-hub-symbol" aria-hidden="true">生</span>
+              <div class="d-hub-title"><h2>生理学题库</h2><p>Physiology</p></div>
+            </div>
+            <p>按 12 个章节组织的章节练习，支持按题型、题源筛选，以及错题重做和逐题解析。</p>
+            <div class="d-hub-stats"><span class="d-hub-stat"><b>12</b> 章</span><span class="d-hub-stat">章节练习</span><span class="d-hub-stat">错题重做</span></div>
+            <div class="d-hub-foot">
+              <a class="d-btn d-btn-primary" href="/physiology/%E7%94%9F%E7%90%86%E5%AD%A6%E9%A2%98%E5%BA%93.html?map=1">章节练习</a>
+              <a class="d-btn d-btn-ghost" href="/physiology/%E7%94%9F%E7%90%86%E5%AD%A6%E9%A2%98%E5%BA%93.html?mode=wrong&amp;map=1">错题重做 →</a>
+            </div>
+          </article>
+          <article class="d-hub-card psych" data-bank-progress="medpsych">
+            <div class="d-hub-card-top">
+              <span class="d-hub-symbol" aria-hidden="true">心</span>
+              <div class="d-hub-title"><h2>医学心理学题库</h2><p>Medical Psychology</p></div>
+            </div>
+            <p>11 章共 273 道题，覆盖主要理论流派、心理学基础、心理评估与医患沟通等考点。</p>
+            <div class="d-hub-stats"><span class="d-hub-stat"><b>273</b> 道题</span><span class="d-hub-stat">11 章</span><span class="d-hub-stat">错题重做</span></div>
+            <div class="d-hub-foot">
+              <a class="d-btn d-btn-primary" href="/medpsych/bank.html">章节练习</a>
+              <a class="d-btn d-btn-ghost" href="/medpsych/bank.html?mode=mistakes">错题重做 →</a>
+            </div>
+          </article>
+          <article class="d-hub-card gene">
+            <div class="d-hub-card-top">
+              <span class="d-hub-symbol" aria-hidden="true">遗</span>
+              <div class="d-hub-title"><h2>医学遗传学</h2><p>Medical Genetics</p></div>
+            </div>
+            <p>130 道按考法合并的往年回忆题，适合配合章节讲义进行查漏补缺。</p>
+            <div class="d-hub-stats"><span class="d-hub-stat"><b>130</b> 道回忆题</span><span class="d-hub-stat">按考法合并</span></div>
+            <div class="d-hub-foot">
+              <a class="d-btn d-btn-primary" href="/genetics/recall.html">往年回忆题</a>
+              <a class="d-btn d-btn-ghost" href="/genetics/recall.html?recite=1">背题模式</a>
+              <a class="d-btn d-btn-ghost" href="/genetics/checklist.html">复习清单 →</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="d-local-section" id="local-banks" aria-labelledby="local-banks-title">
+        <div class="d-section-head">
+          <div>
+            <h2 id="local-banks-title">我的题库</h2>
+            <p>登录同一账号后，导入和云端题库会自动汇集到这里，可直接离线练习。</p>
+          </div>
+          <a class="d-text-link" href="/local.html">导入新题库 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></a>
+        </div>
+        <div id="library"></div>
+        <div class="d-library-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11a2 2 0 0 1 2 2v13H6.8a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M8 8.5h6M8 12h4"/></svg>
+          <p><strong>还没有自建题库</strong><br>支持 Word、PDF、图片、TXT、JSON、网页与粘贴文本。点击「导入题库」，本地 PaddleOCR 离线识别，或按需启用云端识图。</p>
+          <a class="d-btn d-btn-soft" href="/local.html">开始导入</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

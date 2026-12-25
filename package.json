@@ -1,0 +1,98 @@
+{
+  "name": "course-pocket-windows",
+  "productName": "课程随身练",
+  "version": "4.0.0",
+  "description": "课程随身练 Windows 桌面版（桌面交互、离线识别与云端识图）",
+  "main": "main.js",
+  "private": false,
+  "license": "MIT",
+  "author": "Looye",
+  "homepage": "https://looyeii.github.io/study-exe./",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/looyeii/study-exe..git"
+  },
+  "keywords": [
+    "electron",
+    "paddleocr",
+    "pp-ocrv5",
+    "medical-quiz",
+    "offline-ocr",
+    "question-bank"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke",
+    "download-models": "node scripts/download-models.mjs",
+    "dist": "node build-windows.cjs",
+    "dist:x64": "node build-windows.cjs x64"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "electron-updater": "^6.6.2",
+    "onnxruntime-node": "^1.31.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "build": {
+    "appId": "com.looye.courses",
+    "productName": "课程随身练",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "pocket-preload.js",
+      "pocket-window.js",
+      "cloud-bridge.js",
+      "local-ai.js",
+      "desktop-files.js",
+      "fojiao-cache.js",
+      "native-ocr.js",
+      "native-ocr-worker.js",
+      "build/icon.png",
+      "renderer/**/*",
+      "!renderer/import/paddle/ch_PP-OCRv4_*.onnx",
+      "!renderer/import/paddle/keys.txt",
+      "!**/node_modules/onnxruntime-node/bin/**/linux/**/*",
+      "!**/node_modules/onnxruntime-node/bin/**/darwin/**/*"
+    ],
+    "publish": {
+      "provider": "generic",
+      "url": "https://looyeii.github.io/study-exe./"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "课程随身练",
+      "artifactName": "CoursePocket-Setup-${version}.${ext}"
+    }
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    },
+    "onnxruntime-node": {
+      "adm-zip": "^0.6.1"
+    }
+  }
+}

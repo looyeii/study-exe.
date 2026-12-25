@@ -1,0 +1,35 @@
+:root{
+ --ink:#372a19;--muted:#6b5637;--accent:#82501a;--brand:#694119;--on-brand:#fff;
+ --line:#e4d1a6;--strong-line:#dfc48f;--soft:#f7e6bd;--paper:#fff7e3;--bg:#fbefce;--field:#fff9e9;--answer:#fff0cc;--warm:#8f4b2b;
+ --hero-start:#ffe7ab;--hero-end:#edc47a;--hero-ink:#5e3612;--hero-note:#6e481f;--hero-line:#ac722d42;
+ --shadow:#47361d20;--backdrop:#3c270f85;--chip-bg:#ffffff70;
+ --good-bg:#b8ead9;--good-line:#6ab49b;--good-ink:#124c39;--good-label:#1c5a3e;
+ --bad-bg:#fae1dc;--bad-line:#d59388;--bad-ink:#782c28;--bad-label:#842f2d;
+ --bar-h:58px;--tabs-h:65px;--app-width:850px;
+ --mobile-font:system-ui,Roboto,"Noto Sans CJK SC",sans-serif;
+ --display-font:var(--mobile-font);
+}
+:root[data-theme=light]{
+ --ink:#232626;--muted:#515b59;--brand:#344440;--accent:#3e5d56;--line:#d9ddda;--strong-line:#aebbb6;
+ --soft:#e8eeeb;--paper:#fbfbf8;--bg:#f1f1ee;--field:#fcfcfa;--answer:#ebf0eb;--warm:#74412f;
+ --hero-start:#f2f4ee;--hero-end:#dbe5df;--hero-ink:#273b32;--hero-note:#40594f;--hero-line:#61877740;
+}
+:root[data-theme=green]{
+ --ink:#26352c;--muted:#495f50;--brand:#35594a;--accent:#3c6554;--line:#cfdcd0;--strong-line:#a8bead;
+ --soft:#dde8db;--paper:#f2f6ef;--bg:#e6ede4;--field:#f6f8f1;--answer:#e5eee4;--warm:#824a38;
+ --hero-start:#dfebdc;--hero-end:#c1d6c8;--hero-ink:#294b3e;--hero-note:#405c4e;--hero-line:#678c7440;
+}
+:root[data-theme=blue]{
+ --ink:#263645;--muted:#4f6373;--brand:#365a73;--accent:#3b627e;--line:#cfdae3;--strong-line:#a8bdcd;
+ --soft:#dce7ef;--paper:#f1f5f8;--bg:#e5edf4;--field:#f5f8fa;--answer:#e6eff3;--warm:#824a38;
+ --hero-start:#e3edf4;--hero-end:#c5d9e8;--hero-ink:#284b65;--hero-note:#415e74;--hero-line:#5b829d46;
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --ink:#f3f3f2;--muted:#c0c2c3;--brand:#e1d3b8;--accent:#ecd49f;--on-brand:#201a10;
+ --line:#393b3f;--strong-line:#56585e;--soft:#282b2f;--paper:#18191b;--bg:#0e0f10;--field:#202123;--answer:#242628;--warm:#edb692;
+ --hero-start:#303137;--hero-end:#24262a;--hero-ink:#f1e8d7;--hero-note:#d7cbb7;--hero-line:#cbb79540;
+ --shadow:#0006;--backdrop:#000b;--chip-bg:#0004;
+ --good-bg:#243f35;--good-line:#5e9986;--good-ink:#dbf7ed;--good-label:#ace3ca;
+ --bad-bg:#472e2c;--bad-line:#ab7169;--bad-ink:#ffe0dc;--bad-label:#ffc0b6;
+}

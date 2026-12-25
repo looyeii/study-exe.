@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f5f2">
+  <title>设置 · 课程随身练</title>
+  <link rel="icon" href="/physiology/app-icon-192.png">
+  <link rel="stylesheet" href="/physiology/themes.css">
+  <link rel="stylesheet" href="/physiology/android.css">
+  <link rel="stylesheet" href="/desktop/desktop.css">
+  <script src="/preferences.js"></script>
+  <script defer src="/desktop/desktop-ui.js"></script>
+  <script defer src="/desktop/settings.js"></script>
+<link rel="stylesheet" href="/sync.css">
+  <script src="/progress.js"></script><script defer src="/sync.js?v=3.1.13"></script>
+</head>
+<body class="desk-shell d-ap d-settings" data-screen="settings" data-settings-entry>
+  <main class="desk-main">
+    <div class="d-page">
+      <header class="d-page-head">
+        <div class="d-page-head-copy">
+          <p class="d-eyebrow">Preferences</p>
+          <h1>设置</h1>
+          <p>调整外观、字体与更新方式。所有偏好只保存在这台电脑上，可以随时切换回来。</p>
+        </div>
+        <div class="d-page-head-side">
+          <span class="d-chip"><span class="d-chip-dot" aria-hidden="true"></span> 桌面版 <span data-app-version></span></span>
+        </div>
+      </header>
+
+      <div class="d-settings-layout">
+        <nav class="d-settings-nav" aria-label="设置分类">
+          <span class="d-settings-nav-label">设置分类</span>
+          <a href="#appearance" class="is-active" data-settings-link="appearance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.8 12h2M19.2 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            外观与阅读
+          </a>
+          <a href="#recognition-performance" data-settings-link="recognition-performance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>
+            识别与性能
+          </a>
+          <a href="#learning-backup" data-settings-link="learning-backup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 4v6h8V4M8 20v-6h8v6"/></svg>
+            数据备份
+          </a>
+          <a href="#updates" data-settings-link="updates">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.6 5.7M4 12a8 8 0 0 1 13.6-5.7"/><path d="M17.8 2.8v3.7h-3.7M6.2 21.2v-3.7h3.7"/></svg>
+            应用更新
+          </a>
+          <a href="#contact" data-settings-link="contact">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3"/><path d="m4.5 7 7.5 5.5L19.5 7"/></svg>
+            联系我们
+          </a>
+          <a href="#disclaimer" data-settings-link="disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 19 6v5.2c0 4.4-2.8 7.8-7 9.3-4.2-1.5-7-4.9-7-9.3V6z"/><path d="M12 8.5v4M12 15.6h.01"/></svg>
+            免责声明
+          </a>
+          <a href="#thanks" data-settings-link="thanks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.2-7-9.3A4 4 0 0 1 12 8.2a4 4 0 0 1 7 2.5C19 15.8 12 20 12 20z"/></svg>
+            致谢
+          </a>
+        </nav>
+
+        <div class="d-settings-content">
+          <section class="d-settings-card" id="appearance" aria-labelledby="appearance-title">
+            <div class="d-settings-card-head">
+              <div>
+                <h2 id="appearance-title">外观与阅读</h2>
+                <p class="d-settings-card-sub">选择一个让眼睛舒服的色调。深色适合夜间，绿色和蓝色更安静耐看。</p>
+              </div>
+            </div>
+
+            <div class="d-settings-row" style="border-top:0;padding-top:0">
+              <div class="d-settings-row-label">
+                <strong>界面色调</strong>
+                <small>点击色卡即可立即切换，整个应用会同步更新。</small>
+              </div>
+              <select id="app-theme" class="sr-only" tabindex="-1" aria-hidden="true">
+                <option value="system">系统默认</option>
+                <option value="dark">深色</option>
+                <option value="warm">暖色</option>
+                <option value="light">浅色</option>
+                <option value="green">绿色</option>
+                <option value="blue">蓝色</option>
+              </select>
+            </div>
+            <div class="d-theme-grid" role="radiogroup" aria-label="界面色调">
+              <button type="button" class="d-theme-option" role="radio" aria-checked="false" data-theme-value="system">
+                <div class="d-theme-preview pv-system" aria-hidden="true">
+                  <div class="pv-side"><i></i><i></i><i></i><i></i></div>
+                  <div class="pv-main"><i></i><i></i><i></i><b></b></div>
+                </div>
+                <div class="d-theme-meta"><div><strong>跟随系统</strong><small>随电脑深浅色自动切换</small></div><span class="d-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 6.8"/></svg></span></div>
+              </button>
+              <button type="button" class="d-theme-option" role="radio" aria-checked="false" data-theme-value="warm">
+                <div class="d-theme-preview pv-warm" aria-hidden="true">
+                  <div class="pv-side"><i></i><i></i><i></i><i></i></div>
+                  <div class="pv-main"><i></i><i></i><i></i><b></b></div>
+                </div>
+                <div class="d-theme-meta"><div><strong>暖色</strong><small>羊皮纸与琥珀 · 温润耐读</small></div><span class="d-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 6.8"/></svg></span></div>
+              </button>
+              <button type="button" class="d-theme-option" role="radio" aria-checked="false" data-theme-value="light">
+                <div class="d-theme-preview pv-light" aria-hidden="true">
+                  <div class="pv-side"><i></i><i></i><i></i><i></i></div>
+                  <div class="pv-main"><i></i><i></i><i></i><b></b></div>
+                </div>
+                <div class="d-theme-meta"><div><strong>浅色</strong><small>清昼 · 明亮清爽</small></div><span class="d-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 6.8"/></svg></span></div>
+              </button>
+              <button type="button" class="d-theme-option" role="radio" aria-checked="false" data-theme-value="green">
+                <div class="d-theme-preview pv-green" aria-hidden="true">
+                  <div class="pv-side"><i></i><i></i><i></i><i></i></div>
+                  <div class="pv-main"><i></i><i></i><i></i><b></b></div>
+                </div>
+                <div class="d-theme-meta"><div><strong>绿色</strong><small>青苔 · 沉静专注</small></div><span class="d-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 6.8"/></svg></span></div>
+              </button>
+              <button type="button" class="d-theme-option" role="radio" aria-checked="false" data-theme-value="blue">
+                <div class="d-theme-preview pv-blue" aria-hidden="true">
+                  <div class="pv-side"><i></i><i></i><i></i><i></i></div>
+                  <div class="pv-main"><i></i><i></i><i></i><b></b></div>
+                </div>
+                <div class="d-theme-meta"><div><strong>蓝色</strong><small>远山 · 清透克制</small></div><span class="d-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 6.8"/></svg></span></div>
+              </button>
+              <button type="button" class="d-theme-option" role="radio" aria-checked="false" data-theme-value="dark">
+                <div class="d-theme-preview pv-dark" aria-hidden="true">
+                  <div class="pv-side"><i></i><i></i><i></i><i></i></div>
+                  <div class="pv-main"><i></i><i></i><i></i><b></b></div>
+                </div>
+                <div class="d-theme-meta"><div><strong>深色</strong><small>夜幕与青玉 · 低光护眼</small></div><span class="d-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.3 4.3L19 6.8"/></svg></span></div>
+              </button>
+            </div>
+            <p class="d-current-theme-note" id="current-theme-note"><span class="dot" aria-hidden="true"></span><span id="current-theme-text">当前正在使用：跟随系统</span></p>
+
+            <div class="d-settings-row" style="margin-top:14px">
+              <div class="d-settings-row-label">
+                <strong>正文字体</strong>
+                <small>应用到复习清单、题库与所有阅读页面；原题截图保留原图字体。</small>
+              </div>
+              <select id="app-font" aria-label="正文字体">
+                <option value="system">系统默认</option>
+                <option value="sans">黑体</option>
+                <option value="serif">宋体</option>
+                <option value="imported">导入的字体</option>
+              </select>
+            </div>
+            <div class="d-settings-actions">
+              <button type="button" id="choose-font">导入字体</button>
+              <input type="file" id="font-file" accept=".ttf,.otf,.woff,.woff2" hidden>
+              <span id="font-status" role="status"></span>
+            </div>
+            <details class="d-settings-help font-help">
+              <summary>字体导入帮助</summary>
+              <ol>
+                <li>把字体文件保存到电脑。若是压缩包，请先解压。</li>
+                <li>点「导入字体」，在电脑的文件选择器里选一个不超过 25 MB 的 TTF、OTF、WOFF 或 WOFF2 文件。</li>
+                <li>导入成功后自动使用。可以随时切回系统默认、黑体或宋体；再次导入会替换已保存的自定义字体。</li>
+              </ol>
+              <p>字体只保存在本机，不会上传到网络。原题截图和课件原图保留图片中的字体。</p>
+            </details>
+
+            <div class="d-settings-row d-font-size-row" style="margin-top:14px">
+              <div class="d-settings-row-label">
+                <strong>正文字号</strong>
+                <small>在 14px–24px 之间按需调节，保持整体排版与侧栏比例稳定。</small>
+              </div>
+              <div class="d-font-size-meta">
+                <span class="d-font-size-badge" id="font-size-value">16px · 标准</span>
+                <button type="button" class="d-font-size-reset" id="font-size-reset" hidden>恢复标准</button>
+              </div>
+            </div>
+            <div class="d-font-size-control" aria-label="调节正文字号">
+              <button type="button" class="d-font-size-step" id="font-size-dec" aria-label="减小字号">A-</button>
+              <input type="range" id="app-font-size" min="14" max="24" step="1" value="16" aria-label="正文字号大小">
+              <button type="button" class="d-font-size-step" id="font-size-inc" aria-label="增大字号">A+</button>
+            </div>
+            <div class="d-font-size-preview" id="font-size-preview" aria-hidden="true">
+              <strong>阅读预览 · 内环境稳态</strong>
+              <p>人体细胞直接生活在细胞外液中，维持其理化性质相对稳定的动态平衡状态称为稳态。</p>
+            </div>
+
+            <div class="d-settings-row" style="margin-top:14px">
+              <div class="d-settings-row-label">
+                <strong>显示做题进度饼图</strong>
+                <small>在题库首页、题库导图及分章列表中显示完成进度饼图。</small>
+              </div>
+              <label class="d-switch" aria-label="显示做题进度饼图">
+                <input type="checkbox" id="app-progress-pie" role="switch" checked>
+                <span class="d-switch-track" aria-hidden="true"></span>
+              </label>
+            </div>
+          </section>
+
+          <section class="d-settings-card" id="recognition-performance" aria-labelledby="performance-title">
+            <div class="d-settings-card-head"><div><h2 id="performance-title">识别与性能</h2><p class="d-settings-card-sub" id="hardware-info">正在检测电脑硬件…</p></div></div>
+            <div class="d-settings-row"><div class="d-settings-row-label"><strong>运行模式</strong><small>自动模式参考设备资源和供电状态。</small></div><select id="perf-profile"><option value="auto">自动</option><option value="eco">节能</option><option value="balanced">均衡</option><option value="performance">高性能</option></select></div>
+            <div class="d-settings-row"><div class="d-settings-row-label"><strong>OCR 推理设备</strong><small>GPU/NPU 不兼容时回退 CPU。</small></div><select id="perf-ocr"><option value="auto">自动 · DirectML / CPU</option><option value="cpu">CPU 多线程</option><option value="webgpu">GPU · WebGPU</option><option value="npu">NPU · WebNN（尝试）</option></select></div>
+            <div class="d-settings-row"><div class="d-settings-row-label"><strong>本地模型推理后端</strong><small>首次加载按需下载经 SHA-256 校验的运行时。</small></div><select id="perf-backend"><option value="auto">自动</option><option value="cpu">CPU</option><option value="vulkan">Vulkan（x64）</option><option value="cuda">CUDA（NVIDIA x64）</option><option value="opencl">OpenCL（Adreno ARM64）</option></select></div>
+            <details class="d-settings-help"><summary>连接本机已有 AI 服务</summary><label>API 基础地址<input id="local-external" placeholder="http://127.0.0.1:11434/v1"></label><label>模型 ID<input id="local-external-model" placeholder="本地模型名称"></label><small>选用自定义本地模型时使用此服务；留空则可选择自己的 GGUF 文件。</small></details>
+            <div class="d-settings-actions"><button id="perf-save" type="button" class="primary">保存性能设置</button><span id="perf-status" role="status"></span></div>
+          </section>
+          <section class="d-settings-card" id="learning-backup" aria-labelledby="backup-title">
+            <div class="d-settings-card-head"><div><h2 id="backup-title">数据备份</h2><p class="d-settings-card-sub">保存本地题库、学习进度、错题、收藏、自定义字体及未完成预览。</p></div></div>
+            <div class="d-settings-actions"><button id="backup-save" type="button" class="primary">导出学习数据</button><button id="backup-restore" type="button">恢复学习数据</button><button id="clear-recognition-cache" type="button">清除识别缓存</button><span id="backup-status" role="status"></span></div>
+          </section>
+          <section class="d-settings-card" id="updates" aria-labelledby="updates-title">
+            <div class="d-settings-card-head">
+              <div>
+                <h2 id="updates-title">应用更新</h2>
+                <p class="d-settings-card-sub">当前版本 <strong data-app-version></strong>。正式安装版支持通过更新地址检查新版本并自动下载更新。</p>
+              </div>
+            </div>
+            <div class="d-settings-actions" style="margin-top:0">
+              <button type="button" id="check-update" class="primary">检查更新</button>
+              <span id="update-status" role="status"></span>
+            </div>
+            <details class="d-settings-help" id="update-options">
+              <summary>更新地址与镜像</summary>
+              <div id="update-list" role="radiogroup" aria-label="选择更新地址"></div>
+              <label for="update-url">添加其他更新地址</label>
+              <input type="url" id="update-url" placeholder="https://…/latest.yml" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="2048">
+              <div class="d-settings-actions update-actions">
+                <button type="button" id="save-update" class="primary">保存并检查</button>
+                <button type="button" id="clear-update" hidden>移除所选地址</button>
+              </div>
+            </details>
+          </section>
+
+          <section class="d-settings-card" id="contact" aria-labelledby="contact-title">
+            <div class="d-settings-card-head">
+              <div>
+                <h2 id="contact-title">联系我们</h2>
+                <p class="d-settings-card-sub">使用中遇到问题，或者有题源补充与建议，欢迎通过以下方式联系。</p>
+              </div>
+            </div>
+            <div class="d-settings-contact-grid">
+              <div class="d-contact-row"><span>邮箱</span><a href="mailto:looye3487@gmail.com">looye3487@gmail.com</a></div>
+              <div class="d-contact-row"><span>QQ 号</span><span>3551384867</span></div>
+              <div class="d-contact-row"><span>QQ 邮箱</span><a href="mailto:3551384867@qq.com">3551384867@qq.com</a></div>
+            </div>
+            <div class="d-support-row">
+              <p>如果这个应用帮到了你，可以请开发者喝一杯咖啡；内测阶段暂不接受打赏。</p>
+              <button class="d-support-btn" type="button" id="open-support"><img src="/physiology/coffee.webp" alt="" width="26" height="26"><span>赞赏与支持</span><span aria-hidden="true">›</span></button>
+            </div>
+          </section>
+
+          <section class="d-settings-card" id="disclaimer" aria-labelledby="disclaimer-title">
+            <div class="d-settings-card-head">
+              <div>
+                <h2 id="disclaimer-title">免责声明</h2>
+              </div>
+            </div>
+            <div class="d-about-copy">
+              <p>本软件免费开源，仅供学生内部学习参考和个人使用，资料均整理自于开源信息，不存在考试透题漏题行为。使用时请遵守当地法律法规与本校相关考试规定。</p>
+              <p>本软件只由开发者本人传播。在任何不由其传播渠道下载该软件的情况下，出现信息安全与财产安全问题，开发者概不负责。</p>
+            </div>
+          </section>
+
+          <section class="d-settings-card" id="thanks" aria-labelledby="thanks-title">
+            <div class="d-settings-card-head">
+              <div>
+                <h2 id="thanks-title">致谢</h2>
+              </div>
+            </div>
+            <div class="d-thanks">
+              <img src="/physiology/thanks.webp" alt="" width="64" height="64">
+              <p>感谢由 u 提供的可靠题源，如有题源补充，欢迎<a href="mailto:looye3487@gmail.com">联系我们</a>。你的建议和支持就是我们更新最大的动力。</p>
+            </div>
+          </section>
+
+          <footer class="d-app-meta">
+            <span>开发者：Looye</span>
+            <span>版本号：<span id="app-version"></span></span>
+            <span>所有偏好与学习记录仅保存在本机</span>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="support-notice" id="support-notice" aria-labelledby="support-title" aria-describedby="support-message">
+    <form method="dialog">
+      <img src="/physiology/coffee.webp" alt="" width="60" height="60">
+      <h2 id="support-title">赞赏与支持</h2>
+      <p id="support-message">内测阶段，暂时不接受打赏。你的建议和支持就是我们更新最大的动力。</p>
+      <button autofocus>关闭</button>
+    </form>
+  </dialog>
+
+  <script src="/updates.js"></script>
+  <script src="/desktop/recognition-settings.js"></script>
+</body>
+</html>

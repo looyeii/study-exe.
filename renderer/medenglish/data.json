@@ -1,0 +1,3717 @@
+{
+  "source": "大二上B班医学英语词汇汇总（构词法与词源记忆版，含释义词汇、填空词汇、重点生词、阅读关键词与辨析、词义替换、中英互译短语、构词法及高频医用词根词缀速查）",
+  "units": [
+    {
+      "id": 1,
+      "title": "基础医学"
+    },
+    {
+      "id": 2,
+      "title": "内科学"
+    },
+    {
+      "id": 3,
+      "title": "外科学"
+    },
+    {
+      "id": 4,
+      "title": "护理学"
+    },
+    {
+      "id": 6,
+      "title": "康复医学"
+    },
+    {
+      "id": 7,
+      "title": "公共卫生"
+    }
+  ],
+  "vocab": [
+    {
+      "id": "u1:fill:释义词汇:1",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "donate",
+      "ipa": "/dəʊˈneɪt/",
+      "pos": "v.",
+      "cn": "捐赠，献出（血液、器官等）",
+      "ctx": "give money etc. to sb, especially for charity；教材原文拼作 doante，属笔误",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词根】don-（拉丁 donum“礼物”，源自 do-“给”）+ -ate（动词后缀）→ 作为礼物送出。同源：donor（供体，见第3单元）、donation（捐赠）、condone（宽恕）。"
+    },
+    {
+      "id": "u1:fill:释义词汇:2",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "advent",
+      "ipa": "/ˈædvənt/",
+      "pos": "n.",
+      "cn": "到来，出现",
+      "ctx": "the coming of an important event, person, etc.",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词缀+词根】ad-（向、来）+ vent（拉丁 venire“来”）→ 来到面前。同根：prevent（提前拦住→预防）、invent（走进发现→发明）、event（出来→事件）、convene（召集）。"
+    },
+    {
+      "id": "u1:fill:释义词汇:3",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "pillage",
+      "ipa": "/ˈpɪlɪdʒ/",
+      "pos": "v.",
+      "cn": "劫掠，抢夺",
+      "ctx": "steal things from a place, using violence",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词源+后缀】拉丁 pillare“剥夺、掠夺”→ 古法语 piller“抢劫”+ -age（行为名词后缀）→ 用暴力剥光财物。（注意：勿与 pill“药丸”混淆）"
+    },
+    {
+      "id": "u1:fill:释义词汇:4",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "procure",
+      "ipa": "/prəˈkjʊə(r)/",
+      "pos": "v.",
+      "cn": "取得，获得（尤指费力）",
+      "ctx": "obtain sth, especially with difficulty",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词缀+词根】pro-（向前、预先）+ cure（拉丁 cura“照料、用心”）→ 事先费心操办妥当 → 费力取得。同根：cure（治疗/照料）、accurate（用心到精确）、secure（免去担忧→安全）。"
+    },
+    {
+      "id": "u1:fill:释义词汇:5",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "dissection",
+      "ipa": "/daɪˈsekʃn/",
+      "pos": "n.",
+      "cn": "解剖（尸体）；剖析",
+      "ctx": "the cutting-up of a dead person",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词缀+词根】dis-（分开）+ sect（拉丁 secare“切”）+ -ion（名词后缀）→ 切开分离。同根：section（部分/切面）、insect（身体分节→昆虫）、bisect（二等分）；近源切词根见本表 incision。"
+    },
+    {
+      "id": "u1:fill:释义词汇:6",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "entrench",
+      "ipa": "/ɪnˈtrentʃ/",
+      "pos": "v.",
+      "cn": "使根深蒂固，牢固确立",
+      "ctx": "establish sth very firmly",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词缀+词根】en-（使进入）+ trench（战壕、沟渠，源自法语 trencher“切、挖”）→ 挖战壕固守/埋入沟中 → 牢固确立。同根：retrench（缩减、紧缩）。"
+    },
+    {
+      "id": "u1:fill:释义词汇:7",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "mechanics",
+      "ipa": "/məˈkænɪks/",
+      "pos": "n.",
+      "cn": "运作方式，做法；力学",
+      "ctx": "the way sth works or is done",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词源+后缀】希腊 mekhane“机械、装置”+ -ics（学科/系统名词后缀）→ 机械原理 → 力学，引申为事物运作机制。同根：machine（机器）、mechanism（机制）、mechanical（机械的）。"
+    },
+    {
+      "id": "u1:fill:释义词汇:8",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "poignant",
+      "ipa": "/ˈpɔɪnjənt/",
+      "pos": "adj.",
+      "cn": "令人心酸的，触动情感的",
+      "ctx": "having a strong effect on your feelings",
+      "ctxLabel": "英文释义 / 用法",
+      "mark": true,
+      "etym": "【词源】拉丁 pungere“刺、扎”→ 古法语 poignant“刺痛的、尖锐的”→ 像针一样直刺人心。同根：puncture（穿刺）、acupuncture（针灸，呼应第3单元）、pungent（刺鼻的）。"
+    },
+    {
+      "id": "u1:fill:释义词汇:9",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "incision",
+      "ipa": "/ɪnˈsɪʒn/",
+      "pos": "n.",
+      "cn": "切口，切开",
+      "ctx": "a sharp cut made in sth",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词缀+词根】in-（向内）+ cis（拉丁 caedere 变体“切”）+ -ion（名词后缀）→ 往里面切一刀。同根：excise（切除）、decide（切断犹豫→决定）、precision（精确切分）、scissors（剪刀）。"
+    },
+    {
+      "id": "u1:fill:释义词汇:10",
+      "u": 1,
+      "g": "fill",
+      "sec": "释义词汇",
+      "w": "notorious",
+      "ipa": "/nəʊˈtɔːriəs/",
+      "pos": "adj.",
+      "cn": "臭名昭著的",
+      "ctx": "well-known for being bad",
+      "ctxLabel": "英文释义 / 用法",
+      "etym": "【词根+后缀】拉丁 notus“已知的”（← noscere“知道”）+ -orious（表“具有…性质的”形容词后缀）→ 人尽皆知（词义贬化专指坏名声）。同根：note、notify（通知）、notion（观念）、ignore（不知道→忽视）。"
+    },
+    {
+      "id": "u1:fill:颜色与色素描述词:1",
+      "u": 1,
+      "g": "fill",
+      "sec": "颜色与色素描述词",
+      "w": "bluish",
+      "ipa": "/ˈbluːɪʃ/",
+      "pos": "adj.",
+      "cn": "微蓝的，发青的",
+      "ctx": "bluish discoloration 发青变色（发绀）",
+      "etym": "【派生】blue（古法语 bleu“青蓝”）+ -ish（表“略微…的、带…色调的”形容词后缀，拼写去 e）。同构：yellowish（微黄）、reddish（微红）、feverish（发烧般的）。"
+    },
+    {
+      "id": "u1:fill:颜色与色素描述词:2",
+      "u": 1,
+      "g": "fill",
+      "sec": "颜色与色素描述词",
+      "w": "red",
+      "ipa": "/red/",
+      "pos": "adj.",
+      "cn": "红的",
+      "ctx": "red blood cells 红细胞（贫血）",
+      "etym": "【词源串联】古英语 rēad（← 原始印欧语 *h₁rewdʰ-“红”）。与希腊医学词根 erythr-“红”同源：erythrocyte（红细胞）、erythema（红斑）。"
+    },
+    {
+      "id": "u1:fill:颜色与色素描述词:3",
+      "u": 1,
+      "g": "fill",
+      "sec": "颜色与色素描述词",
+      "w": "white",
+      "ipa": "/waɪt/",
+      "pos": "adj.",
+      "cn": "白的",
+      "ctx": "white blood cells 白细胞；white hair 白发",
+      "etym": "【词源串联】古英语 hwīt（← 原始印欧语 *kweyt-“明亮、白”），与 wheat（小麦，因面粉呈白色）同源。医学希腊对应词根为 leuk-“白”（leukocyte 白细胞）。"
+    },
+    {
+      "id": "u1:fill:颜色与色素描述词:4",
+      "u": 1,
+      "g": "fill",
+      "sec": "颜色与色素描述词",
+      "w": "black",
+      "ipa": "/blæk/",
+      "pos": "adj.",
+      "cn": "黑的",
+      "ctx": "produces black colors 产生黑色（真黑素）",
+      "etym": "【词源串联】古英语 blæc“黑、暗”。易混辨析：古英语 blāc 意为“苍白、发光”（演变出 bleach 漂白）。医学希腊对应词根为 melan-“黑”（见第7单元 melanoma 黑色素瘤）。"
+    },
+    {
+      "id": "u1:fill:颜色与色素描述词:5",
+      "u": 1,
+      "g": "fill",
+      "sec": "颜色与色素描述词",
+      "w": "yellow",
+      "ipa": "/ˈjeləʊ/",
+      "pos": "adj.",
+      "cn": "黄的",
+      "ctx": "yellow, symmetric plaques 黄色对称斑块",
+      "etym": "【词源串联】古英语 geolu（← 原始印欧语 *gʰelh₃-“黄/绿/发光”），与 gold（金）、gall（胆汁，黄绿色）、chlor-（叶绿素）同源。医学希腊对应词根为 xanth-“黄”。"
+    },
+    {
+      "id": "u1:fill:颜色与色素描述词:6",
+      "u": 1,
+      "g": "fill",
+      "sec": "颜色与色素描述词",
+      "w": "colorful",
+      "ipa": "/ˈkʌləfl/",
+      "pos": "adj.",
+      "cn": "有颜色的，色彩丰富的",
+      "ctx": "colorful dyes 彩色染料",
+      "etym": "【词根+后缀】color（拉丁 color“颜色”，源自 celare“遮盖”——色彩即表面覆盖层，同根 conceal 隐藏）+ -ful（充满…的）。"
+    },
+    {
+      "id": "u1:fill:颜色与色素描述词:7",
+      "u": 1,
+      "g": "fill",
+      "sec": "颜色与色素描述词",
+      "w": "green",
+      "ipa": "/ɡriːn/",
+      "pos": "adj.",
+      "cn": "绿的",
+      "ctx": "plants their green color 使植物呈绿色",
+      "etym": "【词源】古英语 grēne（← 原始日耳曼语 *grōniz“生长的颜色”），与 grow（生长）、grass（草）同源——植物生长呈现的色彩。"
+    },
+    {
+      "id": "u2:fill:填空词汇:1",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "discern",
+      "ipa": "/dɪˈsɜːn/",
+      "pos": "v.",
+      "cn": "辨明，看出",
+      "ctx": "discern patterns 辨明规律",
+      "etym": "【词缀+词根】dis-（分开）+ cern（拉丁 cernere“筛分、辨别”）→ 筛分开来看清。同根：concern（关切）、certain（确定的）、secret（分开藏起→秘密）、excrete（排泄——把废物分出）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:2",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "exemplify",
+      "ipa": "/ɪɡˈzemplɪfaɪ/",
+      "pos": "v.",
+      "cn": "例证，是…的典型",
+      "ctx": "exemplified the growing global health movement",
+      "etym": "【词根+后缀】ex-（出）+ empl（拉丁 emere“拿”，即 example“拿出的样品”）+ -ify（使…）→ 拿出来做范例。同根：example、sample、exempt（免除）、redeem（赎回）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:3",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "spike",
+      "ipa": "/spaɪk/",
+      "pos": "n.",
+      "cn": "激增，峰值",
+      "ctx": "demand spikes 需求激增",
+      "etym": "【象形词源】源自日耳曼语/拉丁 spica“尖刺、大钉子、麦穗”（← PIE *spey-“尖”）→ 曲线上如尖刺般陡然窜高的峰值。同根：spine（脊柱/刺）、spindle（纺锤）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:4",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "stabilize",
+      "ipa": "/ˈsteɪbəlaɪz/",
+      "pos": "v.",
+      "cn": "（使）稳定",
+      "ctx": "stabilized in an incubator 在暖箱中稳定下来",
+      "etym": "【词根+后缀】stab-（拉丁 stare“站立”，经 stabilis“稳固的”）+ -ize（使…）→ 使站稳脚跟。同根：stable（稳定的）、establish（建立）、homeostasis（内环境稳态）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:5",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "profile",
+      "ipa": "/ˈprəʊfaɪl/",
+      "pos": "n.",
+      "cn": "概况，简介",
+      "ctx": "country profile for alcohol consumption 各国饮酒情况概况",
+      "etym": "【词缀+词根】pro-（向前）+ file（拉丁 filum“细线”）→ 意大利语 profilo“侧面轮廓线”→ 勾勒出的轮廓 → 概况、简介。同根：filament（细丝）、filiform（丝状的）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:6",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "deteriorate",
+      "ipa": "/dɪˈtɪəriəreɪt/",
+      "pos": "v.",
+      "cn": "恶化，退化",
+      "ctx": "surveillance has deteriorated 监测工作出现退步",
+      "etym": "【词源+后缀】拉丁 deterior“更差的”（源自 de-“向下”的比较级）+ -ate（动词后缀）→ 变得更差 → 恶化。（注意：勿与 territory“领土”混淆）"
+    },
+    {
+      "id": "u2:fill:填空词汇:7",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "precede",
+      "ipa": "/prɪˈsiːd/",
+      "pos": "v.",
+      "cn": "先于，在…之前",
+      "ctx": "the report precedes the Lancet Series 报告早于《柳叶刀》系列文章",
+      "etym": "【词缀+词根】pre-（在前）+ cede（拉丁 cedere“走”）→ 走在前面 → 先于。同根：proceed（前进）、exceed（超过）、recede（消退）、succeed（接替→成功）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:8",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "impending",
+      "ipa": "/ɪmˈpendɪŋ/",
+      "pos": "adj.",
+      "cn": "即将发生的（多指危机）",
+      "ctx": "this impending crisis 这场即将到来的危机",
+      "etym": "【词缀+词根】im-（在…上）+ pend（拉丁 pendere“悬挂”）+ -ing（形容词后缀）→ 悬在头顶将落未落的（多指危机）。同根：depend（依靠）、suspend（暂停）、appendix（附录/阑尾）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:9",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "heighten",
+      "ipa": "/ˈhaɪtn/",
+      "pos": "v.",
+      "cn": "加强，提高",
+      "ctx": "heightened HIV prevention efforts 加强的艾滋病预防工作",
+      "etym": "【派生】height（高，high + -t 名词变形，类比 long→length）+ -en（使变得…的动词后缀）→ 使更高 → 加强。同构：strengthen、widen、straighten（第6单元）。"
+    },
+    {
+      "id": "u2:fill:填空词汇:10",
+      "u": 2,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "trajectory",
+      "ipa": "/trəˈdʒektəri/",
+      "pos": "n.",
+      "cn": "轨迹，发展路径",
+      "ctx": "back on a trajectory toward the targets 重回实现目标的轨道",
+      "etym": "【词缀+词根】tra-（= trans- 横跨）+ ject（拉丁 jacere“投掷”）+ -ory（名词后缀，表路线/场所）→ 抛射物横穿空间的路线。同根：inject（注射）、project（投射）、reject（第3单元）。"
+    },
+    {
+      "id": "u2:fill:重点生词:1",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "intractable",
+      "ipa": "/ɪnˈtræktəbl/",
+      "pos": "adj.",
+      "cn": "难处理的，顽固的",
+      "ctx": "intractable to current treatment 现有疗法难以奏效",
+      "etym": "【词缀+词根】in-（不）+ tract（拉丁 trahere“拉、引导”）+ -able（可…的）→ 拉不动、管不了的 → 顽固难治的。同根：tract（消化/呼吸道）、traction（牵引）、extract（提取）。"
+    },
+    {
+      "id": "u2:fill:重点生词:2",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "banish",
+      "ipa": "/ˈbænɪʃ/",
+      "pos": "v.",
+      "cn": "驱逐，彻底消除",
+      "ctx": "banish trans-fat to history's dust bin 把反式脂肪扫进历史垃圾堆",
+      "etym": "【词源+后缀】古法语 banir“放逐”（源自日耳曼语 *bannan“下令禁令”，与 ban、abandon 同源）+ -ish（动词后缀）→ 下令驱逐出境 → 彻底消除。"
+    },
+    {
+      "id": "u2:fill:重点生词:3",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "illegitimate",
+      "ipa": "/ˌɪlɪˈdʒɪtɪmət/",
+      "pos": "adj.",
+      "cn": "不合规的，不正当的",
+      "ctx": "illegitimate practices in recruitment 招募中的违规做法",
+      "etym": "【词缀+词根】il-（in- 在 l 前同化，表“不”）+ leg（拉丁 lex/legis“法律”）+ -itimate（来自 legitimus“合法的”）→ 不符合法律规定的（对比第4单元 legitimate）。同根：legal、legislate。"
+    },
+    {
+      "id": "u2:fill:重点生词:4",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "complementary",
+      "ipa": "/ˌkɒmplɪˈmentri/",
+      "pos": "adj.",
+      "cn": "补充的，辅助的",
+      "ctx": "a complementary malaria control tool 一种补充性疟疾防控手段",
+      "etym": "【词缀+词根】com-（完全）+ ple（拉丁 plere“填满”）+ -ment + -ary → 把缺口填满的 → 互补的。易混：complimentary（i=表赞美的/免费的）。同根：complete、deplete（耗尽）。"
+    },
+    {
+      "id": "u2:fill:重点生词:5",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "surreptitious",
+      "ipa": "/ˌsʌrəpˈtɪʃəs/",
+      "pos": "adj.",
+      "cn": "偷偷摸摸的，暗中进行的",
+      "ctx": "surreptitious administration of medication 暗中给药",
+      "etym": "【词缀+词根】sur-（sub- 在 r 前同化，表“在下面、暗中”）+ rept（拉丁 rapere“偷拿、抓走”）+ -itious（形容词后缀）→ 在底下偷偷抓走 → 暗中进行的。同根：rapid、usurp（篡夺）。"
+    },
+    {
+      "id": "u2:fill:重点生词:6",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "void",
+      "ipa": "/vɔɪd/",
+      "pos": "n.",
+      "cn": "空白，空缺",
+      "ctx": "a void in the literature 文献中的空白",
+      "etym": "【词源】拉丁 vacuus/vocivus“空的”→ 古法语 voide → 空无、空缺。同根：avoid（使空开→避开）、devoid（缺乏）、vacant（空缺的）、vacuum（真空）。"
+    },
+    {
+      "id": "u2:fill:重点生词:7",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "tethering",
+      "ipa": "/ˈteðərɪŋ/",
+      "pos": "n.",
+      "cn": "系缚，锚定",
+      "ctx": "tethering capabilities 锚定（固定）性能",
+      "etym": "【词源+后缀】tether（古诺尔斯语 tjóðr“拴牲畜的绳索”）+ -ing（动名词）→ 用绳索紧固定。（助记联想：谐音“tie there”绑在那里）"
+    },
+    {
+      "id": "u2:fill:重点生词:8",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "discordant",
+      "ipa": "/dɪsˈkɔːdənt/",
+      "pos": "adj.",
+      "cn": "不一致的，不协调的",
+      "ctx": "a discordant relationship 不一致的关系",
+      "etym": "【词缀+词根】dis-（不、分离）+ cord（拉丁 cor/cordis“心”）+ -ant（形容词后缀）→ 不同心、不和谐的。同根：accord（一致）、record（铭记在心）；希腊心脏词根 cardi-（cardiac）。"
+    },
+    {
+      "id": "u2:fill:重点生词:9",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "iterative",
+      "ipa": "/ˈɪtərətɪv/",
+      "pos": "adj.",
+      "cn": "迭代的，反复进行的",
+      "ctx": "an iterative process of infection 反复的感染过程",
+      "etym": "【词根+后缀】拉丁 iterum“再次”→ iterare“重复”+ -ative（形容词后缀）→ 一遍遍再来的 → 迭代的。同根：reiterate（一再重申，见第7单元词义替换 16）。"
+    },
+    {
+      "id": "u2:fill:重点生词:10",
+      "u": 2,
+      "g": "fill",
+      "sec": "重点生词",
+      "w": "trade-off",
+      "ipa": "/ˈtreɪdɒf/",
+      "pos": "n.",
+      "cn": "权衡，取舍",
+      "ctx": "a trade-off between benefits and risks 疗效与风险的权衡",
+      "etym": "【合成】trade（交换，源自中低地德语“足迹/行商路线”，与 tread“踩踏”同源）+ off（让出、抵消）→ 让出一边以换取另一边 → 权衡、取舍。"
+    },
+    {
+      "id": "u3:fill:填空词汇:1",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "induce",
+      "ipa": "/ɪnˈdjuːs/",
+      "pos": "v.",
+      "cn": "诱导，引起",
+      "ctx": "induce a state of unconsciousness 诱导无意识状态",
+      "etym": "【词缀+词根】in-（进入）+ duce（拉丁 ducere“引导”）→ 引导进入某状态。同根：produce（引出→产生）、reduce（拉回→减少）、conduct（传导）、duct（导管）。"
+    },
+    {
+      "id": "u3:fill:填空词汇:2",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "adjuvant",
+      "ipa": "/ˈædʒʊvənt/",
+      "pos": "adj. / n.",
+      "cn": "辅助的；佐剂",
+      "ctx": "adjuvant treatment 辅助治疗",
+      "etym": "【词缀+词根】ad-（向）+ juv（拉丁 juvare“帮助”）+ -ant（形容词/名词后缀）→ 前来协助的东西。同根：aid（经法语简化的“帮助”）、adjunct（见第6单元替换 11）。"
+    },
+    {
+      "id": "u3:fill:填空词汇:3",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "prominent",
+      "ipa": "/ˈprɒmɪnənt/",
+      "pos": "adj.",
+      "cn": "显著的，突出的",
+      "ctx": "prominent features of Alzheimer's disease 阿尔茨海默病的突出特征",
+      "etym": "【词缀+词根】pro-（向前）+ min（拉丁 minere“突出、凸出”）+ -ent（形容词后缀）→ 向前凸出来的。同根：eminent（高出→杰出）、imminent（悬临→迫近的）。"
+    },
+    {
+      "id": "u3:fill:填空词汇:4",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "acupuncturist",
+      "ipa": "/ˈækjʊpʌŋktʃərɪst/",
+      "pos": "n.",
+      "cn": "针灸师",
+      "ctx": "inserted the needles into specific points 将针刺入特定穴位",
+      "etym": "【词根复合】acu-（拉丁 acus“针”）+ punct（拉丁 pungere“刺”）+ -ure（名词）+ -ist（专业人员）→ 施针刺的人。同根：acute（像针尖般锐利→急性的）、poignant（第1单元）。"
+    },
+    {
+      "id": "u3:fill:填空词汇:5",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "analgesia",
+      "ipa": "/ˌænəlˈdʒiːziə/",
+      "pos": "n.",
+      "cn": "镇痛，痛觉缺失",
+      "ctx": "be administered analgesia to alleviate pain 给予镇痛以缓解疼痛",
+      "etym": "【词缀+词根】an-（希腊“无、缺乏”）+ alg（希腊 algos“痛”）+ -esia（感觉状态名词后缀）→ 无痛状态。同根：myalgia（肌痛，见第7单元）、neuralgia（神经痛）、analgesic（镇痛药）。"
+    },
+    {
+      "id": "u3:fill:填空词汇:6",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "acupoint",
+      "ipa": "/ˈækjʊpɔɪnt/",
+      "pos": "n.",
+      "cn": "穴位",
+      "ctx": "the specific acupoint 特定穴位",
+      "etym": "【缩略复合】acu-（取自 acupuncture“针刺”）+ point（点，源自拉丁 punctum“刺出的点”，与 punct- 同源）→ 针刺的特定点位。"
+    },
+    {
+      "id": "u3:fill:填空词汇:7",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "activate",
+      "ipa": "/ˈæktɪveɪt/",
+      "pos": "v.",
+      "cn": "激活，使活动",
+      "ctx": "activate the weak muscles 激活无力的肌肉",
+      "etym": "【词根+后缀】act（拉丁 agere“驱动、行动”）+ -ive + -ate（使…动词后缀）→ 使运转起来。同根：action、react（反应）、agent（动因/药剂）。"
+    },
+    {
+      "id": "u3:fill:填空词汇:8",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "threshold",
+      "ipa": "/ˈθreʃhəʊld/",
+      "pos": "n.",
+      "cn": "阈值，临界点",
+      "ctx": "pain threshold 痛阈",
+      "etym": "【词源】古英语 þerscold（来自 þerscan“打谷/踩踏”，原指“脚踩进门的门槛”）→ 隐喻跨过才触发反应的临界值。"
+    },
+    {
+      "id": "u3:fill:填空词汇:9",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "manipulate",
+      "ipa": "/məˈnɪpjʊleɪt/",
+      "pos": "v.",
+      "cn": "操作，用手法推拿",
+      "ctx": "manipulate the patient's joints 用手法调整关节",
+      "etym": "【词根+后缀】mani-（拉丁 manus“手”）+ pul（源自 manipulus“一手满满”，与 plere“填满”同源）+ -ate（动词后缀）→ 用手握控操作。同根：manual（手的/手册）、maintain（第7单元）。"
+    },
+    {
+      "id": "u3:fill:填空词汇:10",
+      "u": 3,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "accumulation",
+      "ipa": "/əˌkjuːmjəˈleɪʃn/",
+      "pos": "n.",
+      "cn": "蓄积，堆积",
+      "ctx": "accumulation of plaque in the arteries 动脉斑块堆积",
+      "etym": "【词缀+词根】ac-（ad- 在 c 前同化，表“向”）+ cumul（拉丁 cumulus“堆”）+ -ation（名词后缀）→ 往一起越堆越高。同根：cumulus（积云）、cumulative（累积的）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:1",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "constraint",
+      "ipa": "/kənˈstreɪnt/",
+      "pos": "n.",
+      "cn": "限制，约束",
+      "ctx": "the constrained logistical availability of organs 器官在调配上的有限可得性",
+      "etym": "【词缀+词根】con-（共同、完全）+ straint（拉丁 stringere“拉紧、捆绑”）→ 紧紧捆住 → 限制、约束。同根：restrict（限制）、strict（严格）、strain（拉伤）、astringent（收敛剂）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:2",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "optimize",
+      "ipa": "/ˈɒptɪmaɪz/",
+      "pos": "v.",
+      "cn": "优化，使最优化",
+      "ctx": "optimize the patient's treatment plan 优化治疗方案",
+      "etym": "【词根+后缀】optim-（拉丁 optimus“最好的”，bonus 的最高级）+ -ize（使…）→ 使达到最优状态。同根：optimum（最适值）、optimistic（乐观的）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:3",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "simulate",
+      "ipa": "/ˈsɪmjʊleɪt/",
+      "pos": "v.",
+      "cn": "模拟",
+      "ctx": "simulate a real-life emergency scenario 模拟真实急救场景",
+      "etym": "【词根+后缀】simul-（拉丁 similis“相似的”）+ -ate（动词后缀）→ 做成像的样子 → 模拟。同根：similar（相似）、resemble（相像）、assimilate（同化吸收）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:4",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "mitigate",
+      "ipa": "/ˈmɪtɪɡeɪt/",
+      "pos": "v.",
+      "cn": "减轻，缓和",
+      "ctx": "mitigate postoperative complications 减轻术后并发症",
+      "etym": "【词根+后缀】miti-（拉丁 mitis“温和的、柔软的”）+ -ig（← agere“做”）+ -ate（使…）→ 使变得温和不剧烈 → 缓解、减轻。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:5",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "suppress",
+      "ipa": "/səˈpres/",
+      "pos": "v.",
+      "cn": "抑制，压制",
+      "ctx": "suppress the overactive immune response 抑制过度活跃的免疫反应",
+      "etym": "【词缀+词根】sup-（sub- 在 p 前同化，表“向下”）+ press（拉丁 premere“压”）→ 向下按压住。同根：depress（压低/抑郁）、compress（压迫）、immunosuppressant（见本单元短语 3）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:6",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "delineate",
+      "ipa": "/dɪˈlɪnieɪt/",
+      "pos": "v.",
+      "cn": "详细说明，勾勒",
+      "ctx": "delineated the treatment plan 详细拟定治疗方案",
+      "mark": true,
+      "etym": "【词缀+词根】de-（完全、向下）+ line（拉丁 linea“线条”）+ -ate（动词后缀）→ 用线条完整描出轮廓 → 勾勒、详细说明。同根：outline、linear、align（对齐）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:7",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "recipient",
+      "ipa": "/rɪˈsɪpiənt/",
+      "pos": "n.",
+      "cn": "接受者，受者",
+      "ctx": "a renal transplant recipient 肾移植受者",
+      "etym": "【词缀+词根】re-（回）+ cip（拉丁 capere“拿、接”）+ -i- + -ent（人/物名词后缀）→ 接收过来的人。同根：receive、accept、receptor（受体）、intercept（拦截）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:8",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "viable",
+      "ipa": "/ˈvaɪəbl/",
+      "pos": "adj.",
+      "cn": "可存活的，可行的",
+      "ctx": "keep the organ viable 保持器官存活",
+      "etym": "【词根+后缀】vi-（法语 vie ← 拉丁 vita“生命”）+ -able（能…的）→ 能保持活力的。同根：vital（生命的）、vitamin（维生素）、survive（存活）、revive（复苏）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:9",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "rejection",
+      "ipa": "/rɪˈdʒekʃn/",
+      "pos": "n.",
+      "cn": "排斥反应；拒绝",
+      "ctx": "rejection of the transplanted organ 移植器官排斥",
+      "etym": "【词缀+词根】re-（回、反）+ ject（拉丁 jacere“扔”）+ -ion（名词后缀）→ 往回扔出去 → 排斥、拒绝。同根：inject（往里扔→注射）、trajectory（第2单元）。"
+    },
+    {
+      "id": "u3:fill:器官移植主题词汇:10",
+      "u": 3,
+      "g": "fill",
+      "sec": "器官移植主题词汇",
+      "w": "replicate",
+      "ipa": "/ˈreplɪkeɪt/",
+      "pos": "v.",
+      "cn": "复制，自我复制",
+      "ctx": "replicating the genetic material 复制遗传物质",
+      "mark": true,
+      "etym": "【词缀+词根】re-（再一次）+ plic（拉丁 plicare“折叠、重印”）+ -ate（动词后缀）→ 再叠印一份 → 复制。同根：duplicate（双倍复制）、complicate（折叠在一起→复杂）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:1",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "deteriorate",
+      "ipa": "/dɪˈtɪəriəreɪt/",
+      "pos": "v.",
+      "cn": "恶化，功能减退",
+      "ctx": "lung function deteriorate 肺功能下降",
+      "etym": "【词源+后缀】（复现第2单元）拉丁 deterior“更差的”（源自 de-“向下”比较级）+ -ate（动词后缀）→ 变得更差。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:2",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "referral",
+      "ipa": "/rɪˈfɜːrəl/",
+      "pos": "n.",
+      "cn": "转诊，转介",
+      "ctx": "streamlining the referral process 简化转诊流程",
+      "etym": "【词缀+词根】re-（回、转）+ fer（拉丁 ferre“带、送”）+ -al（名词后缀，双写 r）→ 转送给另一医师。同根：transfer（转移）、afferent/efferent（传入/传出）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:3",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "initiation",
+      "ipa": "/ɪˌnɪʃiˈeɪʃn/",
+      "pos": "n.",
+      "cn": "开始，启动",
+      "ctx": "early initiation of treatment 早期启动治疗",
+      "etym": "【词缀+词根】in-（进入）+ it（拉丁 ire“走”）+ -iation（名词后缀）→ 走入第一步。同根：initial（最初的）、exit（走出）、transit（穿过）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:4",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "triage",
+      "ipa": "/ˈtriːɑːʒ/",
+      "pos": "n.",
+      "cn": "分诊；分级处理",
+      "ctx": "a computerized triage system 计算机分诊系统",
+      "etym": "【词源+后缀】法语 trier“挑选、分拣”+ -age（名词后缀）→ 原指咖啡豆/商品分级，战地医学借用为伤病员轻重缓急分诊。同源：try、trial。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:5",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "fragility",
+      "ipa": "/frəˈdʒɪləti/",
+      "pos": "n.",
+      "cn": "脆弱性",
+      "ctx": "fragility of bones 骨脆性",
+      "mark": true,
+      "etym": "【词根+后缀】frag（拉丁 frangere“折断、打破”）+ -ile（易…的）+ -ity（名词后缀）→ 一折就断的性质。同根：fracture（骨折）、fragment（碎片）、frail（虚弱的）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:6",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "prophylaxis",
+      "ipa": "/ˌprɒfɪˈlæksɪs/",
+      "pos": "n.",
+      "cn": "预防，预防性用药",
+      "ctx": "antiviral drugs for influenza prophylaxis 流感预防性抗病毒药",
+      "etym": "【词缀+词根】pro-（在…之前）+ phylax（希腊 phylassein“守卫、防备”）+ -is（名词后缀）→ 提前站岗防备。同根：anaphylaxis（过敏反应——反倒失去保护）、chemoprophylaxis。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:7",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "determinant",
+      "ipa": "/dɪˈtɜːmɪnənt/",
+      "pos": "n.",
+      "cn": "决定因素",
+      "ctx": "important determinants of cardiovascular health 心血管健康的重要决定因素",
+      "etym": "【词缀+词根】de-（完全）+ termin（拉丁 terminus“界限、终点”）+ -ant（名词/形容词后缀）→ 划定界限并拍板的因素。同根：terminal（终末期的）、term。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:8",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "antenatal",
+      "ipa": "/ˌæntiˈneɪtl/",
+      "pos": "adj.",
+      "cn": "产前的",
+      "ctx": "antenatal exposure to medications 产前药物暴露",
+      "etym": "【词缀+词根】ante-（拉丁“在…之前”，注意勿与 anti-“反”混淆！）+ nat（拉丁 nasci“出生”）+ -al → 出生之前的。对照：postnatal（产后）、perinatal（围产期）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:9",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "maternal",
+      "ipa": "/məˈtɜːnl/",
+      "pos": "adj.",
+      "cn": "母亲的，孕产妇的",
+      "ctx": "maternal obesity 孕产妇肥胖",
+      "etym": "【词根+后缀】mater（拉丁“母亲”）+ -n- + -al（形容词后缀）→ 母亲的。对照：paternal（父亲的）、fraternal（兄弟的）；同根：maternity（产科）、matrix（子宫/基质）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第一组）:10",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "palliative",
+      "ipa": "/ˈpæliətɪv/",
+      "pos": "adj.",
+      "cn": "姑息的，舒缓的",
+      "ctx": "early integration of palliative care 早期纳入姑息治疗",
+      "etym": "【词源+后缀】拉丁 pallium“斗篷、披风”→ palliare“遮盖、缓冲”+ -ative（形容词后缀）→ 像披上斗篷遮护以减轻痛苦 → 舒缓、姑息。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:11",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "formulate",
+      "ipa": "/ˈfɔːmjʊleɪt/",
+      "pos": "v.",
+      "cn": "提出（假设），制定",
+      "ctx": "formulate a new hypothesis 提出新假说",
+      "etym": "【词根+后缀】form（拉丁 forma“形状、模具”）+ -ule（小词后缀，即 formula“公式/配方”）+ -ate（动词后缀）→ 凝练成公式或方案。同根：uniform、deformity（畸形）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:12",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "intractable",
+      "ipa": "/ɪnˈtræktəbl/",
+      "pos": "adj.",
+      "cn": "棘手的，难以处理的",
+      "ctx": "intractable health disparities 难以消除的健康差距",
+      "etym": "【词缀+词根】（复现第2单元）in-（不）+ tract（拉丁 trahere“拉、引导”）+ -able → 拉不动、管不了的 → 棘手的。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:13",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "geriatric",
+      "ipa": "/ˌdʒeriˈætrɪk/",
+      "pos": "adj.",
+      "cn": "老年医学的，老年的",
+      "ctx": "geriatric syndromes 老年综合征",
+      "etym": "【词根复合】ger-（希腊 geras/geron“老年”）+ -iatr（希腊 iatros“医生、治疗”）+ -ic → 老年医疗的。对照：pediatric（儿科，ped- 儿童）、psychiatric（精神科）；同根：gerontology（第7单元）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:14",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "dialysis",
+      "ipa": "/daɪˈæləsɪs/",
+      "pos": "n.",
+      "cn": "透析",
+      "ctx": "complications during dialysis 透析期间的并发症",
+      "etym": "【词缀+词根】dia-（希腊“穿过、透过”）+ lysis（希腊 lyein“解开、分离”）→ 透过半透膜把代谢废物分离开。同根：analysis（分析）、hemolysis（溶血）、myolysis（第6单元）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:15",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "legitimate",
+      "ipa": "/lɪˈdʒɪtɪmət/",
+      "pos": "adj.",
+      "cn": "正当的，合理的",
+      "ctx": "the legitimate benefits it offers 它带来的正当益处",
+      "mark": true,
+      "etym": "【词根+后缀】leg（拉丁 lex/legis“法律”）+ -itimate（来自 legitimus“合法的”）→ 合乎法理的（反义见第2单元 illegitimate）。同根：legal、legislate、privilege。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:16",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "remuneration",
+      "ipa": "/rɪˌmjuːnəˈreɪʃn/",
+      "pos": "n.",
+      "cn": "报酬，薪酬",
+      "ctx": "remuneration structure for nurses 护士薪酬结构",
+      "etym": "【词缀+词根】re-（回报）+ muner（拉丁 munus“礼物、报酬、职责”）+ -ation → 回报一份报酬。同根：immune（im- 不 + mun 义务→豁免→免疫！）、communicate（共同分担）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:17",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "rehabilitate",
+      "ipa": "/ˌriːəˈbɪlɪteɪt/",
+      "pos": "v.",
+      "cn": "使康复；使改过自新",
+      "ctx": "rehabilitate offenders 使违法者重新融入社会",
+      "etym": "【词缀+词根】re-（重新）+ habilit（拉丁 habilis“有能力的、适合的”，即 able 的拉丁源头）+ -ate → 使重新恢复能力。同根：ability、debilitate（使衰弱）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:18",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "diversify",
+      "ipa": "/daɪˈvɜːsɪfaɪ/",
+      "pos": "v.",
+      "cn": "使多样化",
+      "ctx": "diversify the genetic pool 使受试人群多样化",
+      "etym": "【词缀+词根】di-（分开）+ vers（拉丁 vertere“转”）+ -ify（使…）→ 转向各个不同方向。同根：diverse、convert、reverse、vertebra（椎骨——可转动的骨头）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:19",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "intensify",
+      "ipa": "/ɪnˈtensɪfaɪ/",
+      "pos": "v.",
+      "cn": "加强，增强",
+      "ctx": "intensify their efforts 加大力度",
+      "etym": "【词缀+词根】in-（加强）+ tens（拉丁 tendere“拉紧”）+ -ify（使…）→ 把弦拉得更紧。同根：hypertension（高血压，见第7单元）、tension（张力）、tendon（肌腱）。"
+    },
+    {
+      "id": "u4:fill:填空词汇（第二组）:20",
+      "u": 4,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "intravenous",
+      "ipa": "/ˌɪntrəˈviːnəs/",
+      "pos": "adj.",
+      "cn": "静脉内的",
+      "ctx": "intravenous sedation 静脉镇静",
+      "etym": "【词缀+词根】intra-（拉丁“在…内部”，注意勿与 inter-“在…之间”混淆！）+ ven（拉丁 vena“静脉”）+ -ous → 在静脉里面的。同构：intramuscular（肌内）、intrapartum（产时）。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:21",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "specifically",
+      "ipa": "/spəˈsɪfɪkli/",
+      "pos": "adv.",
+      "cn": "确切地说，具体地",
+      "ctx": "specifically and singularly refers to 确切且唯一地指",
+      "etym": "【词根+后缀】spec（拉丁 specere“看、种类”→ species“物种/特定类别”）+ -ific + -ally → 精确指到某一类别。同根：specimen（标本）、inspect（检查）、aspect。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:22",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "associate",
+      "ipa": "/əˈsəʊsiət/",
+      "pos": "adj. / n.",
+      "cn": "副的，助理的；同事",
+      "ctx": "associate professional 助理专业人员",
+      "etym": "【词缀+词根】as-（ad- 同化“向”）+ soci（拉丁 socius“同伴”）+ -ate → 结成伙伴共事的 → 同事、助理。同根：society（社会）、dissociate（解离）。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:23",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "pathway",
+      "ipa": "/ˈpɑːθweɪ/",
+      "pos": "n.",
+      "cn": "途径，路径",
+      "ctx": "a variety of educational pathways 多种教育路径",
+      "etym": "【合成】path（小径，古英语 pæþ；与希腊 path-“痛苦/病变”无关）+ way（道路）→ 途径、医学上常指“信号/代谢通路”。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:24",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "available",
+      "ipa": "/əˈveɪləbl/",
+      "pos": "adj.",
+      "cn": "可获得的，现存的",
+      "ctx": "qualifications are also often available 也常有相应资质",
+      "etym": "【词缀+词根】a-（ad- 加强）+ vail（拉丁 valere“有力量的、有价值的”）+ -able → 能派上用场的 → 可获得的。同根：valid（有效的）、value、evaluation（第6单元）。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:25",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "magnify",
+      "ipa": "/ˈmæɡnɪfaɪ/",
+      "pos": "v.",
+      "cn": "放大，加剧",
+      "ctx": "the variety is magnified 差异被放大",
+      "etym": "【词根+后缀】magn-（拉丁 magnus“大的”）+ -ify（使…）→ 使变大。同根：magnitude（量级）、magnificent；希腊对应词根 macro-“巨”。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:26",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "distinct",
+      "ipa": "/dɪˈstɪŋkt/",
+      "pos": "adj.",
+      "cn": "不同的，各自独立的",
+      "ctx": "at least 144 distinct titles 至少 144 个不同职称",
+      "etym": "【词缀+词根】di-（分开）+ stinct（拉丁 stinguere“刺、打标记”）→ 分开做记号的 → 截然不同、独立清晰的。同根：distinguish（区分）、instinct（内心刻下的印记→本能）。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:27",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "advanced",
+      "ipa": "/ədˈvɑːnst/",
+      "pos": "adj.",
+      "cn": "高级的，进阶的",
+      "ctx": "advanced practice 高级执业",
+      "etym": "【词缀+词根】ad-（向前）+ vance（法语 avancer ← 拉丁 abante“向前”）+ -ed → 走在最前头的（医学语境下也可指疾病“晚期的”）。同根：advantage。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:28",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "underscore",
+      "ipa": "/ˌʌndəˈskɔː(r)/",
+      "pos": "v.",
+      "cn": "凸显，强调",
+      "ctx": "this underscores the importance 这凸显了…的重要性",
+      "etym": "【合成】under-（在下面）+ score（古诺尔斯语 skor“刻痕、线条”）→ 在文字下方划线以醒目强调。同构：underline（见第7单元词义替换 18）。"
+    },
+    {
+      "id": "u4:fill:段落填空词汇:29",
+      "u": 4,
+      "g": "fill",
+      "sec": "段落填空词汇",
+      "w": "optimize",
+      "ipa": "/ˈɒptɪmaɪz/",
+      "pos": "v.",
+      "cn": "优化，使最优",
+      "ctx": "contributions are optimized 贡献得到最优发挥",
+      "etym": "【词根+后缀】（复现第3单元）optim-（拉丁 optimus“最好的”）+ -ize（使…）→ 使达最优。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:1",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "non-communicable disease",
+      "ipa": "",
+      "pos": "",
+      "cn": "非传染性疾病（NCD）",
+      "ctx": "不属于 NCD 的是结核病",
+      "ctxLabel": "命题要点",
+      "etym": "non-（非）+ communicable（com- 共同 + mun 分享→可彼此传染的，同源 immunity/remuneration）。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:2",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "tuberculosis",
+      "ipa": "",
+      "pos": "",
+      "cn": "结核病",
+      "ctx": "传染病，不是非传染性疾病",
+      "ctxLabel": "命题要点",
+      "etym": "tuber（拉丁“块茎、小结节”，即肺部结核结节）+ -cul（小词后缀）+ -osis（病变状态）→ 小结节病（简称 TB）。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:3",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "obstetrician",
+      "ipa": "",
+      "pos": "",
+      "cn": "产科医师",
+      "ctx": "为育龄女性提供照护的主力",
+      "ctxLabel": "命题要点",
+      "etym": "ob-（在…对面/前方）+ stet（拉丁 stare“站立”）+ -ric + -ian（医师）→ 站在产妇对面协助分娩的人。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:4",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "pediatrician",
+      "ipa": "",
+      "pos": "",
+      "cn": "儿科医师",
+      "ctx": "与产科医师易混",
+      "ctxLabel": "命题要点",
+      "etym": "ped-（希腊 pais/paidos“儿童”，区别于拉丁 ped-“脚”！）+ iatr（医生/治疗）+ -ician（专家）→ 治儿童的医生。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:5",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "oncologist",
+      "ipa": "",
+      "pos": "",
+      "cn": "肿瘤科医师",
+      "ctxLabel": "命题要点",
+      "etym": "onco-（希腊 onkos“肿块、团块”）+ log（研究）+ -ist（专家）→ 研究肿瘤的医师。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:6",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "orthopedist",
+      "ipa": "",
+      "pos": "",
+      "cn": "骨科医师",
+      "ctxLabel": "命题要点",
+      "etym": "ortho-（希腊“直、正确”）+ ped（希腊“儿童”）+ -ist → 词源原意“矫正儿童骨骼畸形”（今泛指骨科）。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:7",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "perinatal",
+      "ipa": "",
+      "pos": "",
+      "cn": "围产期的",
+      "ctx": "围绕出生前后一段时期",
+      "ctxLabel": "命题要点",
+      "etym": "peri-（希腊“周围、环绕”，如 pericardium 心包）+ nat（出生）+ -al → 围绕出生前后的。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:8",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "antenatal",
+      "ipa": "",
+      "pos": "",
+      "cn": "产前的",
+      "ctx": "意为 before birth",
+      "ctxLabel": "命题要点",
+      "etym": "ante-（拉丁“在前”）+ nat（出生）+ -al（牢记前缀三件套：ante- 前 / intra- 中 / post- 后）。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:9",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "postnatal",
+      "ipa": "",
+      "pos": "",
+      "cn": "产后的",
+      "ctx": "与 antenatal 对应",
+      "ctxLabel": "命题要点",
+      "etym": "post-（拉丁“在后”，如 postoperative 术后）+ nat（出生）+ -al → 出生之后的。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:10",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "intrapartum",
+      "ipa": "",
+      "pos": "",
+      "cn": "分娩期间的",
+      "ctx": "分娩过程之中",
+      "ctxLabel": "命题要点",
+      "etym": "intra-（在…里面）+ part（拉丁 parere“分娩、生产”）+ -um → 正在分娩的过程之中（对比 postpartum 产后）。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:11",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "health coach",
+      "ipa": "",
+      "pos": "",
+      "cn": "健康教练",
+      "ctx": "护士在健康素养中的角色之一",
+      "ctxLabel": "命题要点",
+      "etym": "coach 原指“大型四轮马车”（取自匈牙利地名 Kocs）→ 引申“载着/带着学生到达目标的人”→ 教练。"
+    },
+    {
+      "id": "u4:reading:阅读关键词:12",
+      "u": 4,
+      "g": "reading",
+      "sec": "阅读关键词",
+      "w": "knowledge broker",
+      "ipa": "",
+      "pos": "",
+      "cn": "知识中介",
+      "ctx": "护士承担的信息转译角色",
+      "ctxLabel": "命题要点",
+      "etym": "broker ← 古法语 brokier（原指“拍桶卖酒的小商贩”→ 中间商、经纪人）→ 在专业与公众间搭桥转译知识的人。"
+    },
+    {
+      "id": "u6:fill:填空词汇:1",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "staggering",
+      "ipa": "/ˈstæɡərɪŋ/",
+      "pos": "adj.",
+      "cn": "惊人的，令人震惊的",
+      "ctx": "a staggering disparity 惊人的差距",
+      "etym": "【词源+后缀】stagger（古诺尔斯语 stakra“踉跄、站不稳”）+ -ing → 让人震得踉跄站不稳 → 惊人的。"
+    },
+    {
+      "id": "u6:fill:填空词汇:2",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "equilibrium",
+      "ipa": "/ˌiːkwɪˈlɪbriəm/",
+      "pos": "n.",
+      "cn": "平衡，均衡",
+      "ctx": "our sense of balance and equilibrium 平衡感与均衡感",
+      "etym": "【词根复合】equi-（拉丁 aequus“相等”）+ libr（拉丁 libra“天平、秤”）+ -ium → 天平两端一样平。同根：equal、libra（天秤座）、calibrate（校准）。"
+    },
+    {
+      "id": "u6:fill:填空词汇:3",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "flexion",
+      "ipa": "/ˈflekʃn/",
+      "pos": "n.",
+      "cn": "屈曲",
+      "ctx": "the low back flexion exercise 下腰屈曲练习",
+      "etym": "【词根+后缀】flex（拉丁 flectere“弯曲”）+ -ion（名词后缀）→ 弯曲动作。同根：flexible（柔韧的）、reflex（反射——弯折回来）、reflect（反映）。"
+    },
+    {
+      "id": "u6:fill:填空词汇:4",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "involuntary",
+      "ipa": "/ɪnˈvɒləntri/",
+      "pos": "adj.",
+      "cn": "不自主的，无意识的",
+      "ctx": "involuntary muscle movements 不自主的肌肉运动",
+      "etym": "【词缀+词根】in-（不）+ volunt（拉丁 voluntas“意志”，← velle“愿意”）+ -ary → 不受意志控制的。同根：volunteer（志愿者）、voluntary（自主的）。"
+    },
+    {
+      "id": "u6:fill:填空词汇:5",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "intoxicating",
+      "ipa": "/ɪnˈtɒksɪkeɪtɪŋ/",
+      "pos": "adj.",
+      "cn": "致醉的，使人失去自制的",
+      "ctx": "intoxicating substances 致醉物质",
+      "etym": "【词缀+词根】in-（使进入）+ tox（希腊 toxikon“箭毒”，← toxon“弓”）+ -icate + -ing → 使陷入类似中毒麻痹的状态 → 致醉。同根：toxic、toxin（毒素）、detoxify（解毒）。"
+    },
+    {
+      "id": "u6:fill:填空词汇:6",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "randomly",
+      "ipa": "/ˈrændəmli/",
+      "pos": "adv.",
+      "cn": "随机地，随意地",
+      "ctx": "bruise randomly 随意出现淤青",
+      "etym": "【词源+后缀】random ← 古法语 randon“毫无方向地猛冲、乱跑”+ -ly → 毫无规律地 → 随机地。"
+    },
+    {
+      "id": "u6:fill:填空词汇:7",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "spontaneous",
+      "ipa": "/spɒnˈteɪniəs/",
+      "pos": "adj.",
+      "cn": "自发的，自然发生的",
+      "ctx": "spontaneous recovery 自发恢复",
+      "etym": "【词源+后缀】拉丁 sponte“凭自身意愿、自行”+ -aneous（形容词后缀）→ 无外力推动而自行发生的。"
+    },
+    {
+      "id": "u6:fill:填空词汇:8",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "consonant",
+      "ipa": "/ˈkɒnsənənt/",
+      "pos": "adj.",
+      "cn": "一致的，协调的",
+      "ctx": "consonant with what the patient expects 与患者期望一致",
+      "etym": "【词缀+词根】con-（共同）+ son（拉丁 sonare“声音”）+ -ant → 一起发声和谐一致（也指“辅音”，因须与元音一起发声）。同根：ultrasound（超声）、resonate（共鸣）。"
+    },
+    {
+      "id": "u6:fill:填空词汇:9",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "elicit",
+      "ipa": "/ɪˈlɪsɪt/",
+      "pos": "v.",
+      "cn": "引出，探出",
+      "ctx": "eliciting patients' goals 引出患者的目标",
+      "etym": "【词缀+词根】e-（ex-“出”）+ licit（拉丁 lacere“诱引、拉出”）→ 把信息牵引出来。易混辨析：illicit（非法的，il- 不 + licere 允许）。"
+    },
+    {
+      "id": "u6:fill:填空词汇:10",
+      "u": 6,
+      "g": "fill",
+      "sec": "填空词汇",
+      "w": "prosthesis",
+      "ipa": "/prɒsˈθiːsɪs/",
+      "pos": "n.",
+      "cn": "假体，假肢",
+      "ctx": "traditional knee prosthesis 传统膝关节假体",
+      "etym": "【词缀+词根】pros-（希腊“附加在…上”）+ thes（希腊 tithenai“放置”）+ -is → 额外装上去的替代物。同根：hypothesis（假说，hypo- 下放）、synthesis（合成，syn- 合放）。"
+    },
+    {
+      "id": "u6:reading:医学词汇辨析:1",
+      "u": 6,
+      "g": "reading",
+      "sec": "医学词汇辨析",
+      "w": "straighten",
+      "ipa": "/ˈstreɪtn/",
+      "pos": "v.",
+      "cn": "使变直，矫正",
+      "ctx": "正畸医师专治牙齿排列与咬合",
+      "ctxLabel": "辨析要点",
+      "etym": "【派生】straight（直的，古英语 streht，与 stretch“拉直伸展”同源）+ -en（使…动词后缀，同第2单元 heighten）。联系“正畸”orthodontist（ortho- 直 + odont- 牙）。"
+    },
+    {
+      "id": "u6:reading:医学词汇辨析:2",
+      "u": 6,
+      "g": "reading",
+      "sec": "医学词汇辨析",
+      "w": "breakdown",
+      "ipa": "/ˈbreɪkdaʊn/",
+      "pos": "n.",
+      "cn": "崩解，分解",
+      "ctx": "myolysis 指肌组织崩解",
+      "ctxLabel": "辨析要点",
+      "etym": "【合成+对照】break（打破）+ down（向下拆散）→ 分解。对应希腊医学后缀 -lysis（解开/溶解，见第4单元 dialysis）：myo-（肌）+ -lysis = myolysis（肌溶/崩解）。"
+    },
+    {
+      "id": "u6:reading:医学词汇辨析:3",
+      "u": 6,
+      "g": "reading",
+      "sec": "医学词汇辨析",
+      "w": "cut",
+      "ipa": "/kʌt/",
+      "pos": "v.",
+      "cn": "切割",
+      "ctx": "切牙负责切割与撕裂食物",
+      "ctxLabel": "辨析要点",
+      "etym": "【词根对照】本土词 cut（切割）对照拉丁词根 cis-/sect-：切牙英文 incisor（in- 向内 + cis 切 + -or，呼应第1单元 incision、dissection）及希腊后缀 -tomy（切开术）。"
+    },
+    {
+      "id": "u6:reading:医学词汇辨析:4",
+      "u": 6,
+      "g": "reading",
+      "sec": "医学词汇辨析",
+      "w": "infusion",
+      "ipa": "/ɪnˈfjuːʒn/",
+      "pos": "n.",
+      "cn": "输注",
+      "ctx": "hypodermoclysis 是皮下输注液体",
+      "ctxLabel": "辨析要点",
+      "etym": "【词缀+词根】in-（向内）+ fus（拉丁 fundere“倾倒、灌注”）+ -ion → 液体往里灌。对照辨析词：hypo-（下）+ dermo-（皮肤）+ -clysis（希腊 klysis“冲洗/灌注”）。"
+    },
+    {
+      "id": "u6:reading:医学词汇辨析:5",
+      "u": 6,
+      "g": "reading",
+      "sec": "医学词汇辨析",
+      "w": "comfort",
+      "ipa": "/ˈkʌmfət/",
+      "pos": "n.",
+      "cn": "舒适，慰藉",
+      "ctx": "姑息治疗重在提供舒适",
+      "ctxLabel": "辨析要点",
+      "etym": "【词缀+词根】com-（加强）+ fort（拉丁 fortis“强壮、坚固”）→ 给人力量使人挺住 → 安慰、舒适。同根：effort（努力）、fortify（强化）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:1",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "systematic",
+      "ipa": "/ˌsɪstəˈmætɪk/",
+      "pos": "adj.",
+      "cn": "系统的，有条理的",
+      "ctx": "a systematic approach 系统化方法",
+      "etym": "【词缀+词根】sy-（syn-“共同”）+ stem（希腊 histemi“站立、构建”）+ -atic → 协同搭建成完整体系的。辨析：systematic“有条理的”vs systemic“全身/系统性的”（见本单元短语 4）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:2",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "decent",
+      "ipa": "/ˈdiːsnt/",
+      "pos": "adj.",
+      "cn": "像样的，合适的",
+      "ctx": "decent, safe, and sanitary housing 合适、安全、卫生的住房",
+      "etym": "【词根+后缀】拉丁 decere“得体、相称”+ -ent（形容词后缀）→ 合宜体面的。同根：decorate（装饰）、indecent（不得体的）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:3",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "afflict",
+      "ipa": "/əˈflɪkt/",
+      "pos": "v.",
+      "cn": "使受折磨，困扰",
+      "ctx": "problems which afflict people with hearing impairments 困扰听障人群的问题",
+      "etym": "【词缀+词根】af-（ad- 在 f 前同化“向”）+ flict（拉丁 fligere“猛烈打击”）→ 打击降临在身上 → 使受折磨。同根：conflict（冲突）、inflict（施加打击）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:4",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "morph",
+      "ipa": "/mɔːf/",
+      "pos": "v.",
+      "cn": "演变，转变为",
+      "ctx": "symptoms can morph into more severe manifestations 症状可演变为更严重的表现",
+      "etym": "【词根】希腊 morphe“形状、形态”→ 改变形状、演变。同根：morphology（形态学）、amorphous（无定形的）、metamorphosis（蜕变/变态）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:5",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "vaccinate",
+      "ipa": "/ˈvæksɪneɪt/",
+      "pos": "v.",
+      "cn": "接种疫苗",
+      "ctx": "vaccinate all children against smallpox 为所有儿童接种天花疫苗",
+      "etym": "【经典词源】拉丁 vacca“母牛”+ -ine + -ate（1796 年詹纳医生利用牛痘防治天花，vaccine 原义“牛痘物质”）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:6",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "probe",
+      "ipa": "/prəʊb/",
+      "pos": "v.",
+      "cn": "探究，探查",
+      "ctx": "probe the efficacy of the vaccine 探究疫苗效力",
+      "etym": "【词源】拉丁 probare“检验、证明”（同根 prove、probable、approve）→ 像探针一样深入检验探查（作名词指“探针”）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:7",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "isolation",
+      "ipa": "/ˌaɪsəˈleɪʃn/",
+      "pos": "n.",
+      "cn": "隔离",
+      "ctx": "prompt isolation 立即隔离",
+      "etym": "【经典词源】拉丁 insula“岛”（→ 意大利语 isola）→ isolate“孤立成岛”+ -ion。超赞医学同源词：insulin（胰岛素，由胰腺“胰岛”分泌！）、peninsula（半岛）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:8",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "monitor",
+      "ipa": "/ˈmɒnɪtə(r)/",
+      "pos": "v.",
+      "cn": "监测，监控",
+      "ctx": "monitor and aid sleep 监测并辅助睡眠",
+      "etym": "【词根+后缀】mon（拉丁 monere“提醒、警示”）+ -itor（执行者/仪器）→ 时刻盯紧并发出警示 → 监测、监护仪。同根：admonish（告诫）、premonition（预兆）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:9",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "detach",
+      "ipa": "/dɪˈtætʃ/",
+      "pos": "v.",
+      "cn": "分离，剥离",
+      "ctx": "detaching the affected tissue 分离病变组织",
+      "etym": "【词缀+词根】de-（离开、解除）+ tach（古法语 atachier“钉住、扣连”，源自 stake 木桩）→ 解除连接 → 剥离（反义：attach 附着）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第一组）:10",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第一组）",
+      "w": "renewal",
+      "ipa": "/rɪˈnjuːəl/",
+      "pos": "n.",
+      "cn": "更新，续期",
+      "ctx": "periodic renewal of the medical license 医师执照定期更新",
+      "etym": "【派生】re-（再一次）+ new（新的）+ -al（名词后缀）→ 重新变新、续期。同构：removal、approval、referral（第4单元）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:11",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "irrational",
+      "ipa": "/ɪˈræʃənl/",
+      "pos": "adj.",
+      "cn": "不合理的，无理性的",
+      "ctx": "irrational use of antibiotics 抗生素不合理使用",
+      "etym": "【词缀+词根】ir-（in- 在 r 前同化“不”）+ ration（拉丁 ratio“理性、比率”）+ -al → 不合乎理性或比例的。同根：rational、ratio（比值）、reason。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:12",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "sanitation",
+      "ipa": "/ˌsænɪˈteɪʃn/",
+      "pos": "n.",
+      "cn": "环境卫生，卫生设施",
+      "ctx": "lack of access to basic sanitation 缺乏基本卫生设施",
+      "etym": "【词根+后缀】san（拉丁 sanus“健康的”）+ -it + -ation → 维持健康环境的条件/设施。同根：sanitary（卫生的）、sane（心智健全的）、insane（精神失常的）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:13",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "expedite",
+      "ipa": "/ˈekspədaɪt/",
+      "pos": "v.",
+      "cn": "加快，促进",
+      "ctx": "expedite the diagnosis 加快诊断",
+      "etym": "【词缀+词根】ex-（出）+ ped（拉丁 pes/pedis“脚”）+ -ite → 把脚从束缚中抽出来 → 加速前进。反义同根：impede（绊住脚→阻碍）、pedal（踏板）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:14",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "depict",
+      "ipa": "/dɪˈpɪkt/",
+      "pos": "v.",
+      "cn": "描述，刻画",
+      "ctx": "the case report depicts a rare presentation 病例报告描述了罕见表现",
+      "etym": "【词缀+词根】de-（完全、详尽）+ pict（拉丁 pingere“描绘、上色”）→ 详尽画出来 → 刻画、描述。同根：picture、pigment（色素，呼应第1单元！）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:15",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "stipulate",
+      "ipa": "/ˈstɪpjʊleɪt/",
+      "pos": "v.",
+      "cn": "规定，写明",
+      "ctx": "the informed consent form stipulates that… 知情同意书规定…",
+      "etym": "【词源+后缀】拉丁 stipulari“要求立约保证”（与折断稻草 stipula 作为契约信物的古俗相关）+ -ate → 明确写进契约里规定。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:16",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "maintain",
+      "ipa": "/meɪnˈteɪn/",
+      "pos": "v.",
+      "cn": "维持，保存",
+      "ctx": "maintain accurate and up-to-date medical records 保存准确、及时更新的病历",
+      "etym": "【词根复合】main（拉丁 manus“手”，同第3单元 manipulate）+ tain（拉丁 tenere“握住、保持”）→ 始终用手托住保持。同根：retain（保留）、contain（容纳）、sustain（支撑）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:17",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "hypertension",
+      "ipa": "/ˌhaɪpəˈtenʃn/",
+      "pos": "n.",
+      "cn": "高血压",
+      "ctx": "chronic hypertension during pregnancy 妊娠期慢性高血压",
+      "etym": "【词缀+词根】hyper-（希腊“超过、过高”）+ tens（拉丁 tendere“拉紧、张力”，呼应第4单元 intensify）+ -ion → 血压张力过高。反义：hypotension（低血压）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:18",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "inheritance",
+      "ipa": "/ɪnˈherɪtəns/",
+      "pos": "n.",
+      "cn": "遗传，继承",
+      "ctx": "the inheritance of rare genetic disorders 罕见遗传病的遗传",
+      "etym": "【词缀+词根】in-（进入）+ herit（拉丁 heres“继承人”）+ -ance（名词后缀）→ 由后代接收入内 → 继承、遗传。同根：heir（继承人）、hereditary（遗传性的）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:19",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "chronic",
+      "ipa": "/ˈkrɒnɪk/",
+      "pos": "adj.",
+      "cn": "慢性的",
+      "ctx": "chronic kidney disease 慢性肾病",
+      "etym": "【词根+后缀】chron（希腊 chronos“时间”）+ -ic → 拖得很长时间的 → 慢性的（反义：acute 急性的，源于针尖 acus，见第3单元）。同根：synchronize（同步）。"
+    },
+    {
+      "id": "u7:fill:填空词汇（第二组）:20",
+      "u": 7,
+      "g": "fill",
+      "sec": "填空词汇（第二组）",
+      "w": "burgeoning",
+      "ipa": "/ˈbɜːdʒənɪŋ/",
+      "pos": "adj.",
+      "cn": "迅速发展的，新兴的",
+      "ctx": "the burgeoning field of personalized medicine 蓬勃发展的个体化医学",
+      "etym": "【词源+后缀】古法语 burjon“嫩芽、花蕾”+ -ing → 像春芽般蓬勃抽发 → 迅速兴起。"
+    }
+  ],
+  "synonyms": [
+    {
+      "id": "u1:syn:1",
+      "u": 1,
+      "expr": "go beyond",
+      "ans": "be more than",
+      "cn": "超出，超过（合理范围）",
+      "etym": "beyond = be-（在）+ yond（远方、那边，同 yonder）→ 走到界限的那一边 → 超出。"
+    },
+    {
+      "id": "u1:syn:2",
+      "u": 1,
+      "expr": "take place",
+      "ans": "unfold",
+      "cn": "发生，展开",
+      "etym": "unfold = un-（解开、展开）+ fold（折叠）→ 像画卷一样打开呈现 → 发生、展开（反义：fold 折叠）。"
+    },
+    {
+      "id": "u1:syn:3",
+      "u": 1,
+      "expr": "in person",
+      "ans": "physically",
+      "cn": "亲身，当面（而非线上）",
+      "etym": "person（拉丁 persona“面具/角色”→ 本人）；physically = physic-（希腊 physis“自然、身体”，见 physiology）+ -al + -ly → 身体亲自到场。"
+    },
+    {
+      "id": "u1:syn:4",
+      "u": 1,
+      "expr": "go to extremes",
+      "ans": "push the limits",
+      "cn": "走极端，把…做到极限",
+      "etym": "extreme（拉丁 exter“外面的”的最高级 extremus“最外端的”）→ 边界最远处；limit（拉丁 limes“界线”）→ 把界限往外推。"
+    },
+    {
+      "id": "u1:syn:5",
+      "u": 1,
+      "expr": "leave behind",
+      "ans": "result in",
+      "cn": "造成，留下（后果）",
+      "etym": "result = re-（回、反）+ sult（拉丁 saltare“跳跃”）→ 反弹跳出来的东西 → 结果（同根：insult 侮辱、consult 商讨）。"
+    },
+    {
+      "id": "u1:syn:6",
+      "u": 1,
+      "expr": "blend into",
+      "ans": "merge with",
+      "cn": "融入，与…融为一体",
+      "etym": "blend（混合，与盲目无直接关系，源自古英语 blandan“混合”）；merge（拉丁 mergere“沉入、浸入”）→ 像沉入水里融成一片（同根：submerge 淹没、emerge 浮现）。"
+    },
+    {
+      "id": "u1:syn:7",
+      "u": 1,
+      "expr": "in search of",
+      "ans": "in quest of",
+      "cn": "寻找",
+      "etym": "quest = 拉丁 quaerere“寻找、探问”→ 追寻（同根：question、request、require、acquire）。"
+    },
+    {
+      "id": "u1:syn:8",
+      "u": 1,
+      "expr": "passed away",
+      "ans": "passed on",
+      "cn": "去世",
+      "etym": "委婉语逻辑：pass（经过、通过，源自拉丁 passus“步”）+ away（离开）/ on（去往下一程）→ 迈过人生终点。"
+    },
+    {
+      "id": "u1:syn:9",
+      "u": 1,
+      "expr": "dated back to",
+      "ans": "traced back on",
+      "cn": "追溯到",
+      "etym": "trace = 拉丁 trahere“拉、拖出痕迹”（同根 tractable/extract）→ 顺着留下的痕迹往回追。（注：原文印作 traced back on，地道搭配多用 traced back to）"
+    },
+    {
+      "id": "u1:syn:10",
+      "u": 1,
+      "expr": "lean over",
+      "ans": "bend over",
+      "cn": "俯身，弯腰",
+      "etym": "lean（古英语 hlinian“倾斜”，同源 clinic 临床——希腊 klinē“床”，引申“靠在床边”）+ over；bend（古英语 bendan“拉弯弓弦”）→ 向下弯曲。"
+    },
+    {
+      "id": "u2:syn:1",
+      "u": 2,
+      "expr": "do ward rounds",
+      "ans": "move on from one place to another",
+      "cn": "查房（逐床巡视）",
+      "etym": "ward（古英语 weard“守卫、看护”，引申“病房”）；round（拉丁 rotundus“圆的”）→ 绕病房一圈巡查。"
+    },
+    {
+      "id": "u2:syn:2",
+      "u": 2,
+      "expr": "draw out",
+      "ans": "bring to light",
+      "cn": "揭示，得出（结论）",
+      "etym": "draw（古英语 dragan“拉、拽出”）+ out → 把隐藏的东西拉到阳光下（bring to light）。"
+    },
+    {
+      "id": "u2:syn:3",
+      "u": 2,
+      "expr": "rolling out",
+      "ans": "launching",
+      "cn": "推出，铺开（项目）",
+      "etym": "roll out = 像把地毯/图纸“滚着摊开”；launch ← 拉丁 lancea“长矛”（投掷出去→启动发布）。"
+    },
+    {
+      "id": "u2:syn:4",
+      "u": 2,
+      "expr": "draw on",
+      "ans": "rely on",
+      "cn": "依靠，借助",
+      "etym": "draw on = 从储备中“抽取”使用；rely = re-（回）+ ly（拉丁 ligare“捆绑”，同根 ligament 韧带！）→ 把自己绑靠上去。"
+    },
+    {
+      "id": "u2:syn:5",
+      "u": 2,
+      "expr": "in scope",
+      "ans": "in extent",
+      "cn": "在范围上",
+      "etym": "scope ← 希腊 skopein“看”（视野所及→范围，同根 microscope、endoscope）；extent = ex-（出）+ tent（拉丁 tendere“伸展”）→ 伸展到的边界。"
+    },
+    {
+      "id": "u2:syn:6",
+      "u": 2,
+      "expr": "tease out",
+      "ans": "sort out",
+      "cn": "理清，梳理出",
+      "etym": "tease 本义是“梳开纠缠的羊毛纤维”（← 古英语 tǣsan“拉松”）→ 引申“逐条理清”；sort ← 拉丁 sors“签、类别”。"
+    },
+    {
+      "id": "u2:syn:7",
+      "u": 2,
+      "expr": "in light of",
+      "ans": "in view of",
+      "cn": "鉴于，考虑到",
+      "etym": "light（光线）与 view（视野，源自拉丁 videre“看”）同为“视觉隐喻”——在…光照/视角下看问题。"
+    },
+    {
+      "id": "u2:syn:8",
+      "u": 2,
+      "expr": "pick up",
+      "ans": "come down with",
+      "cn": "染上（疾病）",
+      "etym": "pick up（像捡东西一样沾上病毒）；come down with（被病压得“倒下来”→ 患上）。"
+    },
+    {
+      "id": "u2:syn:9",
+      "u": 2,
+      "expr": "voiced her concern",
+      "ans": "expressed her worry",
+      "cn": "表达担忧",
+      "etym": "voice（词性转化 n.→v. 发声说）；express = ex-（出）+ press（压）→ 把内心想法挤压出来（对比 suppress 压下去）。"
+    },
+    {
+      "id": "u2:syn:10",
+      "u": 2,
+      "expr": "a preview of",
+      "ans": "a glimpse of",
+      "cn": "对…的一瞥，初步了解",
+      "etym": "preview = pre-（提前）+ view（看）；glimpse 与 gleam（微光）同源 → 快速闪一眼。"
+    },
+    {
+      "id": "u2:syn:11",
+      "u": 2,
+      "expr": "in favor of",
+      "ans": "supported",
+      "cn": "支持，赞成",
+      "etym": "favor ← 拉丁 favere“善待、偏向”；support = sup-（在下方）+ port（拉丁 portare“扛、运”）→ 从底部托住。"
+    },
+    {
+      "id": "u2:syn:12",
+      "u": 2,
+      "expr": "hold back",
+      "ans": "stop from developing",
+      "cn": "阻止（病情）发展",
+      "etym": "develop = de-（去除）+ velop（法语“包裹”）→ 去掉包裹展开发展（反义：envelop 包住）。"
+    },
+    {
+      "id": "u2:syn:13",
+      "u": 2,
+      "expr": "were struck by",
+      "ans": "was impressed by",
+      "cn": "被…打动，对…印象深刻",
+      "etym": "struck 是 strike“击打”的过去分词；impress = im-（向内）+ press（压）→ 在心里压下深印记。"
+    },
+    {
+      "id": "u2:syn:14",
+      "u": 2,
+      "expr": "for the sake of",
+      "ans": "in order to",
+      "cn": "为了（达到…目的）",
+      "etym": "sake ← 古英语 sacu“缘由、事由、争端”；order ← 拉丁 ordo“次序、安排”→ 为了安排妥当。"
+    },
+    {
+      "id": "u2:syn:15",
+      "u": 2,
+      "expr": "trial and error",
+      "ans": "trying various methods",
+      "cn": "反复试验，试错",
+      "etym": "trial = try（古法语 trier“挑选、检验”，与第4单元 triage 同源！）+ -al；error ← 拉丁 errare“走偏、迷路”（同根 aberrant 异常的）。"
+    },
+    {
+      "id": "u2:syn:16",
+      "u": 2,
+      "expr": "chew up",
+      "ans": "destroy in some way",
+      "cn": "吞噬，破坏",
+      "etym": "chew up（咀嚼碎掉）；destroy = de-（毁坏/向下）+ stroy（拉丁 struere“堆砌建造”，同根 structure、construct）。"
+    },
+    {
+      "id": "u2:syn:17",
+      "u": 2,
+      "expr": "trade away",
+      "ans": "give up in the trade",
+      "cn": "在取舍中放弃",
+      "etym": "trade（交换）+ away（送离手边）→ 交换出去即放弃掉。"
+    },
+    {
+      "id": "u2:syn:18",
+      "u": 2,
+      "expr": "taken off",
+      "ans": "become popular quickly",
+      "cn": "迅速流行起来",
+      "etym": "take off 隐喻飞机“起飞离开地面”；popular ← 拉丁 populus“人民、大众”→ 受大众欢迎。"
+    },
+    {
+      "id": "u2:syn:19",
+      "u": 2,
+      "expr": "in relation to",
+      "ans": "compared with",
+      "cn": "与…相比",
+      "etym": "relation = re-（回）+ lat（拉丁 ferre 的过去分词 latus“带、放”）+ -ion → 放回到一起对照；compare = com-（一起）+ par（相等）。"
+    },
+    {
+      "id": "u2:syn:20",
+      "u": 2,
+      "expr": "be attributed to",
+      "ans": "be ascribable to",
+      "cn": "可归因于",
+      "etym": "attribute = at-（向）+ tribute（拉丁 tribuere“分配、给予”）；ascribe = a-（向）+ scribe（写，同根 prescribe 处方）→ 记住…名下。"
+    },
+    {
+      "id": "u3:syn:1",
+      "u": 3,
+      "expr": "an average of",
+      "ans": "a mean of",
+      "cn": "平均为",
+      "etym": "average 原指海损“分摊”（经阿拉伯语 awariya）；mean ← 拉丁 medianus“中间的”（同根 medial 内侧的、median 中位数）。"
+    },
+    {
+      "id": "u3:syn:2",
+      "u": 3,
+      "expr": "adhere to",
+      "ans": "stick to",
+      "cn": "坚持，遵守（方案）",
+      "etym": "adhere = ad-（向）+ here（拉丁 haerere“粘附”，同根 adhesive 粘合剂、cohere 内聚）→ 像 stick“粘贴”一样坚持。"
+    },
+    {
+      "id": "u3:syn:3",
+      "u": 3,
+      "expr": "is poised to",
+      "ans": "is prepared to",
+      "cn": "准备就绪，即将",
+      "etym": "poise ← 拉丁 pendere“称重、保持平衡”（同根 impending）；prepare = pre-（提前）+ pare（拉丁 parare“备齐”）。"
+    },
+    {
+      "id": "u3:syn:4",
+      "u": 3,
+      "expr": "trimmed off",
+      "ans": "cut away",
+      "cn": "修剪掉，切除",
+      "etym": "trim（古英语 trymman“使整齐稳固”，引申“修剪”）+ off = cut away。"
+    },
+    {
+      "id": "u3:syn:5",
+      "u": 3,
+      "expr": "be protected from",
+      "ans": "be shielded from",
+      "cn": "受到保护、免受…",
+      "etym": "protect = pro-（在前面）+ tect（拉丁 tegere“遮盖”，同根 integument 被皮）→ 挡在前面罩住 ≈ shield（盾牌遮护）。"
+    },
+    {
+      "id": "u3:syn:6",
+      "u": 3,
+      "expr": "lease out",
+      "ans": "rent out",
+      "cn": "出租",
+      "etym": "lease 与 release（释放/松开，源自拉丁 laxare“放松”）同源；rent ← 拉丁 reddere“归还、回报”。"
+    },
+    {
+      "id": "u3:syn:7",
+      "u": 3,
+      "expr": "bring back",
+      "ans": "return to normal",
+      "cn": "使恢复正常",
+      "etym": "normal ← 拉丁 norma“木工直角尺、标准”→ 符合标准即正常（同根 abnormal 异常）。"
+    },
+    {
+      "id": "u3:syn:8",
+      "u": 3,
+      "expr": "hook up",
+      "ans": "connect to patients for monitoring and diagnosing",
+      "cn": "接上（设备）进行监测与诊断",
+      "etym": "hook（钩子，挂接）；connect = con-（一起）+ nect（拉丁 nectere“系、结”→ 连接，同根 nexus 联系）。"
+    },
+    {
+      "id": "u3:syn:9",
+      "u": 3,
+      "expr": "in tandem with",
+      "ans": "in cooperation with",
+      "cn": "与…协同配合",
+      "etym": "tandem ← 拉丁 tandem“纵列、一前一后”（幽默借代双人纵列自行车）→ 并肩协同；cooperate = co-（共同）+ operate（工作）。"
+    },
+    {
+      "id": "u3:syn:10",
+      "u": 3,
+      "expr": "a host of",
+      "ans": "a myriad of",
+      "cn": "大量的，众多的",
+      "etym": "host ← 拉丁 hostis（原指“大军/军队”→ 成群结队）；myriad ← 希腊 myrias“一万、无数”。"
+    },
+    {
+      "id": "u3:syn:11",
+      "u": 3,
+      "expr": "develop from",
+      "ans": "originate from",
+      "cn": "源于，由…发展而来",
+      "etym": "originate = origin（拉丁 origo“升起、源头”，← oriri“升起”）+ -ate（同根 orientation 定向、orient 东方）。"
+    },
+    {
+      "id": "u3:syn:12",
+      "u": 3,
+      "expr": "apply to",
+      "ans": "be pertinent to",
+      "cn": "适用于，与…相关",
+      "etym": "apply = ap-（向）+ ply（折叠贴靠）；pertinent = per-（彻底）+ tin（拉丁 tenere“握住”，同根 maintain）+ -ent → 紧紧扣住相关的。"
+    },
+    {
+      "id": "u3:syn:13",
+      "u": 3,
+      "expr": "participate in",
+      "ans": "take part in",
+      "cn": "参与",
+      "etym": "participate = part（部分）+ cip（拉丁 capere“拿”，同根 recipient）+ -ate → 拿取一份 → 参与。"
+    },
+    {
+      "id": "u3:syn:14",
+      "u": 3,
+      "expr": "appointed to",
+      "ans": "selected for",
+      "cn": "被任命／选入",
+      "etym": "appoint = ap-（向）+ point（点出、指定）；select = se-（分开）+ lect（拉丁 legere“挑选”，同根 collect、elect）。"
+    },
+    {
+      "id": "u3:syn:15",
+      "u": 3,
+      "expr": "replaced by",
+      "ans": "taken over by",
+      "cn": "被…取代",
+      "etym": "replace = re-（回、再）+ place（放）→ 放一个新位置上顶替；take over = 接管过来。"
+    },
+    {
+      "id": "u3:syn:16",
+      "u": 3,
+      "expr": "be combined with",
+      "ans": "integrated into",
+      "cn": "与…整合、合并",
+      "etym": "combine = com-（一起）+ bi-（二）+ -ne → 二合一；integrate = integer（完整未损，in- 不 + tag 碰）+ -ate → 融成完整一体。"
+    },
+    {
+      "id": "u3:syn:17",
+      "u": 3,
+      "expr": "treated with",
+      "ans": "medicated with",
+      "cn": "用…治疗、给药",
+      "etym": "treat ← 拉丁 tractare“处理、对待”（同根 intractable）；medicate = medic-（医生/药物，见第2单元 medicine）+ -ate。"
+    },
+    {
+      "id": "u3:syn:18",
+      "u": 3,
+      "expr": "originate in",
+      "ans": "come from",
+      "cn": "起源于",
+      "etym": "见本表第 11 项：origin“源头、升起”+ -ate → come from（注意：from 侧重来源物，in 侧重发源地/环境）。"
+    },
+    {
+      "id": "u3:syn:19",
+      "u": 3,
+      "expr": "synergistic effect",
+      "ans": "a cooperative effect",
+      "cn": "协同效应",
+      "mark": true,
+      "etym": "synergy = syn-（希腊“共同”）+ erg（希腊 ergon“工作、能量”，同根 energy、organ、allergy！）+ -y → 共同做功的协同效应。"
+    },
+    {
+      "id": "u3:syn:20",
+      "u": 3,
+      "expr": "side effects",
+      "ans": "unintended effect",
+      "cn": "副作用，非预期效应",
+      "etym": "effect = ef-（ex- 出）+ fect（拉丁 facere“做”）→ 做出来的后果；unintended = un-（非）+ intend（in- 向 + tend 伸展 → 意图）。"
+    },
+    {
+      "id": "u4:syn:1",
+      "u": 4,
+      "expr": "cater to",
+      "ans": "meet the needs of",
+      "cn": "满足…需求",
+      "etym": "cater ← 古法语 acatour“采办人”（← 拉丁 ad- + captare“抓取、购买”，与 capture 同源，原指“置办伙食”）→ 投合满足需求。"
+    },
+    {
+      "id": "u4:syn:2",
+      "u": 4,
+      "expr": "represent good value for money",
+      "ans": "high value at a low cost",
+      "cn": "物有所值，低成本高效益",
+      "etym": "represent = re-（再）+ pre-（在前）+ sent（拉丁 esse“存在”，即 present）→ 呈现出来；value ← valere“有价值”。"
+    },
+    {
+      "id": "u4:syn:3",
+      "u": 4,
+      "expr": "near misses",
+      "ans": "an accident that is narrowly avoided",
+      "cn": "险肇事件，差一点发生的事故",
+      "etym": "narrow（窄的）+ -ly + avoid（= a- + void 空开，见第2单元）→ 擦边惊险避开。"
+    },
+    {
+      "id": "u4:syn:4",
+      "u": 4,
+      "expr": "is central to",
+      "ans": "is integral to",
+      "cn": "是…的核心组成部分",
+      "etym": "center ← 希腊 kentron“圆规针尖、中心”；integral = in-（不）+ teg（碰、切）+ -ral → 完整不可分割的（同根 integrate、entire）。"
+    },
+    {
+      "id": "u4:syn:5",
+      "u": 4,
+      "expr": "well documented",
+      "ans": "extensively reported",
+      "cn": "有大量记录、被充分报告",
+      "etym": "document ← 拉丁 docere“教导、证明”（同根 doctor！原义“有学识的教导者”）；extensive = ex- + tens（拉紧伸展）+ -ive。"
+    },
+    {
+      "id": "u4:syn:6",
+      "u": 4,
+      "expr": "the backbone of",
+      "ans": "the pillar of",
+      "cn": "支柱，中坚",
+      "etym": "backbone（脊椎骨）与 pillar（柱子，拉丁 pila）均为“承重核心结构”的形象隐喻。"
+    },
+    {
+      "id": "u4:syn:7",
+      "u": 4,
+      "expr": "be instrumental in",
+      "ans": "be pivotal",
+      "cn": "起关键作用",
+      "etym": "instrument = in-（内）+ stru（建造）+ -ment → 工具手段；pivot ← 古法语“门轴、支点”（旋转的关键中心）。"
+    },
+    {
+      "id": "u4:syn:8",
+      "u": 4,
+      "expr": "the resilience of",
+      "ans": "the robustness of",
+      "cn": "韧性，强健程度",
+      "mark": true,
+      "etym": "resilience = re-（回）+ sil（拉丁 salire“跳”，同根 result！）+ -ience → 受压后能弹回来的力量；robust ← 拉丁 robustus“像橡树般强壮”（← robur 橡树/力量）。"
+    },
+    {
+      "id": "u4:syn:9",
+      "u": 4,
+      "expr": "the erosion of",
+      "ans": "the degradation of",
+      "cn": "削弱，退化",
+      "etym": "erosion = e-（出）+ rod（拉丁 rodere“啃咬”，同根 rodent 啮齿动物！）→ 被咬掉侵蚀；degradation = de-（向下）+ grad（步、级）+ -ation → 等级往下掉。"
+    },
+    {
+      "id": "u4:syn:10",
+      "u": 4,
+      "expr": "on their own terms",
+      "ans": "according to their own preferences",
+      "cn": "按自己的意愿与方式",
+      "etym": "term ← 拉丁 terminus“界限、条款”；preference = pre-（在前）+ fer（带来/携带）+ -ence → 放在最前面偏爱的东西。"
+    },
+    {
+      "id": "u4:syn:11",
+      "u": 4,
+      "expr": "by leaps and bounds",
+      "ans": "in great strides",
+      "cn": "突飞猛进",
+      "etym": "leap（跳跃）+ bound（← 法语 bondir“弹跳”）；stride（大步跨）→ 大跨步飞跃。"
+    },
+    {
+      "id": "u4:syn:12",
+      "u": 4,
+      "expr": "engaging in",
+      "ans": "getting involved in",
+      "cn": "参与，投入",
+      "etym": "engage = en-（入）+ gage（誓约、担保）→ 立约投入；involve = in-（入）+ volv（拉丁 volvere“卷、滚”）→ 卷入其中。"
+    },
+    {
+      "id": "u4:syn:13",
+      "u": 4,
+      "expr": "was identified as",
+      "ans": "recognized as",
+      "cn": "被认定为",
+      "etym": "identify = idem（拉丁“同一个”）+ -ify → 确认是同一对象；recognize = re-（再）+ cogn（知道，同根 cognition）+ -ize → 再次认出。"
+    },
+    {
+      "id": "u4:syn:14",
+      "u": 4,
+      "expr": "account for",
+      "ans": "amount to",
+      "cn": "占（比例）",
+      "etym": "account = ac- + count（拉丁 computare“计算”）；amount = a- + mount（拉丁 mons“山”）→ 堆起来总数达…。"
+    },
+    {
+      "id": "u4:syn:15",
+      "u": 4,
+      "expr": "commence with",
+      "ans": "launch with",
+      "cn": "以…开始",
+      "etym": "commence = com-（一起）+ mence（拉丁 initiare“开始”）→ 共同开启；launch（发射、启动，见第2单元）。"
+    },
+    {
+      "id": "u4:syn:16",
+      "u": 4,
+      "expr": "was commended for",
+      "ans": "applauded for",
+      "cn": "因…受到赞扬",
+      "etym": "commend = com-（完全）+ mend（拉丁 mandare“委托、托付”）→ 值得托付→赞扬；applaud = ap- + plaud（拉丁 plaudere“鼓掌拍手”）。"
+    },
+    {
+      "id": "u4:syn:17",
+      "u": 4,
+      "expr": "pose a threat to",
+      "ans": "constitute a risk",
+      "cn": "构成威胁",
+      "etym": "pose = 拉丁 ponere“摆放”（造成某种局势）；constitute = con-（一起）+ stit（站立）+ -ute → 站到一起组成。"
+    },
+    {
+      "id": "u4:syn:18",
+      "u": 4,
+      "expr": "give full play to",
+      "ans": "maximize potential of",
+      "cn": "充分发挥",
+      "etym": "maximize = maxim-（maximus“最大的”）+ -ize；potential = pot（拉丁 posse/potis“有能力的”）+ -ential → 潜在能力。"
+    },
+    {
+      "id": "u4:syn:19",
+      "u": 4,
+      "expr": "a treasure of",
+      "ans": "an abundance of",
+      "cn": "大量，丰富的",
+      "etym": "abundance = ab-（溢出）+ und（拉丁 unda“波浪”，同根 undulate 波动）+ -ance → 像波浪般满溢出来的。"
+    },
+    {
+      "id": "u4:syn:20",
+      "u": 4,
+      "expr": "make up for",
+      "ans": "compensate for",
+      "cn": "弥补",
+      "etym": "compensate = com-（一起）+ pens（拉丁 pendere“称重”，与 impending 同源）+ -ate → 放在天平两端称平补齐。"
+    },
+    {
+      "id": "u6:syn:1",
+      "u": 6,
+      "expr": "a substitute for",
+      "ans": "alternative to",
+      "cn": "替代物",
+      "etym": "substitute = sub-（下、替）+ stitute（拉丁 statuere“放置”）→ 放在下面顶替；alternative ← alter（两者中的另一者）。"
+    },
+    {
+      "id": "u6:syn:2",
+      "u": 6,
+      "expr": "trip up",
+      "ans": "foul up",
+      "cn": "使出错，使混乱",
+      "etym": "trip（绊倒）+ up；foul（古英语 fūl“肮脏、弄糟”）+ up → 把事情搞砸。"
+    },
+    {
+      "id": "u6:syn:3",
+      "u": 6,
+      "expr": "with reference to",
+      "ans": "in relation to",
+      "cn": "关于，就…而言",
+      "etym": "reference = re-（回）+ fer（带来，同第4单元 referral）+ -ence → 引回提到；relation（见第2单元）。"
+    },
+    {
+      "id": "u6:syn:4",
+      "u": 6,
+      "expr": "be overloaded with",
+      "ans": "overwhelmed with",
+      "cn": "负荷过重",
+      "etym": "overload = over-（超过）+ load（负荷）；overwhelm = over- + whelm（古英语“倾覆、吞没”）→ 像巨浪盖顶。"
+    },
+    {
+      "id": "u6:syn:5",
+      "u": 6,
+      "expr": "attune to",
+      "ans": "align with",
+      "cn": "与…一致、贴合",
+      "etym": "attune = at-（向）+ tune（音调，源自 tone）→ 调成同一音调；align = a-（向）+ line（线，同第3单元 delineate）→ 对成一线。"
+    },
+    {
+      "id": "u6:syn:6",
+      "u": 6,
+      "expr": "are liable to",
+      "ans": "apt to",
+      "cn": "易于（患病）",
+      "etym": "liable ← 拉丁 ligare“捆绑”（与 ligament 韧带、rely 同源→被束缚于某倾向）；apt ← 拉丁 aptus“适合、倾向”（同根 adapt）。"
+    },
+    {
+      "id": "u6:syn:7",
+      "u": 6,
+      "expr": "are entangled with",
+      "ans": "are intertwined with",
+      "cn": "与…交织在一起",
+      "etym": "en- + tangle（纠缠，海藻缠绕）；inter-（互相）+ twine（两股拧在一起的绳线，与 two 同源）。"
+    },
+    {
+      "id": "u6:syn:8",
+      "u": 6,
+      "expr": "go hand in hand",
+      "ans": "together",
+      "cn": "同步，携手",
+      "etym": "手牵手同步同行；together = to-（向）+ gather（聚集）→ 聚在一处。"
+    },
+    {
+      "id": "u6:syn:9",
+      "u": 6,
+      "expr": "put up with",
+      "ans": "tolerate",
+      "cn": "忍受",
+      "etym": "tolerate ← 拉丁 tolerare“扛起、忍受”（同第3单元 tolerance 免疫耐受）。"
+    },
+    {
+      "id": "u6:syn:10",
+      "u": 6,
+      "expr": "out of the blue",
+      "ans": "unexpectedly",
+      "cn": "突然，出乎意料",
+      "etym": "来自“晴空霹雳”（bolt out of the blue sky）；unexpectedly = un- + ex-（向外）+ spect（看，缩略）+ -edly → 没看盼到的。"
+    },
+    {
+      "id": "u6:syn:11",
+      "u": 6,
+      "expr": "an adjunct to",
+      "ans": "supplement to",
+      "cn": "辅助、补充手段",
+      "etym": "adjunct = ad-（向）+ junct（拉丁 jungere“连接”，同根 joint 关节、conjunctiva 结膜！）；supplement = sup-（下）+ ple（填满）+ -ment。"
+    },
+    {
+      "id": "u6:syn:12",
+      "u": 6,
+      "expr": "fill out",
+      "ans": "complete",
+      "cn": "填写（表格）",
+      "etym": "complete = com-（完全）+ ple（填满，同源 complementary）+ -te → 把空格全填满。"
+    },
+    {
+      "id": "u6:syn:13",
+      "u": 6,
+      "expr": "access to",
+      "ans": "ability to obtain",
+      "cn": "获取的能力",
+      "etym": "access = ac-（向）+ cess（拉丁 cedere“走”，同根 precede）→ 走近的通道；obtain = ob-（向）+ tain（握住，同根 maintain）。"
+    },
+    {
+      "id": "u6:syn:14",
+      "u": 6,
+      "expr": "in the short term",
+      "ans": "for a brief period",
+      "cn": "短期内",
+      "etym": "brief ← 拉丁 brevis“短的”（同根 abbreviate 缩写）；period = peri-（围绕，希腊）+ hod（hodos“道路”）→ 绕一圈的时间周期。"
+    },
+    {
+      "id": "u6:syn:15",
+      "u": 6,
+      "expr": "release of",
+      "ans": "the secretion of",
+      "cn": "分泌、释放",
+      "etym": "release = re- + lease（放松开）；secretion = se-（分开）+ cret（拉丁 cernere“筛出”，同第2单元 discern！）+ -ion → 腺体筛析排出。"
+    },
+    {
+      "id": "u6:syn:16",
+      "u": 6,
+      "expr": "keep in place",
+      "ans": "in the correct position",
+      "cn": "保持在正确位置",
+      "etym": "correct = cor-（完全）+ rect（拉丁 regere“直、正”）；position = pos（拉丁 ponere“放”）+ -ition（同根 posture 姿势）。"
+    },
+    {
+      "id": "u6:syn:17",
+      "u": 6,
+      "expr": "pull your arms apart",
+      "ans": "move your arms away from the midline of the body",
+      "cn": "双臂外展",
+      "etym": "apart = a-（on）+ part（分开）；midline = mid-（中）+ line（线）→ 医学解剖上称为 abduction（外展：ab- 远离）。"
+    },
+    {
+      "id": "u6:syn:18",
+      "u": 6,
+      "expr": "passes through",
+      "ans": "goes through",
+      "cn": "通过，穿过",
+      "etym": "pass ← 拉丁 passus“步”；through（穿透，同源 thorough 彻底的）。"
+    },
+    {
+      "id": "u6:syn:19",
+      "u": 6,
+      "expr": "have been around",
+      "ans": "been present",
+      "cn": "一直存在",
+      "etym": "present = pre-（在前）+ sent（拉丁 esse“存在”）→ 摆在眼前的即“存在、在场”。"
+    },
+    {
+      "id": "u6:syn:20",
+      "u": 6,
+      "expr": "a variety of",
+      "ans": "a range of",
+      "cn": "一系列，多种",
+      "etym": "variety ← 拉丁 varius“多变的、斑驳的”；range ← 古法语 reng“一排、行列”（同源 arrange 排列）。"
+    },
+    {
+      "id": "u7:syn:1",
+      "u": 7,
+      "expr": "taking up a hobby",
+      "ans": "beginning to do something and researching into it",
+      "cn": "开始从事（新活动）",
+      "etym": "research = re-（反复、深入）+ search（古法语 cerchier“绕圈寻找”，← 拉丁 circus 圆圈）→ 反复深入查找。"
+    },
+    {
+      "id": "u7:syn:2",
+      "u": 7,
+      "expr": "cooped herself up",
+      "ans": "locked herself up",
+      "cn": "把自己关起来",
+      "etym": "coop 原指“鸡笼、狭小木笼”→ 把人像关进笼子一样锁起来。"
+    },
+    {
+      "id": "u7:syn:3",
+      "u": 7,
+      "expr": "charted the production of antibodies",
+      "ans": "recorded the quantity or other measurements of",
+      "cn": "记录（指标数值）",
+      "etym": "chart ← 希腊 khartēs“纸张、图表”（同源 card）；antibody = anti-（抗）+ body（体）→ 对抗抗原的蛋白。"
+    },
+    {
+      "id": "u7:syn:4",
+      "u": 7,
+      "expr": "afflicted with Alzheimer's disease",
+      "ans": "troubled by",
+      "cn": "受…困扰",
+      "etym": "afflict = af- + flict“猛击”（见本单元 3）；trouble ← 拉丁 turbare“搅浑、扰乱”（同根 disturb）。"
+    },
+    {
+      "id": "u7:syn:5",
+      "u": 7,
+      "expr": "miniature profits",
+      "ans": "a small amount of money",
+      "cn": "微薄利润",
+      "etym": "miniature 原指手抄本中用红丹铅 minium 绘制的“小插画”，因画幅极小而词义演变为“微型的”（并顺势与 mini“小”联想融合）。"
+    },
+    {
+      "id": "u7:syn:6",
+      "u": 7,
+      "expr": "begun to boom",
+      "ans": "started increasing rapidly",
+      "cn": "迅速增长",
+      "etym": "boom 拟声词（如低沉轰鸣声→猛烈兴起）；increase = in- + crease（拉丁 crescere“生长”，同根 crescent 新月）。"
+    },
+    {
+      "id": "u7:syn:7",
+      "u": 7,
+      "expr": "interplay of myriad factors",
+      "ans": "synergy of",
+      "cn": "相互作用，协同",
+      "etym": "interplay = inter-（相互）+ play（作用）；myriad（一万、无数）；synergy = syn-（共同）+ erg（做功，见第3单元）。"
+    },
+    {
+      "id": "u7:syn:8",
+      "u": 7,
+      "expr": "being retained",
+      "ans": "being left",
+      "cn": "被保留",
+      "etym": "retain = re-（回、住）+ tain（拉丁 tenere“握住”，呼应本单元 maintain）→ 留握在手中。"
+    },
+    {
+      "id": "u7:syn:9",
+      "u": 7,
+      "expr": "uncovered clues",
+      "ans": "found out",
+      "cn": "发现（线索）",
+      "etym": "uncover = un-（揭开）+ cover（盖子）→ 掀开盖子露出真相；clue 原为“线球”（神话中走出迷宫的阿里阿德涅线球）。"
+    },
+    {
+      "id": "u7:syn:10",
+      "u": 7,
+      "expr": "ventured into",
+      "ans": "embarked on",
+      "cn": "涉足，着手",
+      "etym": "venture = (ad)venture“冒险”去闯；embark = em-（入）+ bark（小船）→ 登上船启航。"
+    },
+    {
+      "id": "u7:syn:11",
+      "u": 7,
+      "expr": "on a par with",
+      "ans": "be as good as others",
+      "cn": "与…相当",
+      "etym": "par ← 拉丁 par“相等的”（同根 parity 奇偶/平等、compare 比较、disparity 差距！见第6单元 1）。"
+    },
+    {
+      "id": "u7:syn:12",
+      "u": 7,
+      "expr": "under deliberation",
+      "ans": "examined",
+      "cn": "正在审议",
+      "etym": "deliberation = de- + libra（天平、称重，呼应第6单元 equilibrium！）+ -ation → 在天平上反复权衡斟酌；examine ← 拉丁 examen“天平的指针”（同为称量隐喻！）。"
+    },
+    {
+      "id": "u7:syn:13",
+      "u": 7,
+      "expr": "is targeted to decline",
+      "ans": "is designed",
+      "cn": "目标是（被设计为）",
+      "etym": "decline = de-（向下）+ cline（倾斜，同源 clinic）；design = de-（出）+ sign（标记、规划）。"
+    },
+    {
+      "id": "u7:syn:14",
+      "u": 7,
+      "expr": "collaborating with",
+      "ans": "partnering with",
+      "cn": "与…合作",
+      "etym": "collaborate = col-（共同）+ labor（劳动、做功）+ -ate → 一起干活；partner ← part（一份、共享者）。"
+    },
+    {
+      "id": "u7:syn:15",
+      "u": 7,
+      "expr": "is comprised of",
+      "ans": "is composed of",
+      "cn": "由…组成",
+      "etym": "comprise = com-（一起）+ prise（拉丁 prehendere“抓住、涵盖”，同根 comprehend）；compose = com-（一起）+ pos（放置）。"
+    },
+    {
+      "id": "u7:syn:16",
+      "u": 7,
+      "expr": "been reiterated as",
+      "ans": "been highlighted as",
+      "cn": "被强调为",
+      "etym": "reiterate = re-（再次）+ iter（拉丁 iterum“再一次”，呼应第2单元 iterative！）+ -ate → 反复重申以凸显。"
+    },
+    {
+      "id": "u7:syn:17",
+      "u": 7,
+      "expr": "be mobilized",
+      "ans": "be motivated",
+      "cn": "被动员，被调动",
+      "etym": "mobilize = mob（拉丁 movere“动”）+ -ilize → 调动起来；motivate = mot（移动，同源 promote）+ -ivate → 驱使激励。"
+    },
+    {
+      "id": "u7:syn:18",
+      "u": 7,
+      "expr": "is underlined by",
+      "ans": "is accentuated by",
+      "cn": "被凸显，被强调",
+      "etym": "underline（下方划线，同第4单元 underscore）；accentuate = ac- + cent（拉丁 cantus“歌声、重音”）+ -uate → 加上重音突出。"
+    },
+    {
+      "id": "u7:syn:19",
+      "u": 7,
+      "expr": "be implemented",
+      "ans": "put into practice",
+      "cn": "实施，落实",
+      "etym": "implement = im-（内）+ ple（拉丁 plere“填满”，同源 complete、complementary）+ -ment → 把方案填满落实到位。"
+    },
+    {
+      "id": "u7:syn:20",
+      "u": 7,
+      "expr": "is imperative for",
+      "ans": "is essential and urgent for",
+      "cn": "对…至关重要且紧迫",
+      "etym": "imperative = im-（入）+ per（拉丁 parare“命令/准备”）+ -ative → 像命令般刻不容缓；essential ← 拉丁 esse“存在/本质”。"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "u1:phr:1",
+      "u": 1,
+      "cn": "尸体解剖",
+      "en": "cadaver dissection",
+      "etym": "cadaver = 拉丁 cadere“倒下、坠落”（人死倒下 → 尸体，同根：decay 腐烂、accident 意外）；dissection = dis-（分开）+ sect（切）+ -ion。"
+    },
+    {
+      "id": "u1:phr:2",
+      "u": 1,
+      "cn": "解剖图",
+      "en": "anatomical drawings",
+      "etym": "anatomy = ana-（希腊“向上、彻底”）+ tom（切）+ -y → 彻底切开研究 → 解剖学；同根：microtome（切片机）、appendectomy（阑尾切除术）。"
+    },
+    {
+      "id": "u1:phr:3",
+      "u": 1,
+      "cn": "尸体防腐剂",
+      "en": "embalming fluids",
+      "etym": "em-（使进入）+ balm（香脂、香膏，源自希腊 balsamon）→ 涂抹香脂防腐；fluid = flu（拉丁 fluere“流”）+ -id → 液体（同根：fluent、influenza）。"
+    },
+    {
+      "id": "u1:phr:4",
+      "u": 1,
+      "cn": "肱二头肌",
+      "en": "biceps brachii muscle",
+      "etym": "biceps = bi-（二）+ ceps（拉丁 caput“头”的复合形）→“两个头”；brachii = 拉丁 brachium“上臂”的所有格 → 上臂的二头肌（同根：triceps 三头肌、brachial 臂的）。"
+    },
+    {
+      "id": "u1:phr:5",
+      "u": 1,
+      "cn": "动脉硬化",
+      "en": "arteriosclerosis",
+      "etym": "arterio-（动脉，源自希腊 artēria“气管/血管”，古人误以为动脉里装空气）+ scler-（硬）+ -osis（病理状态）→ 动脉硬化（对比第7单元 myosclerosis 肌硬化）。"
+    },
+    {
+      "id": "u1:phr:6",
+      "u": 1,
+      "cn": "心脏腔室",
+      "en": "chamber",
+      "etym": "chamber ← 希腊 kamara“拱顶房间”→ 拉丁 camera“房间”（同源：camera 照相机，原指暗室“暗箱”）→ 心脏内的“房间”即心房/心室。"
+    },
+    {
+      "id": "u1:phr:7",
+      "u": 1,
+      "cn": "主动脉瓣",
+      "en": "aortic valve",
+      "etym": "aorta（希腊 aortē ← aeirein“抬起、悬挂”，指挂在心脏上的大血管）+ -ic；valve = 拉丁 valva“折叠门板、活瓣”→ 控制血流的单向门。"
+    },
+    {
+      "id": "u1:phr:8",
+      "u": 1,
+      "cn": "骨架",
+      "en": "skeleton",
+      "etym": "skeleton ← 希腊 skeletos“干枯的、木乃伊化的”（← skellein“使干燥”）→ 身体风干后留下的支架 → 骨骼。"
+    },
+    {
+      "id": "u1:phr:9",
+      "u": 1,
+      "cn": "血液系统",
+      "en": "blood system",
+      "etym": "blood（古英语 blōd“血”，同源 bless 祝福，源自古代祭祀洒血）；system = sy-（一起）+ stem（站立）→ 协同运转的整体（见第7单元 systematic）。"
+    },
+    {
+      "id": "u1:phr:10",
+      "u": 1,
+      "cn": "整齐的切口",
+      "en": "a neat incision",
+      "etym": "neat ← 拉丁 nitidus“光亮的、整洁的”（← nitere“发光”）；incision = in-（向内）+ cis（切）+ -ion（见第1单元释义词汇 9）。"
+    },
+    {
+      "id": "u2:phr:1",
+      "u": 2,
+      "cn": "气促",
+      "en": "shortness of breath",
+      "etym": "short + -ness（抽象名词后缀）；breath（气息，名词）vs breathe（呼吸，动词，结尾多 e）。"
+    },
+    {
+      "id": "u2:phr:2",
+      "u": 2,
+      "cn": "腹痛",
+      "en": "abdominal pain",
+      "etym": "abdomin-（腹部，拉丁 abdomen）+ -al（形容词后缀）；pain ← 拉丁 poena“惩罚、受苦”（希腊对应词根 alg-，如第3单元 analgesia）。"
+    },
+    {
+      "id": "u2:phr:3",
+      "u": 2,
+      "cn": "肺血栓",
+      "en": "blood clots in the lungs",
+      "etym": "clot ← 古英语 clott“团块”（与 clod“土块”同源）→ 血块、凝块。lung ← 古英语 lungen（因质地轻，与 light“轻”同源）。"
+    },
+    {
+      "id": "u2:phr:4",
+      "u": 2,
+      "cn": "肠道感染",
+      "en": "intestinal infection",
+      "etym": "intestine ← 拉丁 intestinus“内部的”（← intus“在里面”）→ 内脏/肠道；infect = in-（入）+ fect（做/染）→ 侵入沾染。"
+    },
+    {
+      "id": "u2:phr:5",
+      "u": 2,
+      "cn": "胆囊感染",
+      "en": "gall bladder infection",
+      "etym": "gall（胆汁，与 yellow 同源，见第1单元！）+ bladder（囊，古英语 blǣdre“气泡”，与 blow 吹气同源）→ 装胆汁的囊袋。"
+    },
+    {
+      "id": "u2:phr:6",
+      "u": 2,
+      "cn": "潜在疾病",
+      "en": "underlying ailments",
+      "etym": "underlying = under-（在底下）+ lying（躺着）→ 潜藏在下面的；ailment = ail（古英语 eglan“困扰、生病”）+ -ment（名词后缀）。"
+    },
+    {
+      "id": "u2:phr:7",
+      "u": 2,
+      "cn": "死亡率",
+      "en": "mortality rate",
+      "etym": "mort-（拉丁 mors/mortis“死亡”，同根 mortuary 停尸房、postmortem 尸检、immortal 不朽）+ -al + -ity；rate ← 拉丁 rata“按比例计算”。"
+    },
+    {
+      "id": "u2:phr:8",
+      "u": 2,
+      "cn": "普内科",
+      "en": "General Internal Medicine",
+      "etym": "internal = intern-（拉丁 internus“里面的”，同源 intus）+ -al → 身体内部器官的学科；medicine ← 拉丁 medicus“医生”（源自 PIE *med-“衡量/照料”）。"
+    },
+    {
+      "id": "u2:phr:9",
+      "u": 2,
+      "cn": "生理改变",
+      "en": "physiological change",
+      "etym": "physio-（希腊 physis“自然、机能”）+ -logy（学科）+ -ical → 身体正常机能的改变（对比 pathology 病理学）。"
+    },
+    {
+      "id": "u2:phr:10",
+      "u": 2,
+      "cn": "临床技能",
+      "en": "clinical skills",
+      "etym": "clinic ← 希腊 klinē“床、倾斜”（同源 decline、lean）→ 床边诊治即“临床”；skill ← 古诺尔斯语 skil“辨别、区分”（原指分辨事理的本领）。"
+    },
+    {
+      "id": "u3:phr:1",
+      "u": 3,
+      "cn": "挽救生命的治疗",
+      "en": "life-saving treatment",
+      "etym": "复合形容词 life-saving = life（生命）+ save（挽救，← 拉丁 salvus“完好、安全”）+ -ing；treatment = treat + -ment。"
+    },
+    {
+      "id": "u3:phr:2",
+      "u": 3,
+      "cn": "终末期器官衰竭",
+      "en": "end-stage organ failure",
+      "etym": "organ ← 希腊 organon“工具、器具”（与 energy/synergy 同根 erg-“做功”！）；failure = fail（← 拉丁 fallere“欺骗、落空”）+ -ure。"
+    },
+    {
+      "id": "u3:phr:3",
+      "u": 3,
+      "cn": "免疫抑制剂药物疗法",
+      "en": "immunosuppressant drug regimen",
+      "etym": "immuno-（免疫，im- 不 + mun 义务→豁免）+ suppress（向下压，见本单元）+ -ant（药剂）；regimen ← 拉丁 regere“引导、规则”（与 regulate 同源）→ 规范疗程。"
+    },
+    {
+      "id": "u3:phr:4",
+      "u": 3,
+      "cn": "危及生命的感染",
+      "en": "life-threatening infection",
+      "etym": "threaten = threat（古英语 þrēat“挤压、人群压力”）+ -en（动词后缀）；infection = in-（入）+ fect（染/做）+ -ion。"
+    },
+    {
+      "id": "u3:phr:5",
+      "u": 3,
+      "cn": "缺血性损伤",
+      "en": "ischemic injury",
+      "etym": "ischemia = isch-（希腊 ischein“阻滞、抑制”）+ -em（希腊 haima“血”）+ -ia（病症）→ 血流受阻即“缺血”；injury = in-（不）+ jur（拉丁 jus“公正、法权”）→ 不公侵害→损伤。"
+    },
+    {
+      "id": "u3:phr:6",
+      "u": 3,
+      "cn": "器官功能障碍",
+      "en": "organ dysfunction",
+      "etym": "dysfunction = dys-（希腊“不良、困难、失常”）+ function（拉丁 fungi“执行、履行”）→ 功能失常。同前缀：dyspnea（呼吸困难）、dystrophy（营养不良）。"
+    },
+    {
+      "id": "u3:phr:7",
+      "u": 3,
+      "cn": "乳酸代谢",
+      "en": "lactate metabolism",
+      "mark": true,
+      "etym": "lact-（拉丁 lac/lactis“乳、奶”，同根 lactose 乳糖）+ -ate（化学盐/酯后缀）；metabolism = meta-（变化）+ bol（希腊 ballein“投掷/转换”）+ -ism → 体内物质转化。"
+    },
+    {
+      "id": "u3:phr:8",
+      "u": 3,
+      "cn": "供体特异性耐受",
+      "en": "donor-specific tolerance",
+      "etym": "donor（donate 捐赠者）；specific（见第4单元）；tolerance = toler（拉丁 tolerare“忍受、扛起”）+ -ance → 免疫系统“容忍”外来供体而不排斥。"
+    },
+    {
+      "id": "u3:phr:9",
+      "u": 3,
+      "cn": "骨髓捐赠",
+      "en": "bone marrow donation",
+      "etym": "marrow ← 古英语 mearg（原始日耳曼语 *mazgaz“骨髓、核心髓质”）；donation = donate（第1单元）+ -ion。"
+    },
+    {
+      "id": "u3:phr:10",
+      "u": 3,
+      "cn": "免疫耐受",
+      "en": "immune tolerance",
+      "etym": "immune = im-（不）+ mune（拉丁 munus“负担、义务”，同根第4单元 remuneration 薪酬！）→ 免除义务/患病风险 → 免疫；tolerance（见上）。"
+    },
+    {
+      "id": "u4:phr:1",
+      "u": 4,
+      "cn": "初级保健护理",
+      "en": "primary health care",
+      "etym": "prim-（拉丁 primus“第一、首要的”，同根 primitive、prime）+ -ary；health（与 heal 治愈、whole 完整同源）。"
+    },
+    {
+      "id": "u4:phr:2",
+      "u": 4,
+      "cn": "随访",
+      "en": "follow-up",
+      "etym": "follow（古英语 folgian“跟随”）+ up（持续跟进到底）→ 治疗后的持续追踪观察。"
+    },
+    {
+      "id": "u4:phr:3",
+      "u": 4,
+      "cn": "创伤后应激障碍",
+      "en": "post-traumatic stress disorder",
+      "etym": "post-（后）+ trauma（希腊“伤口、创伤”）+ -tic；stress（源自 distress“拉紧/压迫”）；dis-（失调）+ order（秩序）→ 障碍（简称 PTSD）。"
+    },
+    {
+      "id": "u4:phr:4",
+      "u": 4,
+      "cn": "抗生素耐药性",
+      "en": "antimicrobial resistance",
+      "etym": "anti-（抗）+ micro-（微小）+ bi-（生命，希腊 bios）+ -al → 抗微生物药；re-（反）+ sist（拉丁 sistere“站立”）+ -ance → 顶住不倒即“耐药”。"
+    },
+    {
+      "id": "u4:phr:5",
+      "u": 4,
+      "cn": "化学预防法",
+      "en": "chemoprophylaxis",
+      "etym": "chemo-（化学，源于炼金术 alchemy）+ prophylaxis（pro- 前 + phylax 守卫，见本单元 6）→ 用药物提前防备。"
+    },
+    {
+      "id": "u4:phr:6",
+      "u": 4,
+      "cn": "疑似病例",
+      "en": "suspected cases",
+      "etym": "suspect = su-（sub- 下面）+ spect（看）→ 在暗地里斜眼打量怀疑；case ← 拉丁 casus“落下、发生的事情”（同根 cadaver）。"
+    },
+    {
+      "id": "u4:phr:7",
+      "u": 4,
+      "cn": "产前、产中和产后护理",
+      "en": "antenatal, intrapartum and postnatal care",
+      "etym": "前缀时空轴串联：ante-（产前）→ intra-（分娩中）→ post-（产后）；nat“出生”，part“分娩”。"
+    },
+    {
+      "id": "u4:phr:8",
+      "u": 4,
+      "cn": "姑息疗法",
+      "en": "palliative care",
+      "etym": "palliative（拉丁 pallium“斗篷”→ 遮护缓冲痛苦，见本单元 10）。"
+    },
+    {
+      "id": "u4:phr:9",
+      "u": 4,
+      "cn": "危及生命的病情",
+      "en": "life-threatening condition",
+      "etym": "condition = con-（一起）+ dit（拉丁 dicere“说”，同根 predict）+ -ion → 约定说好的状态 → 状况、病情。"
+    },
+    {
+      "id": "u4:phr:10",
+      "u": 4,
+      "cn": "提倡洗手",
+      "en": "promotion of handwashing",
+      "etym": "promote = pro-（向前）+ mot（拉丁 movere“移动”，同根 emotion、motility）→ 往前推动 → 提倡、促进。"
+    },
+    {
+      "id": "u6:phr:1",
+      "u": 6,
+      "cn": "活动受限",
+      "en": "activity limitations",
+      "etym": "activity = act（拉丁 agere“做”）+ -ivity；limitation = limit（拉丁 limes“界线”）+ -ation。"
+    },
+    {
+      "id": "u6:phr:2",
+      "u": 6,
+      "cn": "截肢",
+      "en": "amputation",
+      "etym": "amput-（am-“周围”+ putare“修剪、削”，源自修剪树枝！）+ -ation → 把肢体切除（同根 compute、reputation）。"
+    },
+    {
+      "id": "u6:phr:3",
+      "u": 6,
+      "cn": "物理治疗",
+      "en": "physical therapy",
+      "etym": "physical = phys-（自然/身体）+ -ical；therapy ← 希腊 therapeia“照料、伺候、治疗”（原指细心照料）。"
+    },
+    {
+      "id": "u6:phr:4",
+      "u": 6,
+      "cn": "评定",
+      "en": "evaluation",
+      "etym": "e-（ex-“出”）+ valu（拉丁 valere“有价值”，同第4单元 available）+ -ation → 把价值/水平衡量出来。"
+    },
+    {
+      "id": "u6:phr:5",
+      "u": 6,
+      "cn": "医学康复",
+      "en": "rehabilitation",
+      "etym": "re-（再）+ habilit（有能力，同源 able，见第4单元 17）+ -ation → 恢复日常能力。"
+    },
+    {
+      "id": "u6:phr:6",
+      "u": 6,
+      "cn": "假肢",
+      "en": "prosthesis",
+      "etym": "pros-（附加）+ thes（放置）+ -is → 额外装上的替代肢体（见本单元 10）。"
+    },
+    {
+      "id": "u6:phr:7",
+      "u": 6,
+      "cn": "物理治疗师",
+      "en": "physiotherapists",
+      "etym": "physio-（身体/自然机能）+ therap（治疗）+ -ist（专业人员）+ -s（复数）。"
+    },
+    {
+      "id": "u6:phr:8",
+      "u": 6,
+      "cn": "屈曲运动",
+      "en": "flexion movement",
+      "etym": "flex（弯曲，见本单元 3）+ -ion；move ← 拉丁 movere“移动”（同源 promote、motor 运动神经）。"
+    },
+    {
+      "id": "u6:phr:9",
+      "u": 6,
+      "cn": "脑外伤",
+      "en": "brain injury",
+      "etym": "brain（古英语 brægen，原始日耳曼语指颅内物）；injury = in-（不）+ jur（公正/法权）→ 侵害损伤（见第3单元）。"
+    },
+    {
+      "id": "u6:phr:10",
+      "u": 6,
+      "cn": "动态平衡",
+      "en": "dynamic equilibrium",
+      "etym": "dynam-（希腊 dynamis“力量、动能”，同根 thermodynamics）+ -ic；equilibrium（equi- 等 + libr 天平，见本单元 2）。"
+    },
+    {
+      "id": "u7:phr:1",
+      "u": 7,
+      "cn": "流行病学家",
+      "en": "epidemiologist",
+      "etym": "epi-（希腊“在…之上、降临到”）+ dem（demos“民众、人群”，同根 democracy）+ -io- + log（研究）+ -ist → 研究人群中疾病流行的专家。"
+    },
+    {
+      "id": "u7:phr:2",
+      "u": 7,
+      "cn": "接种疫苗",
+      "en": "vaccinate",
+      "etym": "vacca（拉丁“母牛”，见本单元 5）+ -ine + -ate。"
+    },
+    {
+      "id": "u7:phr:3",
+      "u": 7,
+      "cn": "饮水系统",
+      "en": "water system",
+      "etym": "water（古英语 wæter，对照希腊 hydr-“水”，如 dehydration 脱水）；system（sy- 一起 + stem 站立）。"
+    },
+    {
+      "id": "u7:phr:4",
+      "u": 7,
+      "cn": "系统性疾病、全身性疾病",
+      "en": "systemic disease",
+      "etym": "system + -ic（指累及整个身体系统而非单一局部；注意区分本单元 1 systematic“有条理的”）；disease = dis-（失去）+ ease（舒适安宁）！"
+    },
+    {
+      "id": "u7:phr:5",
+      "u": 7,
+      "cn": "老年病学",
+      "en": "gerontology",
+      "etym": "geront-（希腊 geron“老人”，同第4单元 geriatric）+ -o- + logy（学科）→ 衰老与老年学。"
+    },
+    {
+      "id": "u7:phr:6",
+      "u": 7,
+      "cn": "变形、转型",
+      "en": "morph into",
+      "etym": "morph（希腊 morphe“形态”，见本单元 4）+ into → 转变为另一形态。"
+    },
+    {
+      "id": "u7:phr:7",
+      "u": 7,
+      "cn": "基本原则",
+      "en": "basic principles",
+      "etym": "base（基础 ← 希腊 basis“脚步/底座”）；principle ← 拉丁 principium（prim- 第一 + cip 拿 → 排第一位的根本准则；勿与 principal“主要的/校长”混淆）。"
+    },
+    {
+      "id": "u7:phr:8",
+      "u": 7,
+      "cn": "生理和精神功能",
+      "en": "physical and mental functions",
+      "etym": "mental = ment（拉丁 mens/mentis“心智”，同根 dementia 痴呆：de- 失去 + ment 心智！）+ -al。"
+    },
+    {
+      "id": "u7:phr:9",
+      "u": 7,
+      "cn": "心智能力",
+      "en": "mental faculty",
+      "etym": "faculty ← 拉丁 facultas（facere“做”→ 做事的能力、官能；引申大学“院系/师资”）。"
+    },
+    {
+      "id": "u7:phr:10",
+      "u": 7,
+      "cn": "阿尔茨海默病",
+      "en": "Alzheimer's disease",
+      "etym": "专有名词（eponym）：纪念 1906 年首次描述该病病理特征的德国精神病学与神经病理学家 Alois Alzheimer。"
+    }
+  ],
+  "morph": [
+    {
+      "id": "color",
+      "title": "颜色前缀",
+      "rows": [
+        [
+          "Prefix 前缀",
+          "Meaning 含义",
+          "Examples 例词（中文）"
+        ],
+        [
+          "chrom/o",
+          "color 颜色",
+          "chromosome 染色体；chromoprotein 色蛋白；chromophobia 恐色症"
+        ],
+        [
+          "leuk/o",
+          "white 白色",
+          "leukocytosis 白细胞增多；leukemia 白血病；leukoderma 白斑病"
+        ],
+        [
+          "alb / albi / albu",
+          "white 白色",
+          "albumin 白蛋白；albuminuria 蛋白尿"
+        ],
+        [
+          "erythr-",
+          "red 红色",
+          "erythrocyte 红细胞；erythrocytosis 红细胞增多；erythrophobia 红色恐惧"
+        ],
+        [
+          "eosin",
+          "red 嗜酸（红）",
+          "eosinophil 嗜酸性粒细胞；eosinophilia 嗜酸粒细胞增多"
+        ],
+        [
+          "melan/o",
+          "black 黑色",
+          "melanocyte 黑素细胞；melanin 黑色素；melanoma 黑素瘤"
+        ],
+        [
+          "xanth/o",
+          "yellow 黄色",
+          "xanthopsia 黄视症；xanthoderma 黄皮症；xanthoma 黄色瘤"
+        ],
+        [
+          "cyan/o",
+          "blue 蓝色",
+          "cyanosis 发绀；cyanopsia 蓝视症；cyanide 氰化物"
+        ],
+        [
+          "chlor/o",
+          "green 绿色",
+          "chloramphenicol 氯霉素；chlorophyll 叶绿素；chlorine 氯"
+        ],
+        [
+          "sepia-",
+          "brown 棕色",
+          "sepia 乌贼墨色；sepiapterin 墨蝶呤"
+        ]
+      ],
+      "notes": [
+        "Basic medical science refers to those fundamental medical sciences that form basis for clinical practice. There are many useful prefixes for color in basic medicine.",
+        "基础医学指构成临床实践基础的那些基础医学学科。基础医学中有许多表示颜色的有用前缀。"
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "title": "诊断相关词根",
+      "rows": [
+        [
+          "Root 词根",
+          "Meaning 含义",
+          "Examples 例词（中文）"
+        ],
+        [
+          "-spect-",
+          "look 看",
+          "inspection 视诊；speculum 窥器"
+        ],
+        [
+          "palpare- (palp/o)",
+          "touch 触摸",
+          "palpation 触诊；palpable 可触及的"
+        ],
+        [
+          "-cuss-",
+          "shake 震动",
+          "percussion 叩诊；percussor 叩诊器"
+        ],
+        [
+          "auscult(o)-",
+          "listen 听",
+          "auscultation 听诊；auscultatory percussion 听诊叩诊"
+        ],
+        [
+          "stethos-",
+          "thoracic cavity 胸腔",
+          "stethoscope 听诊器；stethalgia 胸痛"
+        ],
+        [
+          "sphygmo-",
+          "pulse 脉搏",
+          "sphygmomanometer 血压计；sphygmogram 脉搏图"
+        ],
+        [
+          "therm/o",
+          "heat 热",
+          "thermometer 体温计；thermotherapy 热疗；thermography 热成像"
+        ],
+        [
+          "electro-",
+          "electronic 电子的",
+          "electrocardiogram 心电图；electroencephalogram 脑电图；electromyography 肌电图"
+        ],
+        [
+          "angio-",
+          "blood vessels 血管",
+          "angiography 血管造影；angioplasty 血管成形术；angioma 血管瘤"
+        ],
+        [
+          "echo-",
+          "echo 回声",
+          "echocardiogram 超声心动图；echocardiography 超声心动图检查"
+        ]
+      ],
+      "notes": [
+        "Diagnosis is the art or act of identifying a disease from its signs and symptoms or the decision reached by diagnosis. There are many useful roots for diagnosis.",
+        "诊断（diagnosis）是根据体征与症状识别疾病的技艺或行为，或经诊断得出的结论。诊断相关有许多有用词根。"
+      ]
+    },
+    {
+      "id": "surgery",
+      "title": "外科手术后缀",
+      "rows": [
+        [
+          "Suffix 后缀",
+          "Meaning 含义",
+          "Examples 例词（中文）"
+        ],
+        [
+          "-centesis",
+          "puncture, tap 穿刺术",
+          "thoracentesis 胸腔穿刺；paracentesis 腹腔穿刺；arthrocentesis 关节穿刺"
+        ],
+        [
+          "-desis",
+          "binding, fusion 固定（粘合）术",
+          "pleurodesis 胸膜固定；tenodesis 腱固定；arthrodesis 关节固定"
+        ],
+        [
+          "-ectomy",
+          "excision, surgical removal 切除术",
+          "tonsillectomy 扁桃体切除；cholecystectomy 胆囊切除；hysterectomy 子宫切除"
+        ],
+        [
+          "-pexy",
+          "surgical fixation 固定术",
+          "gastropexy 胃固定；nephropexy 肾固定；hysteropexy 子宫固定"
+        ],
+        [
+          "-plasty",
+          "plastic repair 整形/成形术",
+          "rhinoplasty 鼻成形；mammoplasty 乳房成形；arthroplasty 关节成形"
+        ],
+        [
+          "-rhaphy",
+          "surgical repair, suture 修补/缝合术",
+          "herniorrhaphy 疝修补；myorrhaphy 肌缝合；tenorrhaphy 腱缝合"
+        ],
+        [
+          "-stomy",
+          "surgical creation of an opening 造口术",
+          "tracheostomy 气管造口；urethrostomy 尿道造口；gastrostomy 胃造口"
+        ],
+        [
+          "-tome",
+          "instrument for incision 切割器械",
+          "microtome 切片机；dermatome 取皮刀；craniotome 颅骨刀"
+        ],
+        [
+          "-tomy",
+          "incision, cutting 切开术",
+          "nephrotomy 肾切开；thoracotomy 胸廓切开；craniotomy 开颅术；laparotomy 剖腹术"
+        ],
+        [
+          "-tripsy",
+          "crushing 挫碎术",
+          "lithotripsy 碎石术；cystolithotripsy 膀胱碎石术"
+        ]
+      ]
+    },
+    {
+      "id": "negative",
+      "title": "否定前缀",
+      "rows": [
+        [
+          "Prefix 前缀",
+          "Meaning 含义",
+          "Examples 例词（中文）"
+        ],
+        [
+          "a-, an-",
+          "not, absence 无、缺",
+          "anhydrous 无水的；anemia 贫血；aphasia 失语症；anesthesia 麻醉；asepsis 无菌术"
+        ],
+        [
+          "anti-",
+          "against 抗、反对",
+          "antihistamine 抗组胺药；anticoagulant 抗凝血药；antidepressant 抗抑郁药"
+        ],
+        [
+          "contra-",
+          "opposite 相反、禁忌",
+          "contraindication 禁忌证；contraception 避孕；contralateral 对侧的"
+        ],
+        [
+          "counter-",
+          "opposite to 逆向、对抗",
+          "counterpressure 反压；counterirritant 反刺激剂"
+        ],
+        [
+          "de-",
+          "down, removal 除去",
+          "detoxication 解毒；degeneration 变性；defibrillation 心脏除颤"
+        ],
+        [
+          "dis-/dys-",
+          "removal 分离、失调",
+          "disinfection 消毒；dysfunction 功能失调；dislocation 脱位；dissection 解剖"
+        ],
+        [
+          "in-, im-",
+          "not 无、不（亦表\"向内\"）",
+          "infertility 不孕；immobilization 制动/固定"
+        ],
+        [
+          "mal-",
+          "not, absence 不良、恶",
+          "malnutrition 营养不良；malformation 畸形；malignant 恶性；malabsorption 吸收不良"
+        ],
+        [
+          "mis-",
+          "against 错误",
+          "misdiagnosis 误诊；misalignment 错位；misfunction 功能失常；miscarriage 流产"
+        ],
+        [
+          "non-",
+          "opposite 非、不",
+          "noninvasive 非侵入性；noncommunicable 非传染性；noncompliance 不依从"
+        ]
+      ]
+    },
+    {
+      "id": "direction",
+      "title": "常见方位前缀",
+      "rows": [
+        [
+          "Prefix 前缀",
+          "Meaning 含义",
+          "Examples 例词（中文）"
+        ],
+        [
+          "sinistr/o-",
+          "left 左",
+          "sinistrocardia 左位心"
+        ],
+        [
+          "dextr/o-",
+          "right 右",
+          "dextrocardia 右位心"
+        ],
+        [
+          "inter-",
+          "between 之间",
+          "intercostal 肋间的"
+        ],
+        [
+          "intra-",
+          "inside 内",
+          "intrauterine 子宫内的；intrapartum 分娩期的"
+        ],
+        [
+          "ect/o-",
+          "outside 外",
+          "ectopic 异位的（位于正常位置之外）"
+        ]
+      ]
+    },
+    {
+      "id": "suffix",
+      "title": "高频后缀",
+      "rows": [
+        [
+          "Suffix 后缀",
+          "Meaning 含义",
+          "Examples 例词（中文）"
+        ],
+        [
+          "-cyte",
+          "cell 细胞",
+          "erythrocyte 红细胞；leukocyte 白细胞；melanocyte 黑素细胞"
+        ],
+        [
+          "-osis",
+          "病理状态 / 增多症",
+          "leukocytosis 白细胞增多；cyanosis 发绀"
+        ],
+        [
+          "-emia",
+          "血症",
+          "leukemia 白血病"
+        ],
+        [
+          "-uria",
+          "尿症",
+          "albuminuria 蛋白尿"
+        ],
+        [
+          "-oma",
+          "肿瘤",
+          "melanoma 黑素瘤；angioma 血管瘤；xanthoma 黄色瘤"
+        ],
+        [
+          "-phobia / -philia",
+          "恐惧 / 亲和（增多）",
+          "chromophobia 恐色症；eosinophilia 嗜酸粒细胞增多"
+        ],
+        [
+          "-derma",
+          "皮肤（病）",
+          "leukoderma 白斑病；xanthoderma 黄皮症"
+        ],
+        [
+          "-opsia",
+          "视觉（异常）",
+          "xanthopsia 黄视症；cyanopsia 蓝视症"
+        ],
+        [
+          "-gram / -graphy",
+          "记录图 / 造影（记录术）",
+          "electrocardiogram 心电图；angiography 血管造影"
+        ],
+        [
+          "-algia",
+          "痛",
+          "stethalgia 胸痛"
+        ],
+        [
+          "-scope / -scopy",
+          "镜 / 镜检查",
+          "stethoscope 听诊器；laparoscopy 腹腔镜检查"
+        ]
+      ]
+    },
+    {
+      "id": "imaging",
+      "title": "医学影像方位前缀",
+      "rows": [
+        [
+          "Prefix 前缀",
+          "Meaning 含义",
+          "Example 例词（PPT 原文）"
+        ],
+        [
+          "pre-",
+          "in front of / 在…之前",
+          "precordial 心前区的"
+        ],
+        [
+          "retro-",
+          "behind / 在…之后",
+          "retroperitoneal 腹膜后的"
+        ],
+        [
+          "supra-",
+          "above / 在…之上",
+          "supraventricular 室上性的"
+        ],
+        [
+          "infra-",
+          "below / 在…之下",
+          "Infrapatellar 髌下的"
+        ],
+        [
+          "peri-",
+          "around / 围绕",
+          "pericardium 心包膜"
+        ],
+        [
+          "sinistr/o-",
+          "left / 左",
+          "sinistrocardia 左位心"
+        ],
+        [
+          "dextr/o-",
+          "right / 右",
+          "dextrocardia 右位心"
+        ],
+        [
+          "inter-",
+          "between / 之间",
+          "intercostal 肋间的"
+        ],
+        [
+          "intra-",
+          "inside / 之内",
+          "intrauterine 子宫内的"
+        ],
+        [
+          "ect/o",
+          "outside / 之外",
+          "ectopic 在正常的位置之外"
+        ]
+      ],
+      "source": "P191–192",
+      "notes": [
+        "两页共 10 个前缀；Meaning 列中文为对照译义，Example 列保留 PPT 原文的英汉混排写法。",
+        "记忆线索：pre-/retro- 前后，supra-/infra- 上下，peri- 周围，sinistr/o- 左、dextr/o- 右，inter- 之间、intra- 之内、ect/o- 之外。"
+      ]
+    },
+    {
+      "id": "direction-terms",
+      "title": "方位术语拆解",
+      "rows": [
+        [
+          "Term 术语",
+          "Prefix 前缀",
+          "Meaning 中文释义"
+        ],
+        [
+          "retrobulbar",
+          "retro-",
+          "眼球后的；球后的"
+        ],
+        [
+          "intermeuron",
+          "inter-",
+          "中间神经元"
+        ],
+        [
+          "sinistrophobia",
+          "sinistr/o-",
+          "左侧恐惧症、恐左症"
+        ],
+        [
+          "preocular",
+          "pre-",
+          "眼前的（解剖学或昆虫学）"
+        ],
+        [
+          "intramuscular",
+          "intra-",
+          "肌肉内的、肌内的"
+        ],
+        [
+          "ectocervix",
+          "ect/o-",
+          "外宫颈、子宫颈外"
+        ],
+        [
+          "periorbital",
+          "peri-",
+          "眶周的"
+        ],
+        [
+          "dextrocerebral",
+          "dextr/o",
+          "右脑的"
+        ],
+        [
+          "infracostal",
+          "infra-",
+          "肋下的"
+        ],
+        [
+          "suprarenal",
+          "supra-",
+          "肾上腺的"
+        ]
+      ],
+      "source": "P192",
+      "notes": [
+        "原页第 2 行印作 intermeuron，规范拼写为 interneuron（中间神经元），此处按 PPT 原样保留。",
+        " ect/o- 在练习页写作 ect/o-，与前一页的 ect/o 为同一前缀。"
+      ]
+    },
+    {
+      "id": "treatment",
+      "title": "治疗类词素",
+      "rows": [
+        [
+          "Element 词素",
+          "Meaning 含义",
+          "Example 例词（PPT 原文）"
+        ],
+        [
+          "palliat-",
+          "reduce the violence of a disease / 缓解（减轻病势）",
+          "Palliative 姑息的，palliation 减轻；缓和"
+        ],
+        [
+          "ortho-",
+          "straight / 正的，直的",
+          "orthopedics 骨科，orthodontics 口腔正畸术"
+        ],
+        [
+          "-cid-",
+          "cutting out / 切割，分离",
+          "incision 切口；切开；割口，circumcision 包皮环割术，excision 切除"
+        ],
+        [
+          "-fuse-",
+          "flow / 流",
+          "infusion 注入，transfusion 输血，diffuse 扩散，弥漫，渗透"
+        ],
+        [
+          "-lysis",
+          "dissolution / 溶解",
+          "hydrolysis 水解，hemolysis 溶血，osteolysis 骨溶解"
+        ],
+        [
+          "-centesis",
+          "pierce / 穿过，穿刺",
+          "paracentesis，amniocentesis 羊膜穿刺术"
+        ],
+        [
+          "-clysis",
+          "the introduction of fluid into the body / 灌洗",
+          "coloclysis 结肠灌洗，enteroclysis 灌肠、小肠造影，hypodermoclysis 皮下输液、皮下灌注术"
+        ],
+        [
+          "-therapy",
+          "treatment / 治疗",
+          "chemotherapy，physiotherapy，hydrotherapy"
+        ],
+        [
+          "-practic/praxis",
+          "practice / 实践",
+          "Chiropractic 脊椎矫正，dyspraxia 动作协调障碍"
+        ],
+        [
+          "-pathy",
+          "treatment / illness / 疾病、痛苦、治疗",
+          "homeopathy 顺势疗法，osteopathy 整骨疗法，neuropathy 神经病变、神经病"
+        ]
+      ],
+      "source": "P234–235",
+      "notes": [
+        "-pathy 在原页释义为 treatment/illness，兼有「治疗」与「疾病」两义：homeopathy 顺势疗法、osteopathy 整骨疗法取「治疗」义；neuropathy 神经病变取「疾病」义。",
+        "-lysis（溶解）同时出现在治疗词素表与术语复习中：hydrolysis 水解、hemolysis 溶血、lipolysis 脂解作用、osteolysis 骨溶解。"
+      ]
+    },
+    {
+      "id": "disease",
+      "title": "疾病类词根",
+      "rows": [
+        [
+          "Element 词根",
+          "Meaning 含义",
+          "Example 例词（PPT 原文）"
+        ],
+        [
+          "alg/o, algi/o, algesi/o",
+          "pain / 疼痛",
+          "algesia 痛觉，hypoalgesia 痛觉减退，hyperalgesia 对疼痛更敏感"
+        ],
+        [
+          "carcin/o",
+          "cancer, carcinoma / 癌",
+          "carcinogen 致癌物质，carcinogenesis 致癌作用，carcinoembryonic 癌胚的"
+        ],
+        [
+          "cyst/o-",
+          "filled sac or pouch, cyst, bladder / 囊",
+          "cystic，cystopexy 膀胱固定术，cystoscopy 膀胱镜检查，cystitis 膀胱炎"
+        ],
+        [
+          "lith-",
+          "calculus, stone / 结石",
+          "lithiasis 结石病，lithotripsy 碎石术，lithotomy 切开取石术"
+        ],
+        [
+          "onc/o-",
+          "tumor / 肿瘤",
+          "oncogenic 致癌的，oncology，oncogene 致癌基因，oncologist，oncopheresis 肿瘤分离术"
+        ],
+        [
+          "path/o-",
+          "disease / 疾病",
+          "pathogen 病原体，pathogenesis 发病机制"
+        ],
+        [
+          "py/o-",
+          "pus / 脓",
+          "pyemia 脓血症，pyoderma 脓皮病，pyometra 子宫积脓，pyocyst 脓囊肿"
+        ],
+        [
+          "pyr/o, pyret/o",
+          "fever / 发热",
+          "pyrexia 发热，antipyretic 退烧药，pyretogenous 致热的"
+        ],
+        [
+          "scler/o",
+          "hard / 硬化",
+          "sclerosis 硬化，scleroderma 硬皮病，scleroprotein 硬蛋白"
+        ],
+        [
+          "tox/o, toxic/o",
+          "poison / 毒药",
+          "endotoxin 内毒素，toxicology 毒理学，toxicity 毒性，toxemia 毒血症"
+        ]
+      ],
+      "source": "Section III",
+      "notes": [
+        "首行原页印作 algro, algi/o, algesi/o，规范词根为 alg/o, algi/o, algesi/o（痛）。",
+        "需注意形近词根：pyr/o, pyret/o（发热）与 py/o-（脓）不同；carcin/o（癌）与 onc/o-（肿瘤）近义。"
+      ]
+    },
+    {
+      "id": "u7-terms",
+      "title": "U7 构词术语拆分",
+      "source": "第七单元 · 构词术语（10 条）",
+      "rows": [
+        [
+          "术语 / 音标",
+          "释义",
+          "构词拆分",
+          "构词法 / 词源记忆逻辑"
+        ],
+        [
+          "osteoclasis  /ˌɒstiˈɒkləsɪs/",
+          "n. 骨碎裂（治疗性折骨）",
+          "osteo- 骨 + -clasis 折断",
+          "【希腊词根】osteon“骨”（同根 osteoporosis 骨质疏松）+ klasis“打碎、折断”（同根 osteoclast 破骨细胞，对比 osteoblast 成骨细胞）。"
+        ],
+        [
+          "melanoma  /ˌmeləˈnəʊmə/",
+          "n. 黑色素瘤",
+          "melan- 黑 + -oma 肿瘤",
+          "【希腊词根】melas“黑”（呼应第1单元颜色词 black 对照）+ -oma（肿瘤后缀，医学里常指良性瘤，少数如 melanoma/lymphoma 为恶性）。"
+        ],
+        [
+          "thoracoschisis  /ˌθɔːrəˈkɒskɪsɪs/",
+          "n. 胸裂",
+          "thorac- 胸 + -schisis 裂",
+          "【希腊词根】thorax“胸腔”+ skhizein“劈开、裂开”（同根 schizophrenia 精神分裂症：phren 心智 + schizo 分裂！）。"
+        ],
+        [
+          "blastoma  /blæˈstəʊmə/",
+          "n. 胚细胞瘤",
+          "blast- 胚细胞 + -oma 肿瘤",
+          "【希腊词根】blastos“嫩芽、胚胎、未成熟细胞”（同根 osteoblast 成骨细胞、fibroblast 成纤维细胞）+ -oma（肿瘤）。"
+        ],
+        [
+          "adipocele  /ˈædɪpəʊsiːl/",
+          "n. 脂肪疝",
+          "adipo- 脂肪 + -cele 疝",
+          "【拉丁-希腊】拉丁 adeps/adipis“脂肪”（同根 adipose tissue 脂肪组织）+ 希腊 kēlē“膨出、疝、囊肿”（同根 hydrocele 鞘膜积液）。"
+        ],
+        [
+          "myalgia  /maɪˈældʒə/",
+          "n. 肌痛",
+          "myo- 肌 + -algia 疼痛",
+          "【希腊词根】mys“肌肉”（原义“老鼠”！因屈肘时肱二头肌鼓起滑动像皮下小老鼠，同源 muscle 拉丁 musculus“小老鼠”！）+ algos“痛”（呼应第3单元 analgesia）。"
+        ],
+        [
+          "myopathy  /maɪˈɒpəθi/",
+          "n. 肌病",
+          "myo- 肌 + -pathy 病变",
+          "【希腊词根】myo-（肌）+ pathos“痛苦、疾病”（同根 pathology 病理学、neuropathy 神经病变、sympathy 同情）。"
+        ],
+        [
+          "myorrhexis  /ˌmaɪəˈreksɪs/",
+          "n. 肌破裂",
+          "myo- 肌 + -rrhexis 破裂",
+          "【希腊词根】myo-（肌）+ rhēxis“破裂、撕开”（元音后希腊 r 双写为 rr，同根 hemorrhage 出血：hemo- 血 + -rrhage 涌裂！）。"
+        ],
+        [
+          "myosclerosis  /ˌmaɪəʊskləˈrəʊsɪs/",
+          "n. 肌硬化",
+          "myo- 肌 + -sclerosis 硬化",
+          "【希腊词根】myo-（肌）+ sklēros“坚硬”（呼应第1单元 arteriosclerosis 动脉硬化）+ -osis（病变状态）。"
+        ],
+        [
+          "myoma  /maɪˈəʊmə/",
+          "n. 肌瘤",
+          "myo- 肌 + -oma 肿瘤",
+          "【希腊词根】myo-（肌）+ -oma（肿瘤）；如子宫肌瘤常称 leiomyoma（leio- 平滑 + myo- 肌 + -oma）。"
+        ]
+      ]
+    },
+    {
+      "id": "root-network",
+      "title": "高频医用词根词缀串联速查",
+      "source": "附录 · 高频医用词根词缀串联速查表（9 组语义网络）",
+      "notes": [
+        "把散落在各单元里的同源词串成一张网，复习时按“词根家族”横向对比，记忆效率翻倍。"
+      ],
+      "rows": [
+        [
+          "语义网络",
+          "核心词根 / 词缀",
+          "本册串联词汇示例"
+        ],
+        [
+          "切 / 分",
+          "sect / cis / tom / cern",
+          "dissection（剖析），incision（切口），anatomy（解剖），incisor（切牙），discern（辨明），secretion（分泌）"
+        ],
+        [
+          "拉 / 握 / 留",
+          "tract / tain / tin / pend",
+          "intractable（顽固），trace（追溯），maintain（维持），retain（保留），pertinent（相关），impending（即将发生）"
+        ],
+        [
+          "扔 / 刺 / 站",
+          "ject / punct(acu) / st(ab,it)",
+          "trajectory（轨迹），rejection（排斥），poignant（心酸），acupoint（穴位），stabilize（稳定），constitute（构成）"
+        ],
+        [
+          "压 / 拉 / 弯",
+          "press / tens(tend) / flex",
+          "suppress（抑制），express（表达），intensify（加强），hypertension（高血压），flexion（屈曲）"
+        ],
+        [
+          "满 / 绑 / 给",
+          "ple(pl) / lig(str) / don(mun)",
+          "complementary（互补），implement（落实），rely/liable（依赖/易于），constraint（限制），donate（捐赠），immune/remuneration（免疫/薪酬）"
+        ],
+        [
+          "医学时空前缀",
+          "ante- / intra- / post- / peri-",
+          "antenatal（产前），intrapartum（分娩中），intravenous（静脉内），postnatal（产后），perinatal（围产期）"
+        ],
+        [
+          "希腊核心病根",
+          "alg / path / oma / lysis / scler",
+          "analgesia（镇痛），myalgia（肌痛），myopathy（肌病），melanoma/myoma（黑素瘤/肌瘤），dialysis/myolysis（透析/肌崩解），arteriosclerosis/myosclerosis（硬化）"
+        ],
+        [
+          "颜色拉/希对照",
+          "red/erythr · white/leuk · black/melan · yellow/xanth",
+          "red blood cells（红细胞），white blood cells（白细胞），melanoma（黑素瘤），gall（胆汁，与 yellow 同源）"
+        ],
+        [
+          "极易混辨析",
+          "systematic vs systemic / elicit vs illicit / ante- vs anti-",
+          "systematic（有条理的）vs systemic（全身性的）；elicit（引出）vs illicit（非法的）；ante-（在前）vs anti-（对抗）；complementary（互补）vs complimentary（免费/赞美）"
+        ]
+      ]
+    }
+  ]
+}

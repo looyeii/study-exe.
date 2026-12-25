@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>大二上B班 · 医学英语</title>
+  <link rel="stylesheet" href="/physiology/themes.css">
+  <link rel="stylesheet" href="/physiology/android.css">
+  <link rel="stylesheet" href="/desktop/desktop.css">
+  <link rel="stylesheet" href="/medenglish/english.css">
+  <script src="/preferences.js"></script>
+  <script defer src="/desktop/desktop-ui.js"></script>
+  <script defer src="/medenglish/english.js"></script>
+  <link rel="stylesheet" href="/sync.css">
+  <script src="/progress.js"></script><script defer src="/sync.js?v=3.1.9"></script>
+</head>
+<body class="desk-shell d-ap english-review">
+  <main class="desk-main">
+    <div class="d-page">
+      <header class="english-heading">
+        <div><p class="d-eyebrow">医学英语 · 复习清单</p><h1>大二上B班</h1></div>
+        <a class="d-btn d-btn-outline" href="/medenglish/checklist.html">返回班级</a>
+      </header>
+      <nav class="english-tabs" aria-label="复习内容">
+        <button type="button" id="word-tab" data-tab="words" aria-pressed="true">单词词汇 <span id="word-total">133</span></button>
+        <button type="button" id="synonym-tab" data-tab="synonyms" aria-pressed="false">词义替换 <span id="synonym-total">110</span></button>
+        <button type="button" id="phrase-tab" data-tab="phrases" aria-pressed="false">中英互译 <span id="phrase-total">60</span></button>
+        <button type="button" id="morph-tab" data-tab="morph" aria-pressed="false">构词法 <span id="morph-total">12 张表</span></button>
+      </nav>
+      <p id="load-status" role="status">正在载入复习资料…</p>
+
+      <section id="words-panel" class="english-workspace" hidden aria-label="单词词汇">
+        <aside class="english-directory d-card" aria-label="单元目录">
+          <div class="english-directory-head">
+            <div class="english-section-label">单元目录</div>
+            <p id="word-summary" class="english-caption">6 个单元 · 133 个词汇</p>
+          </div>
+          <nav id="word-units" class="english-directory-list" aria-label="选择单元"></nav>
+        </aside>
+        <div class="english-column">
+          <section class="d-card english-content" aria-label="词汇清单">
+            <div class="english-content-head">
+              <div><h2 id="word-title">U1</h2><p id="word-count" role="status"></p></div>
+              <button type="button" class="d-btn d-btn-outline" id="word-hide" aria-pressed="false">遮住释义</button>
+            </div>
+            <div id="word-filters" class="english-filter-bar" aria-label="词汇分组筛选"></div>
+            <div class="english-controls">
+              <input id="word-search" type="search" placeholder="搜索单词、音标、释义、搭配或构词词根…" aria-label="搜索单词" autocomplete="off">
+            </div>
+            <div id="word-list" class="english-word-groups"></div>
+            <div class="english-footer-nav">
+              <button type="button" class="d-btn d-btn-outline" id="word-prev">← 上一单元</button>
+              <button type="button" class="d-btn d-btn-outline" id="word-next">下一单元 →</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="synonyms-panel" class="english-workspace" hidden aria-label="词义替换">
+        <aside class="english-directory d-card" aria-label="单元目录">
+          <div class="english-directory-head">
+            <div class="english-section-label">单元目录</div>
+            <p id="synonym-summary" class="english-caption">6 个单元 · 110 组替换</p>
+          </div>
+          <nav id="synonym-units" class="english-directory-list" aria-label="选择单元"></nav>
+        </aside>
+        <div class="english-column">
+          <section class="d-card english-content" aria-label="词义替换表">
+            <div class="english-content-head">
+              <div><h2 id="synonym-title">U1</h2><p id="synonym-count" role="status"></p></div>
+              <button type="button" class="d-btn d-btn-outline" id="synonym-hide" aria-pressed="false">遮住替换答案</button>
+            </div>
+            <div class="english-controls">
+              <input id="synonym-search" type="search" placeholder="搜索原句表达、同义替换、说明或构词词根…" aria-label="搜索词义替换" autocomplete="off">
+            </div>
+            <div id="synonym-list" class="english-word-groups"></div>
+            <div class="english-footer-nav">
+              <button type="button" class="d-btn d-btn-outline" id="synonym-prev">← 上一单元</button>
+              <button type="button" class="d-btn d-btn-outline" id="synonym-next">下一单元 →</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="phrases-panel" class="english-workspace" hidden aria-label="中英互译">
+        <aside class="english-directory d-card" aria-label="单元目录">
+          <div class="english-directory-head">
+            <div class="english-section-label">单元目录</div>
+            <p id="phrase-summary" class="english-caption">6 个单元 · 60 组短语</p>
+          </div>
+          <nav id="phrase-units" class="english-directory-list" aria-label="选择单元"></nav>
+        </aside>
+        <div class="english-column">
+          <section class="d-card english-content" aria-label="中英互译短语表">
+            <div class="english-content-head">
+              <div><h2 id="phrase-title">U1</h2><p id="phrase-count" role="status"></p></div>
+              <div class="english-head-actions">
+                <button type="button" class="d-btn d-btn-outline" id="phrase-hide-en" aria-pressed="false">遮住英文</button>
+                <button type="button" class="d-btn d-btn-outline" id="phrase-hide-cn" aria-pressed="false">遮住中文</button>
+              </div>
+            </div>
+            <div class="english-controls">
+              <input id="phrase-search" type="search" placeholder="搜索中文、英文短语或构词词根…" aria-label="搜索中英互译短语" autocomplete="off">
+            </div>
+            <div id="phrase-list" class="english-word-groups"></div>
+            <div class="english-footer-nav">
+              <button type="button" class="d-btn d-btn-outline" id="phrase-prev">← 上一单元</button>
+              <button type="button" class="d-btn d-btn-outline" id="phrase-next">下一单元 →</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="morph-panel" class="english-workspace" hidden aria-label="构词法">
+        <aside class="english-directory d-card" aria-label="构词法目录">
+          <div class="english-directory-head"><div class="english-section-label">构词法目录</div><p id="morph-summary" class="english-caption"></p></div>
+          <nav id="morph-topics" class="english-directory-list" aria-label="选择构词法主题"></nav>
+        </aside>
+        <div class="english-column">
+          <section class="d-card english-content" aria-label="构词法表格">
+            <div class="english-content-head">
+              <div><h2 id="morph-title">颜色前缀</h2><p id="morph-count" role="status"></p></div>
+              <button type="button" class="d-btn d-btn-outline" id="morph-hide" aria-pressed="false">遮住答案</button>
+            </div>
+            <div class="english-controls">
+              <input id="morph-search" type="search" placeholder="搜索全部构词法：词根、例词或释义…" aria-label="搜索全部构词法" autocomplete="off">
+            </div>
+            <div id="morph-list" class="english-morph-groups"></div>
+            <div class="english-footer-nav">
+              <button type="button" class="d-btn d-btn-outline" id="morph-prev">← 上一主题</button>
+              <button type="button" class="d-btn d-btn-outline" id="morph-next">下一主题 →</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <p class="english-caption english-source-note">收录大二上B班单元词汇汇总（释义/填空/辨析/词义替换/中英互译，全条目融入构词法与词源记忆逻辑）及《医学英语综合教程》构词法与高频医用词根速查表。</p>
+    </div>
+  </main>
+</body>
+</html>
