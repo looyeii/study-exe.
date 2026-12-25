@@ -8,18 +8,28 @@ on:
 
 jobs:
   check:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Check JS syntax
-        shell: pwsh
         run: |
-          $files = Get-ChildItem -Recurse -Include *.js,*.cjs | Where-Object { $_.FullName -notmatch '\\(node_modules|dist)\\' -and $_.Name -notlike '*.min.js' }
-          foreach ($f in $files) {
-            node --check $f.FullName
-            if ($LASTEXITCODE -ne 0) { exit 1 }
+          node -e '
+          const fs = require("node:fs"), path = require("node:path"), { execFileSync } = require("node:child_process");
+          let count = 0;
+          function walk(dir) {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (entry.name === ".git" || entry.name === "node_modules" || entry.name === "dist") continue;
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) walk(full);
+              else if ((entry.name.endsWith(".js") || entry.name.endsWith(".cjs") || entry.name.endsWith(".mjs")) && !entry.name.endsWith(".min.js")) {
+                execFileSync(process.execPath, ["--check", full], { stdio: "inherit" });
+                count++;
+              }
+            }
           }
-          Write-Host "Checked $($files.Count) JS files OK."
+          walk(".");
+          console.log(`Checked ${count} JS/CJS/MJS files OK.`);
+          '
