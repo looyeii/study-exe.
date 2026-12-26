@@ -202,6 +202,7 @@ function render(){
   &&(!onlyWrong||isWrongQuestion(q))
   &&(!direct||q.id===direct)
  );
+ if(typeof shuffleMode!=='undefined'&&shuffleMode)list.sort((a,b)=>(shuffleRank.get(a.id)??0)-(shuffleRank.get(b.id)??0));
  const pages=Math.max(1,Math.ceil(list.length/size));page=Math.max(0,Math.min(page,pages-1));
  const currentTopic=topic.size===1?[...topic][0]:'';
  let context='筛选结果';
@@ -507,6 +508,13 @@ function onBankMap(){
 const bankMapMode=onBankMap();
 const mapIsWrong=bankMapMode&&bankParams.get('mode')==='wrong';
 const reciteMode=!bankMapMode&&bankParams.get('recite')==='1';
+const shuffleMode=!bankMapMode&&bankParams.get('shuffle')==='1';
+const shuffleRank=new Map();
+if(shuffleMode){
+ const ids=DATA.map(q=>q.id);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ ids.forEach((id,i)=>shuffleRank.set(id,i));
+}
 const applyPracticeHash=readHash;
 readHash=function(){
  if(onBankMap()===bankMapMode){applyPracticeHash();return}
@@ -530,10 +538,11 @@ function passesScope(q){
  return selected.type.has(q.type)&&q.source_names.some(source=>selected.source.has(source));
 }
 
-function bankLink({wrong=false,map=false,recite=false,hash=''}={}){
+function bankLink({wrong=false,map=false,recite=false,shuffle=false,hash=''}={}){
  const query=new URLSearchParams();
  if(wrong)query.set('mode','wrong');
  if(recite)query.set('recite','1');
+ if(shuffle)query.set('shuffle','1');
  query.set(map?'map':'play','1');
  return bankFile+(query.size?'?'+query:'')+hash;
 }
@@ -541,7 +550,8 @@ function bankLink({wrong=false,map=false,recite=false,hash=''}={}){
 function drawBankMap(){
  const map=document.getElementById('bank-map');
  const scoped=DATA.filter(passesScope),mistakes=scoped.filter(isWrongQuestion),pool=mapIsWrong?mistakes:scoped;
- const actions=`<div class="map-actions"><a class="map-primary" href="${bankLink({wrong:mapIsWrong})}">${mapIsWrong?'重做全部错题':'直接刷题'}</a><a href="${bankLink({wrong:mapIsWrong,recite:true})}">背题模式</a>${mapIsWrong?`<a href="${bankLink({map:true})}">返回题库</a>`:`<a href="${bankLink({wrong:true,map:true})}">错题集 <span>${mistakes.length}</span></a><button type="button" id="reset-practice">一键重做</button>`}</div>`;
+ const shuffleIcon='<svg class="map-btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
+ const actions=`<div class="map-actions"><div class="map-primary-group"><a class="map-primary" href="${bankLink({wrong:mapIsWrong})}">${mapIsWrong?'重做全部错题':'直接刷题'}</a><a class="map-shuffle" href="${bankLink({wrong:mapIsWrong,shuffle:true})}" title="打乱题目顺序刷题">${shuffleIcon}<span>乱序刷题</span></a></div><a href="${bankLink({wrong:mapIsWrong,recite:true})}">背题模式</a>${mapIsWrong?`<a href="${bankLink({map:true})}">返回题库</a>`:`<a href="${bankLink({wrong:true,map:true})}">错题集 <span>${mistakes.length}</span></a><button type="button" id="reset-practice">一键重做</button>`}</div>`;
  const nodes=CHAPTERS.map(ch=>({id:ch.id,label:ch.title,
   href:bankLink({wrong:mapIsWrong,hash:'#c='+ch.id})}));
  map.innerHTML=studyMap(mapIsWrong?'错题集':'生理学题库','',nodes,actions);
@@ -624,6 +634,7 @@ function installPractice(){
   back.textContent=wrongReview?'‹ 错题集':fromChecklist?'‹ 复习清单':'‹ 题库导图';
   back.href=wrongReview?bankLink({wrong:true,map:true}):fromChecklist?$('back').href:bankLink({map:true});
   if(!chapter&&selected.topic.size===TOPICS.length&&!showingWrong())$('context').textContent='全部章节';
+  if(shuffleMode&&!$('context').textContent.startsWith('乱序'))$('context').textContent='乱序 · '+$('context').textContent;
   for(const link of listBox.querySelectorAll('[data-app-chapter]'))link.setAttribute('aria-current',String(link.dataset.appChapter===chapter));
   const ids=list.map(q=>q.id).join(',');
   if(ids!==lastIds||!index.options.length){

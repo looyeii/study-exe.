@@ -3,8 +3,44 @@
 const $=s=>document.querySelector(s),root=$('#local')||$('#library'),query=new URLSearchParams(location.search);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.getRandomValues(new Uint32Array(4)).join('-');
+const bankReplies=new Map();
+window.bankReply=(id,error,body)=>{
+ const fn=bankReplies.get(id);
+ if(fn){bankReplies.delete(id);fn(error,body);return}
+ if(id==='export'||id==='output')notify(error);
+};
 if(window.BankFiles?.onReply)BankFiles.onReply((id,error,body)=>window.bankReply?.(id,error,body));
-let db,book,progress,idx=0,view=[],session=[],attempts={},pointer=0,choices=[],redo=false,recite=false,token='',source='',method='file';
+function callBankAsync(method,url){
+ const fn=window.BankFiles?.[method];
+ if(typeof fn!=='function')return Promise.reject(Error('当前版本暂不支持该操作'));
+ if(fn.length===1)return Promise.resolve(fn(url));
+ return new Promise((resolve,reject)=>{
+   const reqId=uid();
+   bankReplies.set(reqId,(error,body)=>error?reject(Error(error)):resolve(body));
+   fn.call(window.BankFiles,reqId,url);
+ });
+}
+function readWebHtml(url){return callBankAsync('readPage',url)}
+function readWebImage(url){return callBankAsync('readImage',url)}
+function captureWebHtml(url){return callBankAsync('capturePage',url)}
+async function downloadWebImages(imageUrls,media,onProgress){
+ const entries=Object.entries(imageUrls||{});
+ if(!entries.length||typeof window.BankFiles?.readImage!=='function')return {ok:0,failed:entries.length};
+ let done=0,ok=0,failed=0,cursor=0;
+ const workers=Array.from({length:Math.min(4,entries.length)},async()=>{
+   while(cursor<entries.length){
+     const [tag,src]=entries[cursor++];
+     try{
+       const dataUrl=await readWebImage(src);
+       if(isImageUrl(dataUrl)){media[tag]=dataUrl;ok++}else failed++;
+     }catch{failed++}
+     done++;onProgress?.(done,entries.length);
+   }
+ });
+ await Promise.all(workers);
+ return {ok,failed};
+}
+let db,book,progress,idx=0,view=[],session=[],attempts={},pointer=0,choices=[],redo=false,recite=false,shuffled=false,token='',source='',method='file',preferWebCapture=false;
 const path=id=>'/local.html?id='+encodeURIComponent(id);
 const key=id=>'bank-run:'+id;
 const saved=id=>JSON.parse(localStorage.getItem(key(id))||'{}');
@@ -438,12 +474,21 @@ function importForm(){
  const template=JSON.parse(localStorage.getItem('import-format')||'{}');
  page(back+'<h1>导入题库</h1><div class="row tabs">'+['文件','网址','粘贴'].map((s,i)=>btn('via'+i,s,method===['file','url','paste'][i])).join('')+
  '</div><section class="pane">'+(method==='file'?'<label class="pick" id="fileDrop">'+(desktopImport?'选择或拖入题库文件':'选择题库文件')+'<input type="file" id="file" '+(desktopImport?'multiple ':'')+'accept=".doc,.docx,.json,.txt,.pdf,application/pdf,image/*"></label><small>Word (.doc / .docx) · PDF · 图片 · TXT · JSON'+(desktopImport?' · 支持多选':'')+'</small>'+(desktopImport?'<div class="row"><button type="button" id="clipImage">导入剪贴板截图</button></div>':'')+'<small id="fileCount"></small><details id="pdfOptions" hidden><summary>PDF 页码</summary><label>页码范围<input id="pages" placeholder="默认全部，如 1-5"></label><label><input type="checkbox" id="force"> 忽略 PDF 文字层，按图片识别</label></details>':
- method==='url'?'<label>'+(window.FojiaoCache?'网址或分享链接':'公开网址')+'<input id="url" type="text" inputmode="url" placeholder="'+(window.FojiaoCache?'https:// 或分享链接':'https://')+'"></label>':
+ method==='url'?'<label>'+(window.FojiaoCache?'网址、公众号链接或分享链接':'公开网址或公众号文章链接')+'<input id="url" type="text" inputmode="url" placeholder="'+(window.FojiaoCache?'https://、微信公众号链接或分享链接':'https:// 公开网址或微信公众号文章链接')+'"></label><div id="wxUrlBox" class="wx-url-box" hidden><small id="wxUrlStatus">已识别微信公众号文章链接，支持正文、表格答案、隐藏答案与题图自动提取。</small>'+(window.BankFiles?.capturePage?'<button type="button" id="wxCaptureBtn">在内置页面打开并提取</button>':'')+'</div>':
  '<label>题目原文<textarea id="raw" rows="10" placeholder="1. 下列哪项正确？&#10;A. 选项一&#10;B. 选项二&#10;答案：A&#10;">'+esc(source)+'</textarea></label>')+
  '<div id="models"></div>'+input('题库名称','name',book.title)+'<details><summary>自定义识别规则</summary>'+(method==='url'?'<label><input type="checkbox" id="webFilter" checked> 过滤导航和推广</label>':'')+input('题目分隔符','delimiter',template.delim)+input('答案标记','marker',template.marker)+'<label><input type="checkbox" id="remember" '+(template.delim||template.marker?'checked':'')+'> 记住这组规则</label></details>'+
  btn('preview','解析并预览',true)+'<small id="ocrBackendStatus" role="status"></small></section><footer id="privacy"><section><h2>本地识别</h2><p>标准识别（PaddleOCR）在本机运行，自动选择可用计算设备。本地 Qwen 支持按需下载文字及视觉模型，也可选择自定义 GGUF 或本机 AI 服务。安装所需组件后可以离线识别本地 Word、TXT、PDF 与图片。未启用云端服务时，题目、图片和识别结果不会上传至模型服务商，未登录或暂停同步时，题库保存在本机。开启账号自动同步后，已保存的题库内容（含图片）将通过个人云题库在设备之间同步。导入网址、下载模型、检查更新和云端识别需联网。</p></section><section><h2>云端识别</h2><p>云端识别、复核和 AI 解析直连官方接口或所选自定义服务。经你确认后，应用会将相关文字、图片或所选 PDF 页面发送至所选服务平台。使用魔搭、OpenRouter 等平台时，平台可能将内容转交实际模型提供方。每轮复核都会重新发送材料，数据处理和计费以服务商公布的规则为准。</p></section><section><h2>特别声明</h2><p>请妥善保管设备、密钥和导出文件，上传前移除个人信息及其他敏感内容。仅使用有权处理的资料，遵守所在地法律法规及本校有关考试、学术诚信和资料保密的规定。不得在未获许可的考试中使用本应用，也不得擅自上传或传播保密试题。识别结果仅供学习参考，请对照原文核实。</p></section></footer>');
  aiMessage='';modelPanel.mount();recognitionAbout.mount(root);
  const fojiaoUrl=method==='url'&&window.FojiaoCache?mountFojiaoUrl():null;
+ if(method==='url'&&$('#url')){
+   const urlInput=$('#url'),wxBox=$('#wxUrlBox');
+   const syncWx=()=>{
+     const cleaned=normalizeImportUrl(urlInput.value);
+     if(wxBox)wxBox.hidden=!isWeChatUrl(cleaned)||!!fojiaoUrl?.matches();
+   };
+   urlInput.addEventListener('input',syncWx);syncWx();
+   if($('#wxCaptureBtn'))$('#wxCaptureBtn').onclick=()=>{preferWebCapture=true;$('#preview').click()};
+ }
  ['file','url','paste'].forEach((m,i)=>$('#via'+i).onclick=()=>{if(method===m)return;
    book.title=$('#name').value;keepDraft();method=m;
    if(!restoreDraft(m))importForm()});
@@ -549,21 +594,72 @@ function importForm(){
        }else throw Error('不支持此文件，请选择 Word (.doc / .docx)、PDF、图片、TXT 或题库 JSON。')
        }
      }else if(method==='url'){
-       const url=clean($('#url').value);
-       if(!/^https:\/\/\S+$/i.test(url))throw Error('请输入以 https:// 开头的公开网址。');
-       text=pageText(await new Promise((resolve,reject)=>{
-         token=uid();window.bankReply=(id,error,body)=>{if(id===token)error?reject(Error(error)):resolve(body)};
-         BankFiles.readPage(token,url);
-       }));
+       const forceCapture=preferWebCapture;preferWebCapture=false;
+       const url=normalizeImportUrl($('#url').value);
+       if(!/^https:\/\/\S+$/i.test(url))throw Error('请输入公开的 https:// 网址或微信公众号文章链接。');
+       const statusEl=$('#ocrBackendStatus');
+       let rawHtml='';
+       if(forceCapture&&window.BankFiles?.capturePage){
+         if(statusEl)statusEl.textContent='请在内置页面中等待正文加载完成后点击「提取本页题目」…';
+         rawHtml=await captureWebHtml(url);
+       }else{
+         rawHtml=await readWebHtml(url);
+       }
+       let web=extractWebPage(rawHtml,url);
+       if(web.needsCapture&&!forceCapture&&window.BankFiles?.capturePage){
+         if(statusEl)statusEl.textContent='该公众号页面需浏览器环境加载或安全验证，正在打开内置采集页…';
+         rawHtml=await captureWebHtml(url);
+         web=extractWebPage(rawHtml,url);
+       }
+       if(web.needsCapture)throw Error('该公众号链接触发了微信访问验证，请点「在内置页面打开并提取」手动确认后再提取。');
+       if(!title&&web.title)title=web.title;
+       const imgTotal=Object.keys(web.imageUrls).length;
+       if(imgTotal){
+         if(statusEl)statusEl.textContent='正在下载公众号题图 0 / '+imgTotal+' …';
+         const dl=await downloadWebImages(web.imageUrls,media,(d,t)=>{if(statusEl)statusEl.textContent='正在下载公众号题图 '+d+' / '+t+' …'});
+         if(dl.failed)importWarnings.push('公众号有 '+dl.failed+' 张图片未能下载，请在预览页核对。');
+         if(statusEl)statusEl.textContent='';
+       }
+       const plainBody=clean(web.text.replace(/\[图\d+\]/g,''));
+       const downloadedTags=Object.keys(media);
+       if(web.isWeChat&&downloadedTags.length&&plainBody.length<30){
+         // Pure-image / 小绿书 WeChat quiz post -> pipe downloaded images through existing OCR/Vision
+         const imgFiles=[];
+         for(let i=0;i<downloadedTags.length;i++){
+           const blob=await (await fetch(media[downloadedTags[i]])).blob();
+           imgFiles.push(new File([blob],'wechat-'+(i+1)+'.png',{type:blob.type||'image/png'}));
+         }
+         const pieces=[];let doneImgs=0;
+         const directBatch=vision||cloud;
+         const remote=cloud?cloudPanel.begin(true,plan):null;
+         const deep=remote&&cloudPanel.isDeepSeek()?cloudPanel.newDeepState():null;
+         try{
+           for(const imgFile of imgFiles){
+             const pages=await readDocument(imgFile,()=>{if(!action.isConnected)throw Error('已停止识别')},'',true,directBatch?async(tile,meta)=>{
+               if(remote){const r=await cloudPanel.readTile(remote,tile,()=>action.isConnected,media,deep,meta);chunks.push(...r);return r.join('\n')}
+               return modelPanel.readTile(tile,engine);
+             }:null,!!remote,(d,t)=>importProgress.report('recognition',doneImgs+d/t,imgFiles.length));
+             pieces.push(medical.stitch(pages));ocr=ocr||pages.some(p=>p.ocr);
+             doneImgs++;importProgress.report('recognition',doneImgs,imgFiles.length);
+           }
+         }finally{if(directBatch&&!remote)modelPanel.finish()}
+         if(deep?.pending){const r=cloudPanel.flushImagePending(deep,media);if(r)chunks.push(r)}
+         vision=!!remote||directBatch&&!cloud;
+         text=remote?'':pieces.join('\n\n');
+       }else{
+         text=web.text;
+       }
+       if(web.isWeChat&&$('#webFilter'))$('#webFilter').dataset.skipWechat='1';
      }else text=$('#raw').value;
      if(!action.isConnected)return;
      importProgress.complete('prepare');
      if(!items&&batchItems.length&&!text.trim())items=batchItems;
      if(!items){
        source=text;
-       if(method==='url'&&$('#webFilter')?.checked){
+       if(method==='url'&&$('#webFilter')?.checked&&$('#webFilter').dataset.skipWechat!=='1'){
          const filtered=filterWeb(text);text=filtered.text;removed=filtered.removed;
        }
+       if($('#webFilter'))delete $('#webFilter').dataset.skipWechat;
        if(!cloud&&delim)text=text.split(delim).map(clean).filter(Boolean).map((v,i)=>(i+1)+'. '+v).join('\n');
        if(!cloud&&marker)text=text.split(marker).join('\n答案：');
        if(!cloud){
@@ -807,11 +903,12 @@ function map(){
    const chDone=chItems.filter(q=>progress[q.id]?.done).length;
    return '<li><button class="map-node has-pie" data-ch="'+(i+1)+'"><span class="node-body"><strong>'+esc(c)+'</strong><small>'+chItems.length+' 道题</small></span>'+pieMarkup(chDone,chItems.length)+'</button></li>';
  }).join('');
+ const shuffleIcon='<svg class="map-btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
  page(back+'<section class="pane heading has-pie"><div class="heading-main"><h1>'+esc(book.title)+'</h1><small>已完成 '+doneTotal+' / '+items.length+'　错题 '+miss+'　收藏 '+count(book,progress,'fav')+syncBadge(book.id)+'</small></div>'+pieMarkup(doneTotal,items.length)+'</section>'+
- '<div class="row"><select id="chapter" aria-label="章节">'+options(['全部章节',...chapters])+'</select><select id="type" aria-label="题型">'+options(['全部题型',...new Set(items.map(i=>i.type))])+'</select></div>'+
+ '<div class="row local-filters"><select id="chapter" aria-label="章节">'+options(['全部章节',...chapters])+'</select><select id="type" aria-label="题型">'+options(['全部题型',...new Set(items.map(i=>i.type))])+'</select><select id="scope" aria-label="练习范围">'+options(['全部题目','未完成','只看错题','我的收藏'])+'</select></div>'+
  '<input type="search" id="find" placeholder="搜索题干、选项" aria-label="搜索题目">'+
- '<div class="row"><select id="scope" aria-label="练习范围">'+options(['全部题目','未完成','只看错题','我的收藏'])+'</select><label><input type="checkbox" id="random"> 随机顺序</label></div>'+
- (pocket&&!window.CourseSyncHost?btn('pocketUpload','上传到云题库'):'')+'<div class="row">'+btn('start','直接刷题',true)+btn('recite','背题模式')+'</div><div class="row">'+btn('wrong','重做全部错题')+btn('reset','一键重做')+'</div>'+
+ (pocket&&!window.CourseSyncHost?btn('pocketUpload','上传到云题库'):'')+
+ '<div class="local-actions-bar"><div class="local-start-group">'+btn('start','直接刷题',true)+'<button type="button" id="shuffle" class="shuffle-btn" title="打乱题目顺序刷题">'+shuffleIcon+'<span>乱序刷题</span></button></div><div class="row local-secondary-actions">'+btn('recite','背题模式')+btn('wrong','重做全部错题')+btn('reset','一键重做')+'</div></div>'+
  '<ol class="branches">'+chapterNodes+'</ol>'+
  '<details class="pane"><summary>题库管理</summary><div class="row">'+btn('edit','编辑')+btn('export','导出')+btn('share','分享')+'</div><small>导出 JSON 题库，可在另一台'+(desktopImport?'电脑':'设备')+'的“导入题库”中打开，不含个人进度。</small>'+btn('delete','删除题库')+'</details>');
  const update=()=>{
@@ -819,13 +916,15 @@ function map(){
      [true,!progress[q.id]?.done,progress[q.id]?.wrong,progress[q.id]?.fav][$('#scope').selectedIndex]&&
      [q.stem,...q.options].join(' ').toLowerCase().includes($('#find').value.trim().toLowerCase()));
    $('#start').disabled=!view.length;$('#start').textContent='直接刷题 · '+view.length+' 题';
-   $('#recite').disabled=!view.length;$('#recite').textContent='背题模式 · '+view.length+' 题';
+   $('#shuffle').disabled=!view.length;
+   $('#recite').disabled=!view.length;$('#recite').textContent='背题模式';
  };
  root.querySelectorAll('select,input').forEach(n=>n.oninput=update);update();
- $('#start').onclick=()=>start(view,false,$('#random').checked,false);
- $('#recite').onclick=()=>start(view,false,$('#random').checked,true);
+ $('#start').onclick=()=>start(view,false,false,false);
+ $('#shuffle').onclick=()=>start(view,false,true,false);
+ $('#recite').onclick=()=>start(view,false,false,true);
  root.querySelectorAll('[data-ch]').forEach(n=>n.onclick=()=>{$('#chapter').selectedIndex=+n.dataset.ch;update();if(view.length)$('#start').click();else notify('此章节没有符合筛选条件的题目。')});
- $('#wrong').disabled=!miss;$('#wrong').onclick=()=>start(items.filter(q=>progress[q.id]?.wrong),true,$('#random').checked);
+ $('#wrong').disabled=!miss;$('#wrong').onclick=()=>start(items.filter(q=>progress[q.id]?.wrong),true,false);
  $('#reset').onclick=()=>{if(confirm('清空本题库的作答和错题记录？收藏会保留。')){
    for(const q of items)progress[q.id]={fav:progress[q.id]?.fav};
    window.CoursePractice?.reset(key(book.id));delete progress.last;saveRun();map()
@@ -851,7 +950,7 @@ function map(){
 }
 function start(list,retry,random,reciteMode=false){
  if(!list.length)return map();
- session=list.slice();redo=retry;recite=!!reciteMode;attempts={};pointer=0;
+ session=list.slice();redo=retry;recite=!!reciteMode;shuffled=!!random;attempts={};pointer=0;
  if(random)for(let i=session.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[session[i],session[j]]=[session[j],session[i]]}
  else if(!redo&&!recite)pointer=Math.max(0,session.findIndex(q=>q.id===progress.last));
  if(location.hash!=='#play')history.pushState(null,'','#play');
@@ -901,7 +1000,7 @@ function qaExplain(q,showSelf=false){
 }
 function play(){
  const q=session[pointer],id=q.id,p=progress[id]??={};
- if(!redo&&!recite&&progress.last!==id){window.CoursePractice?.visit(key(book.id),id);progress.last=id;saveRun()}
+ if(!redo&&!recite&&!shuffled&&progress.last!==id){window.CoursePractice?.visit(key(book.id),id);progress.last=id;saveRun()}
  const a=recite?null:(redo?attempts[id]:(p.done||p.submitted?p:null));
  const fill=q.type===types[3],qa=isSubjective(q.type)&&!fill;
  const opts=q.type===types[2]?['正确','错误']:q.options;
@@ -953,7 +1052,7 @@ function play(){
      (!a&&!auto?'<div class="row">'+btn('no','答错了')+btn('yes','答对了',true)+'</div>':'')+'</section>';
  }
  page('<div class="row">'+jump+'<small>'+esc(q.chapter||book.title)+'</small>'+btn('fav',p.fav?'★ 已收藏':'☆ 收藏')+'</div>'+
- '<article class="pane question"><small>'+(recite?'背题模式 · ':redo?'错题重做 · ':'')+q.type+'</small><h2>'+render(q.stem)+'</h2>'+body+explain+'</article>'+
+ '<article class="pane question"><small>'+(recite?'背题模式 · ':redo?'错题重做 · ':shuffled?'乱序刷题 · ':'')+q.type+'</small><h2>'+render(q.stem)+'</h2>'+body+explain+'</article>'+
  nav+'<div class="row">'+btn('flag',p.wrong?'移出错题集':'加入错题集')+(!recite&&a?btn('clear','重新作答'):'')+'</div>');
  $('#exit').onclick=()=>history.back();
  $('#fav').onclick=e=>{p.fav=!p.fav;saveRun(id,{fav:true});e.target.textContent=p.fav?'★ 已收藏':'☆ 收藏'};

@@ -13,17 +13,17 @@ function addCheck(q,message){
 // Section headings are the most reliable type signal in imported papers.
 function sectionTypeOf(line){
  let s=clean(line);
- if(!s||s.length>72||/[?？]/.test(s))return '';
+ if(!s||s.length>180||/[?？]/.test(s)||/(?:参考答案|答案要点|答案汇总|答案与解析)/.test(s))return '';
  s=s.replace(/^(?:第[一二三四五六七八九十百\d]+(?:部分|篇|章|节)?[、.．:：\s]*|[（(]?[一二三四五六七八九十百]+[）)、.．:：]\s*|\d+[.、．)）]\s*)/,'').trim();
  s=s.replace(/^[【\[]\s*/,'').replace(/\s*[】\]]$/,'');
- const m=s.match(/^(单项选择题?|单选题?|多项选择题?|多选题?|不定项选择题?|判断题?|填空题?|简答题?|问答题?|名词解释题?|论述题?)(?=$|[（(：:。\s])/);
+ const m=s.match(/^(单项选择题?|单选题?|A\s*[1-4]\s*型题|B\s*1?\s*型题|读图题|多项选择题?|多选题?|不定项选择题?|X\s*型题|判断题?|填空题?|简答题?|问答题?|名词解释题?|论述题?|填图题|识图题)(?=$|[（(：:。\s])/i);
  if(!m)return '';
- const k=m[1];
- if(/^单项|^单选/.test(k))return types[0];
- if(/^多项|^多选|^不定项/.test(k))return types[1];
+ const k=m[1].replace(/\s+/g,'').toUpperCase();
+ if(/^单项|^单选|^A[1-4]型题|^B1?型题|^读图题/.test(k))return types[0];
+ if(/^多项|^多选|^不定项|^X型题/.test(k))return types[1];
  if(/^判断/.test(k))return types[2];
  if(/^填空/.test(k))return types[3];
- if(/^简答/.test(k))return types[4];
+ if(/^简答|^填图题|^识图题/.test(k))return types[4];
  if(/^名词解释/.test(k))return types[5];
  if(/^论述/.test(k))return types[6];
  if(/^问答/.test(k))return types[7];
@@ -312,10 +312,10 @@ function parseQuiz(raw){
 }
 function answerHeadingInfo(t){
  const s=clean(t);
- const m=s.match(/^(?:【|\[)?\s*(参考答案|正确答案|标准答案|答案汇总|答案表|答案解析|答案与解析|参考答案及解析|答案|答|解析|详解|解释|解答|分析)\s*(?:】|\]|[:：])\s*[:：]?\s*(.*)$/);
+ const m=s.match(/^(?:【|\[)?\s*(参考答案|正确答案|标准答案|试题答案|答案汇总|答案表|答案解析|答案与解析|参考答案及解析|答案|答|解析|详解|解释|解答|分析)\s*(?:】|\]|[:：])\s*[:：]?\s*(.*)$/);
  if(m)return {kind:/解析|详解|解释|解答|分析/.test(m[1])?'note':'answer',label:m[1],rest:m[2]||''};
  const bare=s.replace(/[：:。]\s*$/,'');
- if(/^(?:参考答案|正确答案|标准答案|答案汇总|答案表|答案解析|答案与解析|参考答案及解析|答案)$/.test(bare))return {kind:/解析/.test(bare)?'note':'answer',label:bare,rest:''};
+ if(/^(?:参考答案|正确答案|标准答案|试题答案|答案汇总|答案表|答案解析|答案与解析|参考答案及解析|答案)$/.test(bare))return {kind:/解析/.test(bare)?'note':'answer',label:bare,rest:''};
  if(/^(?:解析|详解|解释|解答|分析)$/.test(bare))return {kind:'note',label:bare,rest:''};
  return null;
 }
@@ -336,8 +336,9 @@ function guessTypeFromStem(stem){
 }
 function looksLikeQuestionText(body){
  const s=clean(body);
- return /[?？]\s*$/.test(s)||/[（(]\s*\d+\s*分\s*[）)]/.test(s)||
-  /^(?:简述|试述|论述|试举例|试论述|说明|比较|分析|何谓|什么是|为什么|如何|请|举例|列举|名词解释|计算|案例|病例|解释|阐述|评价|原则|意义|措施|步骤|机制|特点|区别|联系|应用|诊断|治疗|护理|预防)/.test(s);
+ return /[?？]\s*$/.test(s)||(s.length>=12&&/[?？]/.test(s))||/[（(]\s*\d+\s*分\s*[）)]/.test(s)||
+  /^(?:简述|试述|论述|试举例|试论述|说明|比较|分析|何谓|什么是|为什么|如何|请|举例|列举|名词解释|计算|案例|病例|解释|阐述|评价|原则|意义|措施|步骤|机制|特点|区别|联系|应用|诊断|治疗|护理|预防|指出|标出|写出|填出|概述|Describe|Explain|List)/i.test(s)||
+  /(?:回答不少于|字数大于|请系统回答|请结合|请说明|请分析|是什么|有何特点|如何理解)/.test(s);
 }
 function splitSummaryEntry(lines){
  let raw=lines.map(clean).filter(Boolean).join('\n').trim();
@@ -391,7 +392,7 @@ const rawLines=normalize(raw)
  .replace(/([一-龥，。？）])([A-E])(?=[.．、][一-龥])/g,'$1\n$2')
  .replace(/(答案\s*[:：]\s*)([a-n]+)(?=\s|$)/g,(_,p,k)=>p+k.toUpperCase()).replace(/\r\n?/g,'\n')
  .replace(/[ \t　]+(?=[（(]?[A-N][.．、:：)）])/g,'\n')
- .replace(/(?:【|\[)?(?:参考答案|正确答案|标准答案|答案解析|答案|解析|详解)(?:】|\]|[：:])/g,v=>'\n'+v)
+ .replace(/(?:【|\[)?(?:参考答案|正确答案|标准答案|试题答案|答案解析|答案|解析|详解)(?:】|\]|[：:])/g,v=>'\n'+v)
   .replace(/(^|\n)(?:参考|标准|正确)?答案[:：]\s*(?=\d+\s*[.、．:：)）]\s*[A-N])/g,'\n答案汇总\n')
   .split('\n').map(clean);
  const lines=[],blankBefore=[];let gap=false;
@@ -467,7 +468,7 @@ const rawLines=normalize(raw)
      if(num!==expected||!sameStyle)return false;
      if(type===types[3]&&blanks)return true;
      if(prompt)return true;
-     if(blankBefore[i]&&(blanks||prompt||type===types[3]||type===types[5]))return true;
+     if(blankBefore[i]&&(blanks||prompt||type===types[3]||type===types[5]||type===types[4]||type===types[6]))return true;
      return false;
    }
    if(type===types[5]&&num===expected&&sameStyle)return true;
@@ -484,6 +485,10 @@ const rawLines=normalize(raw)
    if(/^[-—_]{5,}$/.test(t))continue;
    const next=lines[i+1]||'';
    if(summary){
+     const sumSub=t.match(/^(?:[一二三四五六七八九十]+[、.．]\s*)?(单项选择题?|单选题?|A\s*[1-4]\s*型题|B\s*1?\s*型题|多项选择题?|多选题?|X\s*型题|判断题?|填空题?|简答题?|问答题?|名词解释题?|论述题?)[^。\n]*(?:参考答案|答案要点|答案汇总|答案与解析)/i);
+     if(sumSub){
+       summary.groupType=sectionTypeOf(sumSub[1])||'';summary.current=null;summaryPart='answer';continue;
+     }
      const group=sectionTypeOf(t);
      if(group){
        if(looksLikeQuestionSectionAfter(i)){
@@ -675,30 +680,245 @@ const rawLines=normalize(raw)
  }
  return auditRows(rows);
 }
-function pageText(text){
- if(!/<(?:html|body|p|div|li|br|article)\b/i.test(text))return text;
- // Template contents are inert. Do not attach external markup to the document.
- const tpl=document.createElement('template');tpl.innerHTML=text;
+function isWeChatUrl(url){
+ return /(?:^|\/\/)mp\.weixin\.qq\.com(?:\/|$)/i.test(String(url||''));
+}
+function normalizeImportUrl(raw){
+ let s=String(raw||'').trim();
+ const found=s.match(/https?:\/\/[^\s<>"'）)】\]]+/i);
+ if(found)s=found[0];
+ else if(/^mp\.weixin\.qq\.com\//i.test(s))s='https://'+s;
+ s=s.replace(/[.,;，。；]+$/,'');
+ if(/^http:\/\/mp\.weixin\.qq\.com\//i.test(s))s='https://'+s.slice(7);
+ return s;
+}
+function extractPictureListUrls(html){
+ const urls=[],seen=new Set();
+ const block=html.match(/picture_page_info_list\s*=\s*\[([\s\S]*?)\]\.slice\(/i)||html.match(/picture_page_info_list\s*=\s*\[([\s\S]*?)\]\s*;/i);
+ if(!block)return urls;
+ for(const m of block[1].matchAll(/cdn_url\s*:\s*(?:JsDecode\()?\s*['"]([^'"]+)['"]/gi)){
+   let u=m[1].replace(/\\x26/gi,'&').replace(/\\\//g,'/').replace(/&amp;/g,'&');
+   if(/^http:\/\/mmbiz\.qpic\.cn\//i.test(u))u='https://'+u.slice(7);
+   if(/^https:\/\/mmbiz\.qpic\.cn\//i.test(u)&&!seen.has(u)){seen.add(u);urls.push(u)}
+ }
+ return urls;
+}
+function isChoiceAnswerLine(s){
+ return /^答案[：:]\s*([A-E](?:[\s,，、]*[A-E])*)\s*$/i.test(s);
+}
+function normalizeWeChatText(text){
+ const noise=/^(?:——\s*祝你考试顺利\s*——|预览时标签不可点|微信扫一扫|关注该公众号|使用小程序|轻点两下取消赞|轻点两下取消推荐|选择一项[：:]?|（部分题目存在图片缺失[^）]*）)$/;
+ let rawLines=text.replace(/\r\n?/g,'\n').split('\n').map(s=>s.replace(/\u00a0/g,' ').trim());
+ const compact=[];let prevBlank=false;
+ for(const s of rawLines){
+   if(!s){if(!prevBlank&&compact.length){compact.push('');prevBlank=true}continue}
+   if(noise.test(s))continue;
+   compact.push(s);prevBlank=false;
+ }
+ let lines=compact;
+ lines=lines.map(s=>s?s.replace(/^试题答案\s*[:：]\s*/,'答案：').replace(/^[1-9]\s*[.、．]\s*([A-N]\s*[.、．:：)）])/,'$1').replace(/^([A-E])\s+(?=\S)/,'$1. ').replace(/^([A-E])([一-龥])/,(_,k,ch)=>k+'. '+ch):'');
+ // Drop standalone answer-section divider headers directly above "答案汇总" (e.g. "参考答案" + "客观题（第 1-70 题）")
+ for(let i=lines.length-1;i>=1;i--){
+   if(lines[i]==='答案汇总'){
+     let j=i-1;
+     while(j>=0&&(!lines[j]||/^(?:参考答案|标准答案|客观题|选择题)(?:[（(][^）)]*[）)])?\s*$/.test(lines[j]))){
+       lines.splice(j,1);j--;i--;
+     }
+   }
+ }
+ // Fix false-positive letter-dot when a normal English sentence starts with "A " or "I ".
+ const nonBlank=(idx,dir)=>{for(let j=idx+dir;j>=0&&j<lines.length;j+=dir)if(lines[j])return lines[j];return ''};
+ lines=lines.map((s,i)=>{
+   const m=s.match(/^([A-E])\. ([a-z].*)$/);
+   if(!m)return s;
+   const prev=nonBlank(i,-1),next=nonBlank(i,1);
+   const nearOpt=/^[A-E][.．、]/.test(prev)||/^[A-E][.．、]/.test(next);
+   return nearOpt?s:(m[1]+' '+m[2]);
+ });
+ // Auto-label 4-5 unlabelled option lines directly before "答案：A-E"
+ for(let i=0;i<lines.length;i++){
+   if(!isChoiceAnswerLine(lines[i]))continue;
+   const prevIdx=[];
+   for(let j=i-1;j>=0&&prevIdx.length<6;j--)if(lines[j])prevIdx.unshift(j);
+   if(prevIdx.length>=2&&/^[A-E][.．、:：)）]/.test(lines[prevIdx.at(-1)]))continue;
+   for(const count of [5,4]){
+     if(prevIdx.length<=count)continue;
+     const idxs=prevIdx.slice(prevIdx.length-count);
+     const stemIdx=prevIdx[prevIdx.length-count-1];
+     const slice=idxs.map(k=>lines[k]);
+     const stem=lines[stemIdx]||'';
+     if(slice.every(v=>v.length>=1&&v.length<=48&&!/^(?:答案|解析|第|[一二三四五六七八九十]+[、.．]|\d+[.、．]|[A-E][.．、]|\[图\d+\])/.test(v)&&!sectionTypeOf(v)&&!/[？?]\s*$/.test(v))&&
+        stem.length>=4&&!/^(?:答案|解析)/.test(stem)&&!sectionTypeOf(stem)&&(/[？?：:(（)）]\s*$/.test(stem)||stem.length>12)){
+       for(let k=0;k<count;k++)lines[idxs[k]]=letters[k]+'. '+slice[k];
+       break;
+     }
+   }
+ }
+ // Auto-number unnumbered question blocks separated by "答案：" (e.g. WX_3, WX_4)
+ const ansCount=lines.filter(l=>/^答案[：:]/.test(l)).length;
+ const numberedCount=lines.filter(l=>/^\d+\s*[.、．)）]/.test(l)).length;
+ if(ansCount>=3&&numberedCount<ansCount*0.35){
+   const out=[];let qNo=0,needStart=true;
+   const isChapterHeading=l=>/^[一二三四五六七八九十]+[、.．]\s*(?:\d{2,4}|.*(?:期末|考试|测验|真题|试卷|卷))/.test(l)&&!sectionTypeOf(l);
+   for(let i=0;i<lines.length;i++){
+     const l=lines[i];
+     if(!l){out.push(l);continue}
+     if(isChapterHeading(l)||sectionTypeOf(l)){out.push(l);needStart=true;continue}
+     if(/^答案[：:]/.test(l)){
+       out.push(l);
+       const next=nonBlank(i,1),next2=nonBlank(lines.indexOf(next,i+1),1);
+       const lookahead=lines.slice(i+1,i+12).filter(Boolean).slice(0,8);
+       needStart=!next||isChapterHeading(next)||!!sectionTypeOf(next)||/^[A-E][.．、]/.test(next2)||
+         (!/^(?:答案|解析)/.test(next)&&lookahead.some(v=>/^答案[：:]/.test(v)));
+       continue;
+     }
+     if(needStart&&!/^(?:\d+\s*[.、．)）]|[A-E][.．、]|解析[：:]|\[图\d+\])/.test(l)){
+       out.push((++qNo)+'. '+l);needStart=false;
+     }else{
+       out.push(l);
+     }
+   }
+   lines=out;
+ }
+ return lines.join('\n');
+}
+function extractWebPage(html,sourceUrl=''){
+ const raw=String(html||'');
+ if(!/<(?:html|body|p|div|li|br|article|section)\b/i.test(raw)){
+   return {title:'',text:raw,imageUrls:{},isWeChat:isWeChatUrl(sourceUrl),needsCapture:false};
+ }
+ const isWeChat=isWeChatUrl(sourceUrl)||/id=["']js_content["']|var\s+msg_title\s*=|wappoc_appmsgcaptcha|rich_media_content/i.test(raw);
+ const tpl=document.createElement('template');tpl.innerHTML=raw;
  const container=tpl.content;
- container.querySelectorAll('input,textarea').forEach(e=>{
+ const titleEl=container.querySelector('#activity-name')||container.querySelector('h1.rich_media_title');
+ let title=clean(titleEl?.textContent||'');
+ if(!title){
+   const og=container.querySelector('meta[property="og:title"]')?.getAttribute('content');
+   title=clean(og||'');
+ }
+ if(!title){
+   const mt=raw.match(/var\s+msg_title\s*=\s*['"]([^'"]+)['"]/i);
+   if(mt)title=clean(mt[1].replace(/\\x26/gi,'&').replace(/&amp;/g,'&'));
+ }
+ if(!title)title=clean(container.querySelector('title')?.textContent||'');
+
+ const jsContent=container.querySelector('#js_content');
+ const root=jsContent||container.querySelector('article,main')||container;
+ const captchaHit=/wappoc_appmsgcaptcha|环境异常|访问过于频繁|请在微信客户端打开链接/i.test(raw);
+
+ // Unwrap text inside SVG <foreignObject> before removing decorative SVGs
+ root.querySelectorAll('svg').forEach(svg=>{
+   const kept=[];
+   svg.querySelectorAll('foreignObject').forEach(fo=>{
+     const t=fo.innerHTML.trim();
+     if(t)kept.push(t);
+   });
+   if(kept.length){
+     const div=document.createElement('div');
+     div.innerHTML=kept.join('\n');
+     svg.replaceWith(div);
+   }else{
+     svg.remove();
+   }
+ });
+
+ root.querySelectorAll('input,textarea').forEach(e=>{
    const kind=(e.getAttribute('type')||'text').toLowerCase();
    if(e.localName==='input'&&!['text','search','number','tel','email','url',''].includes(kind)){e.remove();return}
    e.replaceWith('____');
  });
- container.querySelectorAll('u').forEach(e=>{if(!e.textContent.trim())e.replaceWith('____')});
- container.querySelectorAll('script,style,noscript,iframe,nav,footer,select,button,svg,template,object,[hidden],[aria-hidden="true"]').forEach(e=>e.remove());
- const root=container.querySelector('article,main,#js_content')||container;
- root.querySelectorAll('p,br,li,div,h1,h2,h3,h4,td,tr,section,label,legend').forEach(e=>e.after('\n'));
+ root.querySelectorAll('u').forEach(e=>{if(!e.textContent.trim())e.replaceWith('____')});
+ root.querySelectorAll('script,style,noscript,iframe,nav,footer,select,button,template,object,.qr_code_pc,.js_qrcode_img,.rich_media_meta_list,.weui-dialog,[hidden],[aria-hidden="true"]').forEach(e=>e.remove());
+
+ // Handle tables: remove exam-cover metadata tables; convert answer-key tables to 答案汇总
+ root.querySelectorAll('table').forEach(tbl=>{
+   const rows=[...tbl.querySelectorAll('tr')].map(tr=>[...tr.querySelectorAll('th,td')].map(td=>clean(td.textContent))).filter(r=>r.some(Boolean));
+   if(!rows.length)return;
+   const flat=rows.flat().join(' ');
+   if(/题型/.test(flat)&&/(?:题量|满分|分值|合计|总分)/.test(flat)&&!/答案/.test(flat)){
+     tbl.remove();return;
+   }
+   const pairs=[];
+   let pairHits=0,pairSlots=0;
+   const isAns=v=>/^[A-N](?:[\s,，、;；]*[A-N])*$|^(?:正确|错误|对|错|√|×|T|F)$/i.test(v);
+   for(const r of rows){
+     if(r.some(c=>/^题号$/.test(c))&&r.some(c=>/答案/.test(c)))continue;
+     for(let c=0;c+1<r.length;c+=2){
+       const no=r[c],ans=r[c+1];
+       if(!no&&!ans)continue;
+       pairSlots++;
+       if(/^\d{1,4}$/.test(no)&&isAns(ans)){pairHits++;pairs.push([Number(no),ans.replace(/\s+/g,'')])}
+     }
+   }
+   if(pairs.length>=3&&pairHits>=pairSlots*0.5){
+     pairs.sort((a,b)=>a[0]-b[0]);
+     const div=document.createElement('div');
+     div.textContent='\n答案汇总\n'+pairs.map(([no,ans])=>no+'. '+ans).join('\n')+'\n';
+     tbl.replaceWith(div);
+   }
+ });
+
+ // Mark red/highlighted choice option clues in WeChat articles (like Word ⟪标⟫)
+ if(isWeChat){
+   root.querySelectorAll('span,strong,b,font,p,section').forEach(el=>{
+     const st=el.getAttribute('style')||'';
+     const isRed=/color\s*:\s*(?:#(?:ff0000|e60000|c00000|d92142|f00)\b|rgb\(\s*(?:2[0-5]\d|19\d)\s*,\s*[0-5]?\d\s*,\s*[0-5]?\d\s*\)|red\b)/i.test(st);
+     if(!isRed)return;
+     const t=clean(el.textContent);
+     if(t&&/^[A-N]\s*[.．、)）]\s*\S/.test(t)&&!el.querySelector('span[style*="color"]'))el.append('⟪标⟫');
+   });
+ }
+
+ // Extract content images (data-src / src) into [图n] placeholders
+ const imageUrls={};
+ let imgCount=0;
+ if(isWeChat){
+   root.querySelectorAll('img').forEach(img=>{
+     let src=clean(img.getAttribute('data-src')||img.getAttribute('src')||'');
+     if(/^http:\/\/mmbiz\.qpic\.cn\//i.test(src))src='https://'+src.slice(7);
+     if(!/^https:\/\//i.test(src)||/qlogo\.cn|qrcode|wx_fmt=svg/i.test(src)){img.remove();return}
+     const w=Number(img.getAttribute('data-w')||img.getAttribute('width')||0);
+     const ratio=Number(img.getAttribute('data-ratio')||0);
+     if((w>0&&w<60)||(/wx_fmt=gif/i.test(src)&&(ratio>5||(ratio>0&&ratio<0.15)))){img.remove();return}
+     if(imgCount>=80){img.remove();return}
+     const tag='[图'+(++imgCount)+']';
+     imageUrls[tag]=src;
+     img.replaceWith('\n'+tag+'\n');
+   });
+ }
+
  root.querySelectorAll('ol').forEach(list=>{
-   const alpha=list.type?.toLowerCase()==='a'||!!list.parentElement?.closest('li');
+   const style=list.getAttribute('style')||'';
+   const alpha=list.type?.toLowerCase()==='a'||/list-style-type\s*:\s*(?:upper|lower)-(?:alpha|latin)/i.test(style)||!!list.parentElement?.closest('li');
    let i=Number(list.getAttribute('start'))||1;
    for(const item of list.children){
      if(item.localName!=='li')continue;
      if(!/^\s*(?:[A-N]|\d+)[.、．:：]/.test(item.textContent))item.prepend((alpha?letters[i-1]||i:i)+'. ');
-     item.before('\n');i++;
+     item.before(alpha?'\n':'\n\n');i++;
    }
  });
- return root.textContent.replace(/\u00a0/g,' ');
+ root.querySelectorAll('p,br,li,div,h1,h2,h3,h4,td,tr,section,label,legend').forEach(e=>e.after('\n'));
+ let text=root.textContent.replace(/\u00a0/g,' ');
+
+ // Handle WeChat picture-post (小绿书) when #js_content is empty
+ if(isWeChat&&clean(text).length<30&&imgCount===0){
+   const pics=extractPictureListUrls(raw);
+   if(pics.length){
+     const tags=[];
+     for(const u of pics.slice(0,80)){
+       const tag='[图'+(++imgCount)+']';
+       imageUrls[tag]=u;tags.push(tag);
+     }
+     text=(clean(text)?clean(text)+'\n':'')+tags.join('\n');
+   }
+ }
+
+ const needsCapture=isWeChat&&((!jsContent&&imgCount===0)||(captchaHit&&clean(text).length<80&&imgCount===0));
+ if(isWeChat&&!needsCapture)text=normalizeWeChatText(text);
+ return {title,text,imageUrls,isWeChat,needsCapture};
+}
+function pageText(text){
+ return extractWebPage(text).text;
 }
 async function docx(file){
  const zip=await JSZip.loadAsync(file), media={};let size=0;

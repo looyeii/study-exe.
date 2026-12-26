@@ -31,6 +31,20 @@
 #local .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
 #local .row>*{flex:1;min-width:0;text-align:center}
 #local .row>label{margin:0}
+#local .local-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#local .local-filters>#scope{grid-column:1/-1}
+#local .local-filters>select{margin:0}
+#local .local-actions-bar{display:grid;gap:8px;margin:12px 0}
+#local .local-start-group{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1.5px solid var(--brand);border-radius:12px;overflow:hidden;background:var(--paper);box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 16%,transparent)}
+#local .local-start-group>button{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:0;border-radius:0;min-height:46px;padding:8px 8px;margin:0;white-space:nowrap}
+#local .local-start-group>#shuffle{background:color-mix(in srgb,var(--brand) 11%,var(--paper));color:var(--brand);border-left:1px solid color-mix(in srgb,var(--brand) 26%,transparent)}
+#local .local-start-group>#shuffle:active:not(:disabled){background:color-mix(in srgb,var(--brand) 22%,var(--paper))}
+:root[data-theme=dark] #local .local-start-group>#shuffle{background:color-mix(in srgb,var(--brand) 18%,var(--paper))}
+#local .local-start-group .map-btn-icon{flex:none}
+#local .local-secondary-actions{margin:0;align-items:stretch;gap:7px}
+#local .local-secondary-actions>button{font-size:.86rem;padding:8px 6px;white-space:nowrap}
+#local .local-secondary-actions>#reset{color:var(--warm)}
+@media(max-width:360px){#local .local-start-group{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}#local .local-start-group>button{font-size:.84rem;padding:8px 5px;gap:4px}}
 #local button,#library .import-btn,#local .pick{display:block;width:100%;font:inherit;font-size:.93rem;line-height:1.4;min-height:44px;color:var(--brand);padding:10px 6px;border:1px solid var(--line);border-radius:10px;font-weight:650;text-align:center;text-decoration:none}
 #local .primary,#library .import-btn,#local button.selected{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 #library .import-btn{margin:16px 0 22px}
@@ -145,3 +159,6 @@
 #local .explain>b{display:block;margin-top:9px}
 #local .fill-reference{margin:7px 0 10px}
 #local .fill-reference li{margin:5px 0}
+#local .wx-url-box{margin:8px 0 4px;padding:10px 12px;border:1px solid var(--strong-line);border-radius:10px;background:var(--soft);display:grid;gap:8px}
+#local .wx-url-box small{color:var(--ink)}
+#local .wx-url-box button{margin:0;background:var(--paper);border-color:var(--strong-line);color:var(--brand)}

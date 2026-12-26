@@ -160,6 +160,13 @@ const initial=url.get('topic');
 const android=document.body.dataset.screen==='bank';
 const mistakesOnly=url.get('mode')==='mistakes';
 const reciteMode=url.get('recite')==='1';
+const shuffleMode=url.get('shuffle')==='1';
+const shuffleRank=new Map();
+if(shuffleMode){
+ const ids=qs.map(q=>q.id);
+ for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ ids.forEach((id,i)=>shuffleRank.set(id,i));
+}
 const mobileMap=android&&!byTopic[initial]&&!chapterNames[url.get('chapter')]&&!url.has('source')&&url.get('play')!=='1';
 let chapter=byTopic[initial]?.id.slice(0,2)||(chapterNames[url.get('chapter')]?url.get('chapter'):'');
 let selected=byTopic[initial]?new Set([initial]):null, page=0;
@@ -198,6 +205,7 @@ function visible(){
    (!state.value||(state.value==='open'?!done[q.id]:done[q.id]))&&
    (!term||[q.stem,...(!mistakesOnly?[q.answer,q.key?.join('、')]:[]),q.test,q.ref,...related.map(t=>byTopic[t].title),...(q.options||[]),...(q.components||[])].join(' ').toLowerCase().includes(term));
  });
+ if(shuffleMode)return results.sort((a,b)=>(shuffleRank.get(a.id)??0)-(shuffleRank.get(b.id)??0));
  if(source.value==='雨课堂自主学习作业')return results.sort((a,b)=>a.slide-b.slide);
  if(source.value&&results[0]?.test===source.value)return results.sort((a,b)=>a.num-b.num);
  return results;
