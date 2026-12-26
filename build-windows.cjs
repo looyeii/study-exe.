@@ -23,7 +23,7 @@ async function main(){
  for(const arch of requested.length?requested:['x64','arm64']){
   const other=arch==='x64'?'arm64':'x64';
   const files=[...require('./package.json').build.files,`!**/node_modules/onnxruntime-node/bin/**/win32/${other}/**/*`];
-  await build({projectDir:__dirname,targets:Platform.WINDOWS.createTarget(['nsis'],Arch[arch]),publish:'never',config:{files,directories:{output:`dist/${arch}`},publish:{provider:'generic',url:'https://looyeii.github.io/study-exe./'},nsis:{artifactName:`CoursePocket-Setup-\${version}-${arch}.\${ext}`,buildUniversalInstaller:false}}});
+  await build({projectDir:__dirname,targets:Platform.WINDOWS.createTarget(['nsis'],Arch[arch]),publish:'never',config:{files,directories:{output:`dist/${arch}`},publish:{provider:'generic',url:'https://github.com/looyeii/study-exe./releases/latest/download/'},nsis:{artifactName:`CoursePocket-Setup-\${version}-${arch}.\${ext}`,buildUniversalInstaller:false}}});
  }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -65,7 +65,7 @@
     ],
     "publish": {
       "provider": "generic",
-      "url": "https://looyeii.github.io/study-exe./"
+      "url": "https://github.com/looyeii/study-exe./releases/latest/download/"
     },
     "win": {
       "target": [
