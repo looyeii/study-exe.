@@ -840,23 +840,32 @@ dialog.desk-cmdk::backdrop { background: var(--backdrop); backdrop-filter: blur(
 .d-home-art .art-main {
   position: absolute; width: 168px; height: 168px; object-fit: contain;
   filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--hero-ink) 20%, transparent));
+  transition: transform .3s ease;
 }
-.d-home-import-files { position: absolute; width: 158px; height: 150px; }
-.d-home-file {
-  position: absolute; top: 4px; width: 88px; height: 112px;
-  display: flex; align-items: flex-start; justify-content: center; padding-top: 19px;
-  border: 1px solid var(--hero-line); border-radius: 12px;
-  background: var(--paper); color: var(--ink); box-shadow: var(--shadow-md);
-  font-weight: 650; font-size: 14px;
+.d-home-import-art .art-halo {
+  background:
+    radial-gradient(circle at 38% 32%, color-mix(in srgb, var(--paper) 82%, transparent), color-mix(in srgb, var(--paper) 42%, transparent) 68%, transparent 100%);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--paper) 72%, transparent),
+    0 0 0 9px color-mix(in srgb, var(--paper) 16%, transparent),
+    0 22px 48px color-mix(in srgb, var(--hero-ink) 16%, transparent);
 }
-.d-home-file-word { left: 10px; transform: rotate(-13deg); }
-.d-home-file-pdf { right: 10px; top: 12px; transform: rotate(13deg); }
-.d-home-upload-icon {
-  position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
-  width: 74px; height: 74px; border-radius: 20px; display: grid; place-items: center;
-  background: var(--brand); color: var(--on-brand); box-shadow: var(--shadow-md);
+.d-home-import-art .art-main {
+  width: 182px; height: 182px;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 14px 22px color-mix(in srgb, var(--hero-ink) 22%, transparent));
 }
-.d-home-upload-icon svg { width: 42px; height: 42px; }
+.d-home-slide.is-active .d-home-import-art .art-main {
+  animation: home-art-pop .42s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes home-art-pop {
+  from { opacity: 0; transform: translateY(8px) scale(.94); }
+  to { opacity: 1; transform: translateY(-2px) scale(1); }
+}
+:root[data-theme=dark] .d-home-import-art .art-halo {
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--brand) 22%, var(--paper)), color-mix(in srgb, var(--paper) 55%, transparent));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 28%, transparent), 0 22px 50px #00000055;
+}
 
 .d-home-carousel-controls {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1483,15 +1492,64 @@ body.d-import .desk-main { padding-top: 28px; }
 #local input[type=checkbox] { width: auto; }
 
 /* Local-bank map view: compact, desktop-style filters instead of full-width bars. */
-#local:has(#find) > .row:has(> select) {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-  align-items: center; margin: 11px 0 0;
+#local:has(#find) > .local-filters {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  align-items: center; margin: 12px 0 0;
 }
-#local:has(#find) > .row:has(> select) > * { width: 100%; }
-#local:has(#find) > .row:has(#scope) { grid-template-columns: minmax(0, 260px) auto; justify-content: start; }
-#local:has(#find) > .row:has(#scope) label { display: inline-flex; align-items: center; gap: 5px; margin: 0 !important; font-weight: 500 !important; color: var(--muted); }
+#local:has(#find) > .local-filters > * { width: 100%; margin: 0; grid-column: auto; }
 #local:has(#find) > #find { margin-top: 10px; }
-#local:has(#find) > #start { margin-top: 11px; }
+#local:has(#find) > .local-actions-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  margin-top: 12px;
+}
+#local:has(#find) .local-start-group {
+  display: inline-flex; align-items: stretch; flex: 0 0 auto;
+  border-radius: 11px; overflow: hidden;
+  border: 1px solid var(--brand);
+  background: var(--paper);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--brand) 20%, transparent);
+  transition: box-shadow .16s ease, transform .14s ease;
+}
+#local:has(#find) .local-start-group:hover {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand) 28%, transparent);
+}
+#local:has(#find) .local-start-group > button {
+  margin: 0 !important; border: 0 !important; border-radius: 0 !important;
+  min-height: 38px; padding: 7px 16px; width: auto; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+#local:has(#find) .local-start-group > #shuffle {
+  background: color-mix(in srgb, var(--brand) 12%, var(--paper)) !important;
+  color: var(--brand) !important;
+  border-left: 1px solid color-mix(in srgb, var(--brand) 26%, transparent) !important;
+  padding: 7px 14px; font-weight: 650;
+}
+#local:has(#find) .local-start-group > #shuffle:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand) 22%, var(--paper)) !important;
+}
+:root[data-theme=dark] #local:has(#find) .local-start-group > #shuffle {
+  background: color-mix(in srgb, var(--brand) 18%, var(--paper)) !important;
+}
+:root[data-theme=dark] #local:has(#find) .local-start-group > #shuffle:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--brand) 28%, var(--paper)) !important;
+}
+#local:has(#find) .local-secondary-actions {
+  display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin: 0;
+}
+#local:has(#find) .local-secondary-actions > button {
+  flex: 0 1 auto; width: auto; margin: 0; min-height: 38px; padding: 7px 14px;
+  background: var(--paper); border-color: var(--line);
+}
+#local:has(#find) .local-secondary-actions > button:hover:not(:disabled) {
+  background: var(--soft); border-color: var(--strong-line); color: var(--brand);
+}
+#local:has(#find) .local-secondary-actions > #reset { color: var(--warm); }
+#local:has(#find) .local-secondary-actions > #reset:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--warm) 12%, var(--paper));
+  border-color: color-mix(in srgb, var(--warm) 35%, var(--line));
+  color: var(--warm);
+}
 #local:has(#find) > .row:has(> button) { gap: 8px; margin-top: 8px; }
 #local:has(#find) > .row:has(> button) > button { flex: 0 1 auto; width: auto; }
 #local:has(#find) > .branches { margin: 15px 0 0; }
@@ -1529,6 +1587,7 @@ body.d-import .desk-main { padding-top: 28px; }
   .d-home-slide { grid-template-columns: minmax(0, 1fr) minmax(230px, 300px); }
   .d-home-art .art-halo { width: 178px; height: 178px; }
   .d-home-art .art-main { width: 150px; height: 150px; }
+  .d-home-import-art .art-main { width: 162px; height: 162px; }
 }
 @media (max-width: 1180px) {
   .d-home-hero { padding: 28px; }
@@ -1553,7 +1612,7 @@ body.d-import .desk-main { padding-top: 28px; }
   .d-home-art { min-height: 174px; }
   .d-home-art .art-halo { width: 160px; height: 160px; }
   .d-home-art .art-main { width: 144px; height: 144px; }
-  .d-home-import-files { transform: scale(.88); }
+  .d-home-import-art .art-main { width: 150px; height: 150px; }
   .d-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .d-course-card:last-child { grid-column: 1 / -1; min-height: 230px; }
   .d-hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1599,6 +1658,8 @@ body.d-import .desk-main { padding-top: 28px; }
   .desk-history { display: none; }
   .desk-crumbs { font-size: 11.5px; }
   #local:has(#privacy) { display: block; }
+  #local:has(#find) > .local-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #local:has(#find) > .local-filters > #scope { grid-column: 1 / -1; }
   #library:has(.book) { grid-template-columns: 1fr; }
 }
 

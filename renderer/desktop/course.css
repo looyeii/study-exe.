@@ -168,15 +168,59 @@ body.desk-course .map-actions :is(a, button):hover {
   background: var(--cs-soft);
   color: var(--cs-accent);
 }
+body.desk-course .map-actions .map-primary-group {
+  display: inline-flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  border: 1px solid var(--cs-accent);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--cs-accent) 20%, transparent);
+  transition: box-shadow .16s ease, transform .14s ease;
+}
+body.desk-course .map-actions .map-primary-group:hover {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--cs-accent) 28%, transparent);
+}
+body.desk-course .map-actions .map-primary-group > a {
+  border: 0;
+  border-radius: 0;
+  min-height: 38px;
+}
 body.desk-course .map-actions .map-primary {
   background: var(--cs-accent);
   border-color: var(--cs-accent);
   color: var(--on-brand, #fff);
+  padding: 7px 16px;
 }
 body.desk-course .map-actions .map-primary:hover {
   background: color-mix(in srgb, var(--cs-accent) 86%, var(--ink));
   border-color: transparent;
   color: var(--on-brand, #fff);
+}
+body.desk-course .map-actions .map-shuffle {
+  background: color-mix(in srgb, var(--cs-accent) 12%, var(--paper));
+  color: var(--cs-accent);
+  border-left: 1px solid color-mix(in srgb, var(--cs-accent) 28%, transparent);
+  padding: 7px 14px;
+  font-weight: 650;
+}
+body.desk-course .map-actions .map-shuffle:hover {
+  background: color-mix(in srgb, var(--cs-accent) 22%, var(--paper));
+  color: var(--cs-accent);
+}
+:root[data-theme=dark] body.desk-course .map-actions .map-shuffle {
+  background: color-mix(in srgb, var(--cs-accent) 18%, var(--paper));
+}
+:root[data-theme=dark] body.desk-course .map-actions .map-shuffle:hover {
+  background: color-mix(in srgb, var(--cs-accent) 28%, var(--paper));
+}
+body.desk-course .map-actions .map-shuffle .map-btn-icon {
+  flex: none;
+  transition: transform .18s ease;
+}
+body.desk-course .map-actions .map-shuffle:hover .map-btn-icon {
+  transform: scale(1.08);
 }
 body.desk-course .map-actions :is(#reset-practice, [data-reset-practice]) { color: var(--warm); }
 body.desk-course .map-actions :is(#reset-practice, [data-reset-practice]):hover {

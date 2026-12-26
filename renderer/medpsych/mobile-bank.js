@@ -161,8 +161,10 @@ function renderBankMap(){
   const total=pool.filter(q=>linkedTopics(q).some(t=>t.startsWith(id))).length;
   return {href:bankLink({...mode,chapter:id}),label:title,meta:total+' 道题',id};
  });
- const actions='<nav class="map-actions" aria-label="刷题入口"><a class="map-primary" href="'+bankLink({...mode,play:'1'})+'">'+
+ const shuffleIcon='<svg class="map-btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
+ const actions='<nav class="map-actions" aria-label="刷题入口"><div class="map-primary-group"><a class="map-primary" href="'+bankLink({...mode,play:'1'})+'">'+
   (mistakesOnly?'重做全部错题':'直接刷题')+'</a>'+
+  '<a class="map-shuffle" href="'+bankLink({...mode,play:'1',shuffle:'1'})+'" title="打乱题目顺序刷题">'+shuffleIcon+'<span>乱序刷题</span></a></div>'+
   '<a href="'+bankLink({...mode,play:'1',recite:'1'})+'">背题模式</a>'+
   (mistakesOnly?'<a href="bank.html">返回题库</a>':'<a href="?mode=mistakes">错题集 <span class="mistake-count">'+count+'</span></a>'+
    '<button type="button" data-reset-practice>一键重做</button>')+'</nav>'+
@@ -183,7 +185,7 @@ function renderBankMap(){
 }
 
 function updateMobilePosition(filtered){
- const scope=mistakesOnly?'错题集':chapter?chapterNames[chapter]:source.value||'全部章节';
+ const scope=(typeof shuffleMode!=='undefined'&&shuffleMode?'乱序 · ':'')+(mistakesOnly?'错题集':chapter?chapterNames[chapter]:source.value||'全部章节');
  const links=mistakesOnly?{mode:'mistakes'}:{};
  practiceScope.innerHTML='<a href="'+bankLink(links)+'">‹ '+(mistakesOnly?'错题集':'题库导图')+'</a><span>'+text(scope)+'</span>';
  positionSelect.innerHTML=filtered.map((q,i)=>'<option value="'+i+'">'+(i+1)+' / '+filtered.length+'</option>').join('')||

@@ -29,7 +29,7 @@
  // The course maps and review sessions keep their original filters and navigation.
  const isMap=phys?bankMapMode:mobileMap;
  if(isMap)return;
- const ordinary=!params.has('mode')&&!params.has('fav')&&params.get('recite')!=='1';
+ const ordinary=!params.has('mode')&&!params.has('fav')&&params.get('recite')!=='1'&&params.get('shuffle')!=='1';
  const questions=()=>phys?list:visible();
  const renderPage=phys?render:draw;
  let current=questions()[page*size]?.id;

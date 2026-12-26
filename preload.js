@@ -271,6 +271,8 @@ window.addEventListener('mouseup', e => { if (e.button === 3) history.back(); el
   });
   contextBridge.exposeInMainWorld('BankFiles', {
     readPage:(id,url)=>ipcRenderer.send('desktop-files:read',String(id),String(url)),
+    readImage:url=>ipcRenderer.invoke('desktop-files:read-image',String(url)),
+    capturePage:url=>ipcRenderer.invoke('desktop-files:capture',String(url)),
     output:(title,json,share)=>ipcRenderer.send('desktop-files:output',String(title),String(json),!!share),
     onReply:callback=>{bankReply=callback;},
     saveBackup:json=>ipcRenderer.invoke('desktop-files:backup-save',json),
