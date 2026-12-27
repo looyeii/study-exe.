@@ -33,10 +33,16 @@ const MIME = {
   '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.map': 'application/json'
 };
 
-protocol.registerSchemesAsPrivileged([{
-  scheme: 'app',
-  privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true, codeCache: true, allowServiceWorkers: true }
-}]);
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'app',
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true, codeCache: true, allowServiceWorkers: true }
+  },
+  {
+    scheme: 'wb-sdk',
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true }
+  }
+]);
 
 /* ---------- 持久化：窗口状态 / 更新地址 ---------- */
 const stateFile = () => path.join(app.getPath('userData'), 'desktop-state.json');

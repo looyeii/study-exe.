@@ -1,6 +1,7 @@
 'use strict';
-const {app, BrowserWindow, ipcMain, dialog, session}=require('electron');
+const {app, BrowserWindow, ipcMain, dialog, session, net}=require('electron');
 const path=require('node:path');
+const fs=require('node:fs');
 const address="https://course-pocket-30306.app.workbuddy.host/?sharecode=FUFA6J3P4A";
 const origin=new URL(address).origin;
 const isCloud=u=>{try{return new URL(u).origin===origin}catch{return false}};
@@ -9,6 +10,119 @@ const isStudyPage=u=>{try{const parsed=new URL(u);return parsed.protocol==='app:
 const syncAddress=mode=>{const u=new URL(address);u.searchParams.set('deviceSync',mode);u.searchParams.set('syncV','2');u.searchParams.set('_t',String(Date.now()));return u.href};
 const cloudAddress=()=>{const u=new URL(address);u.searchParams.set('syncV','2');u.searchParams.set('_t',String(Date.now()));return u.href};
 const MAX_SYNC_BYTES=17*1024*1024;
+
+/* Official WorkBuddy CDN scripts: mirror fallback + disk cache + bundled verbatim fallback.
+   Prevents "官方 SDK 加载失败" when cdn.jsdelivr.net returns 403/timeout on some networks or proxies. */
+const SDK_PATH_RE=/^\/npm\/(@tencent-ai\/workbuddy-(?:cloud-sdk|analytics)@[a-zA-Z0-9._-]+\/[a-zA-Z0-9._/-]+\.js)$/;
+const SDK_PRIMARY_MIRRORS=['https://fastly.jsdelivr.net/npm/','https://cdn.jsdelivr.net/npm/','https://gcore.jsdelivr.net/npm/'];
+const SDK_FALLBACK_MIRRORS=['https://unpkg.com/'];
+const SDK_MEM_TTL_MS=30*60*1000;
+const BUNDLED_CLOUD_SDK=path.join(__dirname,'vendor','workbuddy-cloud-sdk.global.js');
+const sdkSessions=new WeakSet();
+const sdkMemCache=new Map();
+
+const isValidSdkJs=(text,isCloudSdk)=>typeof text==='string'&&text.length>50&&!/^\s*</.test(text)&&(!isCloudSdk||(text.includes('WorkBuddyCloud')&&text.includes('createWorkBuddyCloud')));
+const sdkCacheFile=pkgPath=>path.join(app.getPath('userData'),'cloud-sdk-cache',pkgPath.replace(/[^a-zA-Z0-9._-]+/g,'_'));
+
+function readCachedSdk(pkgPath,isCloudSdk){
+ try{
+  const text=fs.readFileSync(sdkCacheFile(pkgPath),'utf8');
+  if(isValidSdkJs(text,isCloudSdk))return text;
+ }catch{}
+ if(isCloudSdk){
+  try{
+   const text=fs.readFileSync(BUNDLED_CLOUD_SDK,'utf8');
+   if(isValidSdkJs(text,true))return text;
+  }catch{}
+ }
+ return null;
+}
+
+function writeCachedSdk(pkgPath,text){
+ try{
+  const file=sdkCacheFile(pkgPath);
+  fs.mkdirSync(path.dirname(file),{recursive:true});
+  const tmp=file+'.tmp';
+  fs.writeFileSync(tmp,text,'utf8');
+  fs.renameSync(tmp,file);
+ }catch{}
+}
+
+function fetchMirror(url,isCloudSdk,ms,signal){
+ const ac=new AbortController();
+ const onAbort=()=>ac.abort();
+ if(signal){if(signal.aborted)ac.abort();else signal.addEventListener('abort',onAbort,{once:true})}
+ const timer=setTimeout(()=>ac.abort(),ms);
+ return net.fetch(url,{signal:ac.signal,cache:'no-store'}).then(async res=>{
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const text=await res.text();
+  if(!isValidSdkJs(text,isCloudSdk))throw Error('Invalid SDK payload');
+  return text;
+ }).finally(()=>{clearTimeout(timer);if(signal)signal.removeEventListener('abort',onAbort)});
+}
+
+async function resolveOfficialSdk(pkgPath,isCloudSdk){
+ const hit=sdkMemCache.get(pkgPath);
+ if(hit&&Date.now()-hit.at<SDK_MEM_TTL_MS)return hit.text;
+ const groupAc=new AbortController();
+ let text=null;
+ try{
+  text=await Promise.any(SDK_PRIMARY_MIRRORS.map(base=>fetchMirror(base+pkgPath,isCloudSdk,isCloudSdk?4000:3000,groupAc.signal)));
+ }catch{}finally{groupAc.abort()}
+ if(!text&&isCloudSdk){
+  for(const base of SDK_FALLBACK_MIRRORS){
+   try{text=await fetchMirror(base+pkgPath,true,4000);if(text)break}catch{}
+  }
+ }
+ if(text){
+  sdkMemCache.set(pkgPath,{text,at:Date.now()});
+  writeCachedSdk(pkgPath,text);
+  return text;
+ }
+ const cached=readCachedSdk(pkgPath,isCloudSdk);
+ if(cached){
+  sdkMemCache.set(pkgPath,{text:cached,at:Date.now()});
+  return cached;
+ }
+ return null;
+}
+
+function installSdkFallback(store){
+ if(sdkSessions.has(store))return;
+ sdkSessions.add(store);
+ store.protocol.handle('wb-sdk',async req=>{
+  let pathname='';
+  try{pathname=new URL(req.url).pathname}catch{}
+  const match=SDK_PATH_RE.exec(pathname);
+  if(!match||pathname.includes('..')){
+   return new Response('Not Found',{status:404,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+  }
+  const pkgPath=match[1];
+  const isCloudSdk=pkgPath.startsWith('@tencent-ai/workbuddy-cloud-sdk@');
+  const js=await resolveOfficialSdk(pkgPath,isCloudSdk);
+  if(!js){
+   return new Response('/* official sdk unavailable */',{
+    status:isCloudSdk?502:200,
+    headers:{'Content-Type':'application/javascript; charset=utf-8','Access-Control-Allow-Origin':'*','Cache-Control':'no-store'}
+   });
+  }
+  return new Response(js,{
+   status:200,
+   headers:{'Content-Type':'application/javascript; charset=utf-8','Access-Control-Allow-Origin':'*','Cache-Control':'no-store'}
+  });
+ });
+ store.webRequest.onBeforeRequest({urls:['https://cdn.jsdelivr.net/npm/@tencent-ai/*']},(details,callback)=>{
+  try{
+   const parsed=new URL(details.url);
+   if(SDK_PATH_RE.test(parsed.pathname)&&!parsed.pathname.includes('..')){
+    callback({redirectURL:'wb-sdk://cdn'+parsed.pathname});
+    return;
+   }
+  }catch{}
+  callback({});
+ });
+}
+
 function attach(parent){
  const owner=parent.webContents;
  let popup=null,popupOpening=false;
@@ -16,6 +130,7 @@ function attach(parent){
  const checkedSender=event=>event.sender===owner&&event.senderFrame===owner.mainFrame&&isStudyPage(owner.getURL());
  const partition='persist:course-pocket-cloud';
  const store=session.fromPartition(partition);
+ installSdkFallback(store);
  const flushSession=()=>{try{store.flushStorageData()}catch{}};
  const onBeforeQuit=()=>flushSession();
  app.on('before-quit',onBeforeQuit);
@@ -117,6 +232,11 @@ function attach(parent){
    }
   });
   secure(wc);
+  wc.on('before-input-event',(event,inp)=>{
+    if(inp.type==='keyDown'&&(inp.code==='F5'||((inp.control||inp.meta)&&inp.code==='KeyR'))){
+      event.preventDefault();sdkMemCache.clear();wc.reload();
+    }
+  });
   wc.on('did-finish-load',async()=>{
     if(!current()||account)return;
     try{if(!await run('attach',info)&&current())dialog.showErrorBox('云题库','页面暂时不可用，请检查网络后重新打开。')}catch{}
