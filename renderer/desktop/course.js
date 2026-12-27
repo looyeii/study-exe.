@@ -29,6 +29,9 @@
     const dock = document.querySelector('.app-bar .rail-dock') || document.querySelector('.rail-dock');
     if (!layout || !dock || layout.querySelector('.course-rail')) return;
 
+    for (const orphan of layout.querySelectorAll(':scope > details.rail')) {
+      if (!dock.contains(orphan)) dock.append(orphan);
+    }
     const rails = [...dock.querySelectorAll('details.rail')];
     const aside = document.createElement('aside');
     aside.className = 'course-rail';
@@ -244,9 +247,11 @@
           applyMapProgress(mapRoot, doneScoped, scoped.length);
         }
         for (const nodeEl of bankMap.querySelectorAll('.branches .map-node')) {
-          const id = nodeEl.querySelector('.node-index')?.textContent?.trim();
+          const id = nodeEl.dataset.chapterId || nodeEl.querySelector('.node-index')?.textContent?.trim();
           if (!id) continue;
-          const chQuestions = scoped.filter((q) => linkedTopics(q).some((t) => t.startsWith(id)));
+          const chQuestions = id === 'exam'
+            ? scoped.filter((q) => q.topic === 'exam')
+            : scoped.filter((q) => linkedTopics(q).some((t) => t.startsWith(id)));
           const chDone = chQuestions.filter((q) => Boolean(done[q.id])).length;
           applyNodeProgress(nodeEl, chDone, chQuestions.length);
         }
@@ -269,8 +274,8 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(run, 0), { once: true });
+    document.addEventListener('DOMContentLoaded', () => queueMicrotask(run), { once: true });
   } else {
-    setTimeout(run, 0);
+    queueMicrotask(run);
   }
 })();

@@ -1,10 +1,9 @@
-@font-face{font-family:"Physiology Sans";src:url("noto-sans-sc.ttf") format("truetype");font-weight:100 900;font-display:block}
-@font-face{font-family:"Physiology Serif";src:url("study-serif.woff2") format("woff2");font-weight:400 750;font-display:block}
+@font-face{font-family:"Physiology Sans";src:url("noto-sans-sc.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Physiology Serif";src:url("study-serif.woff2") format("woff2");font-weight:400 750;font-display:swap}
 :root{--mobile-font:system-ui,Roboto,"Physiology Sans",sans-serif;--app-width:850px;--bar-h:58px;--tabs-h:65px}
 :root[data-font=sans]{--mobile-font:"Physiology Sans",system-ui,sans-serif}
 :root[data-font=serif]{--mobile-font:"Physiology Serif","Physiology Sans",serif}
 :root[data-font=imported]{--mobile-font:"Study Imported",system-ui,"Physiology Sans",sans-serif}
-:root[data-font-loading="1"] body{visibility:hidden!important}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg);font-size:16px}

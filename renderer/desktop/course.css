@@ -3157,3 +3157,141 @@ body.desk-course[data-screen="checklist"] .app-bar .rail-dock,
 body.desk-course[data-screen="checklist"] .layout main > .controls {
   display: none !important;
 }
+
+
+/* --------------------------------------------------------------------------
+   Medical psychology: Exam Blueprint strip & bottom Past Exam card (Desktop)
+   -------------------------------------------------------------------------- */
+body.desk-course .exam-blueprint {
+  margin: 16px 0 6px;
+  padding: 14px 18px;
+  border: 1px solid var(--cs-line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+body.desk-course .exam-blueprint .bp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 11px;
+}
+body.desk-course .exam-blueprint .bp-head strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: .01em;
+}
+body.desk-course .exam-blueprint .bp-head span {
+  font-size: 12px;
+  color: var(--muted);
+}
+body.desk-course .exam-blueprint .bp-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 1180px) {
+  body.desk-course .exam-blueprint .bp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+body.desk-course .exam-blueprint .bp-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color .14s ease, background .14s ease;
+}
+body.desk-course .exam-blueprint .bp-chip:hover {
+  border-color: var(--cs-accent);
+  background: var(--cs-soft);
+}
+body.desk-course .exam-blueprint .bp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+body.desk-course .exam-blueprint .bp-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.desk-course .exam-blueprint .bp-score {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.desk-course .exam-blueprint .bp-detail {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+body.desk-course .study-map .branches li:has(.is-exam-paper) {
+  grid-column: 1 / -1;
+}
+body.desk-course .study-map .map-node.is-exam-paper {
+  border-color: var(--cs-line);
+  background: linear-gradient(108deg, var(--paper) 0%, color-mix(in srgb, var(--cs-soft) 55%, var(--paper)) 100%);
+}
+body.desk-course .study-map .map-node.is-exam-paper:hover {
+  border-color: var(--cs-accent);
+  background: var(--cs-soft);
+}
+body.desk-course .study-map .node-index.is-exam-badge {
+  min-width: 40px;
+  padding: 0 8px;
+  background: var(--cs-accent);
+  color: var(--on-brand);
+  font-size: 11.5px;
+  letter-spacing: .03em;
+}
+
+/* Self-study structured paragraph tags in Medical Psychology checklist */
+body.desk-course .item p.pt-block {
+  margin: 11px 0;
+  line-height: 1.85;
+}
+body.desk-course .item .pt-tag {
+  display: inline-block;
+  padding: 1px 8px;
+  margin: 0 8px 0 0;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.6;
+  vertical-align: 1px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  border: 1px solid var(--cs-line);
+}
+body.desk-course .item .pt-tag[data-kind="warn"] {
+  background: var(--bad-bg);
+  color: var(--bad-label);
+  border-color: var(--bad-line);
+}
+body.desk-course .item .pt-tag[data-kind="formula"] {
+  background: var(--good-bg);
+  color: var(--good-label);
+  border-color: var(--good-line);
+}
+body.desk-course .item .pt-tag[data-kind="case"] {
+  background: var(--soft);
+  color: var(--brand);
+  border-color: var(--line);
+}

@@ -531,6 +531,7 @@
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   }).then(init).catch(error => {
+    $('load-status').hidden = false;
     $('load-status').textContent = '医学英语资料载入失败，请重新打开本页。';
     console.error(error);
   });

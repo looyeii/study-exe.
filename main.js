@@ -43,7 +43,7 @@ const stateFile = () => path.join(app.getPath('userData'), 'desktop-state.json')
 const feedFile = () => path.join(app.getPath('userData'), 'update-feeds.json');
 function readJson(file, fallback) { try { return { ...fallback, ...JSON.parse(fs.readFileSync(file, 'utf8')) } } catch { return { ...fallback } } }
 function writeJson(file, data) { try { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(data, null, 2)) } catch (e) { console.error('[state]', e.message) } }
-let deskState = { bounds: null, maximized: true, zoom: 1 };
+let deskState = { bounds: null, maximized: true, zoom: 1, bgColor: '', overlay: null };
 let feeds = { addresses: [], current: '' };
 function loadAll() { deskState = readJson(stateFile(), deskState); feeds = readJson(feedFile(), feeds) }
 function saveState(patch) { deskState = { ...deskState, ...patch }; writeJson(stateFile(), deskState) }
@@ -59,7 +59,7 @@ function resolvePath(rawUrl) {
   return abs;
 }
 const IMMUTABLE_EXTS = new Set(['.woff2', '.woff', '.ttf', '.otf', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico', '.wasm']);
-const STATIC_EXTS = new Set(['.css', '.js', '.mjs']);
+const STATIC_EXTS = new Set(['.css', '.js', '.mjs', '.json']);
 
 async function handleApp(req) {
   const notFound = () => new Response('Not Found', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
@@ -165,7 +165,7 @@ function createWindow() {
     icon: path.join(__dirname, 'build', 'icon.png'),
     show: false, titleBarStyle: 'hidden',
     titleBarOverlay: { ...overlay, height: 56 }, // 原生 最小化/最大化/关闭（Win11 有贴靠布局）
-    backgroundColor: nativeTheme.shouldUseDarkColors ? '#10151a' : '#f3f5f2',
+    backgroundColor: (/^#[0-9a-f]{6}$/i.test(deskState.bgColor || '') ? deskState.bgColor : (nativeTheme.shouldUseDarkColors ? '#10151a' : '#f3f5f2')),
     autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false }
   });
@@ -229,7 +229,11 @@ else {
     app.setAppUserModelId('com.looye.courses');
     loadAll();
     Menu.setApplicationMenu(null);
-    if (nativeTheme.shouldUseDarkColors) overlay = { color: '#181f26', symbolColor: '#e8eef2' };
+    if (deskState.overlay && /^#[0-9a-f]{6}$/i.test(deskState.overlay.color || '') && /^#[0-9a-f]{6}$/i.test(deskState.overlay.symbolColor || '')) {
+      overlay = { color: deskState.overlay.color, symbolColor: deskState.overlay.symbolColor };
+    } else if (nativeTheme.shouldUseDarkColors) {
+      overlay = { color: '#181f26', symbolColor: '#e8eef2' };
+    }
     protocol.handle('app', handleApp);
     // Android WebView bridges -> desktop IPC (CloudImport, cloud keys, ImportRuntime).
     cloudBridge.attach({ app, ipcMain, BrowserWindow, net, safeStorage: require('electron').safeStorage });
@@ -248,10 +252,19 @@ else {
       nativeTheme.themeSource = theme === 'dark' ? 'dark' : theme === 'light' ? 'light' : 'system';
       if (nativeTheme.themeSource === 'system') systemDarkCache = nativeTheme.shouldUseDarkColors;
     });
-    ipcMain.on('desk:colors', (_e, bg, fg) => {
-      if (/^#[0-9a-f]{3,8}$/i.test(bg || '')) overlay.color = bg;
-      if (/^#[0-9a-f]{3,8}$/i.test(fg || '')) overlay.symbolColor = fg;
-      applyOverlay();
+    ipcMain.on('desk:colors', (_e, bg, fg, pageBg) => {
+      let changed = false;
+      if (/^#[0-9a-f]{3,8}$/i.test(bg || '') && overlay.color !== bg) { overlay.color = bg; changed = true; }
+      if (/^#[0-9a-f]{3,8}$/i.test(fg || '') && overlay.symbolColor !== fg) { overlay.symbolColor = fg; changed = true; }
+      if (changed) applyOverlay();
+      if (/^#[0-9a-f]{6}$/i.test(pageBg || '')) {
+        if (mainWindow && !mainWindow.isDestroyed()) try { mainWindow.setBackgroundColor(pageBg); } catch {}
+        if (deskState.bgColor !== pageBg || changed) {
+          saveState({ bgColor: pageBg, overlay: { ...overlay } });
+        }
+      } else if (changed) {
+        saveState({ overlay: { ...overlay } });
+      }
     });
     ipcMain.on('win:fullscreen-toggle', () => mainWindow && mainWindow.setFullScreen(!mainWindow.isFullScreen()));
     ipcMain.on('win:max-toggle', () => mainWindow && (mainWindow.isMaximized() ? mainWindow.unmaximize() : mainWindow.maximize()));
