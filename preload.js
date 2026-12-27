@@ -11,7 +11,11 @@ try { appVersion = String(ipcRenderer.sendSync('app:version-sync') || '') } catc
 contextBridge.exposeInMainWorld('DesktopApp', { version: () => appVersion });
 let systemDark = false;
 try { systemDark = ipcRenderer.sendSync('study:dark-sync') === true } catch {}
-contextBridge.exposeInMainWorld('StudyAppearance', { isSystemDark: () => systemDark, setTheme: theme => ipcRenderer.send('study:theme', theme) });
+contextBridge.exposeInMainWorld('StudyAppearance', {
+  isSystemDark: () => systemDark,
+  setTheme: theme => ipcRenderer.send('study:theme', theme),
+  setColors: (barBg, barFg, pageBg) => ipcRenderer.send('desk:colors', barBg, barFg, pageBg)
+});
 ipcRenderer.on('study:dark-changed', (_e, dark) => { systemDark = dark === true });
 
 // Windows 自动更新桥：设置页「应用更新」卡片直接可用（electron-updater）
@@ -39,7 +43,8 @@ function reportColors() {
   const barBg = topbar ? getComputedStyle(topbar).backgroundColor : '';
   const b = toHex(barBg && !/transparent/i.test(barBg) ? barBg : cs.getPropertyValue('--paper').trim() || bs.backgroundColor);
   const f = toHex(cs.getPropertyValue('--ink').trim() || bs.color);
-  if (b || f) ipcRenderer.send('desk:colors', b, f);
+  const p = toHex(cs.getPropertyValue('--bg').trim() || bs.backgroundColor);
+  if (b || f || p) ipcRenderer.send('desk:colors', b, f, p);
 }
 function installDesktopChrome() {
   if (document.documentElement.dataset.deskChrome) return;

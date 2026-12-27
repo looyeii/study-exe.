@@ -38,31 +38,24 @@ function readAppearance() {
 }
 
 let appearance = readAppearance();
-let fontGuardStyle = null;
-let fontGuardTimer = 0;
 let customFace = null;
 let customFileName = '';
 let customFontPromise = null;
 
-function ensureFontGuardStyle() {
-  if (fontGuardStyle) return;
-  const style = document.createElement('style');
-  style.textContent = ':root[data-font-loading="1"] body{visibility:hidden!important}';
-  (document.head || document.documentElement).appendChild(style);
-  fontGuardStyle = style;
-}
+const DESK_THEME_COLORS = {
+  light: ['#ffffff', '#1f2c27', '#f3f5f2'],
+  warm: ['#fffdf8', '#332a1f', '#f7f2e8'],
+  green: ['#fbfdfb', '#1d3126', '#edf3ee'],
+  blue: ['#fcfdff', '#203140', '#eef3f8'],
+  dark: ['#181f26', '#e8eef2', '#10151a']
+};
 
-function lockFontPaint(timeoutMs) {
-  ensureFontGuardStyle();
-  document.documentElement.dataset.fontLoading = '1';
-  clearTimeout(fontGuardTimer);
-  fontGuardTimer = setTimeout(unlockFontPaint, timeoutMs);
-}
-
-function unlockFontPaint() {
-  clearTimeout(fontGuardTimer);
-  fontGuardTimer = 0;
-  delete document.documentElement.dataset.fontLoading;
+if (isDesktopApp) {
+  const root = document.documentElement;
+  root.classList.add('desk-mode');
+  try {
+    if (localStorage.getItem('desk-sidebar-collapsed') === '1') root.classList.add('sidebar-collapsed');
+  } catch {}
 }
 
 function fontRequest(mode, action) {
@@ -142,35 +135,31 @@ function applyAppearance() {
   }
   const hostTheme = window.DesktopWindow && appearance.theme === 'system' ? 'system' : theme;
   window.StudyAppearance?.setTheme(hostTheme);
+  if (isDesktopApp) {
+    const palette = DESK_THEME_COLORS[theme] || DESK_THEME_COLORS.light;
+    window.StudyAppearance?.setColors?.(palette[0], palette[1], palette[2]);
+  }
 }
 
 function prepareActiveFont() {
   if (appearance.font === 'system') {
-    unlockFontPaint();
     return Promise.resolve();
   }
   if (appearance.font === 'imported') {
-    if (customFace) {
-      unlockFontPaint();
-      return Promise.resolve();
-    }
-    lockFontPaint(650);
+    if (customFace) return Promise.resolve();
     return loadSavedCustomFont().then(ok => {
       if (!ok && appearance.font === 'imported') {
         appearance.font = 'system';
         try { localStorage.setItem(appearanceKey, JSON.stringify(appearance)); } catch {}
         applyAppearance();
       }
-      unlockFontPaint();
     });
   }
   const families = builtinFontFamilies[appearance.font];
   if (families && document.fonts?.check && families.some(f => { try { return document.fonts.check(`16px "${f}"`); } catch { return false; } })) {
-    unlockFontPaint();
     return Promise.resolve();
   }
-  lockFontPaint(350);
-  return loadBuiltinFont(appearance.font).finally(unlockFontPaint);
+  return loadBuiltinFont(appearance.font);
 }
 
 applyAppearance();

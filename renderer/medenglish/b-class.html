@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="/desktop/desktop.css">
   <link rel="stylesheet" href="/medenglish/english.css">
   <script src="/preferences.js"></script>
-  <script defer src="/desktop/desktop-ui.js"></script>
+  <script src="/desktop/desktop-ui.js"></script>
   <script defer src="/medenglish/english.js"></script>
   <link rel="stylesheet" href="/sync.css">
   <script src="/progress.js"></script><script defer src="/sync.js?v=3.1.9"></script>
@@ -27,7 +27,7 @@
         <button type="button" id="phrase-tab" data-tab="phrases" aria-pressed="false">中英互译 <span id="phrase-total">60</span></button>
         <button type="button" id="morph-tab" data-tab="morph" aria-pressed="false">构词法 <span id="morph-total">12 张表</span></button>
       </nav>
-      <p id="load-status" role="status">正在载入复习资料…</p>
+      <p id="load-status" role="status" hidden>正在载入复习资料…</p>
 
       <section id="words-panel" class="english-workspace" hidden aria-label="单词词汇">
         <aside class="english-directory d-card" aria-label="单元目录">

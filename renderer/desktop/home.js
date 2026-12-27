@@ -31,6 +31,7 @@
   function showSlide(index, manual = false) {
     const next = (index + slides.length) % slides.length;
     if (next !== current) {
+      carousel.classList.add('is-ready');
       if (slides[current].contains(document.activeElement)) tabs[next].focus({ preventScroll: true });
       slides.forEach((slide, i) => {
         const active = i === next;

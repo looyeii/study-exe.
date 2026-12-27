@@ -96,7 +96,6 @@
   --display-font: "Study Imported", "Physiology Serif", serif;
   --mobile-font: "Study Imported", system-ui, "Physiology Sans", sans-serif;
 }
-:root[data-font-loading="1"] body { visibility: hidden !important; }
 
 :root[data-theme=warm] {
   color-scheme: light;
@@ -312,6 +311,7 @@
    Base
    -------------------------------------------------------------------------- */
 html { scroll-behavior: smooth; }
+html.desk-mode body,
 body.desk-shell {
   margin: 0 !important;
   padding: var(--desk-topbar-h) 0 0 var(--desk-sidebar-w) !important;
@@ -353,10 +353,14 @@ body.d-ap .sr-only {
 }
 
 /* Desktop-only pages hide the legacy mobile chrome (embedded pages do too). */
+html.desk-mode .app-bar,
+html.desk-mode .mobile-tabs,
+html.desk-mode body > .desk-fs-btn,
 .desk-shell .app-bar,
 .desk-shell .mobile-tabs,
 .desk-shell > .desk-fs-btn { display: none !important; }
 .bank-app main > h1 { display: none !important; }
+html.desk-mode .bank-link,
 .desk-shell .bank-link { display: none !important; }
 
 /* --------------------------------------------------------------------------
@@ -373,9 +377,9 @@ body.d-ap .sr-only {
   border-right: 1px solid var(--sidebar-rule);
   color: var(--ink);
   font-family: var(--ui-font);
-  transition: width .2s ease;
   user-select: none;
 }
+html.desk-animating .desk-sidebar { transition: width .18s ease; }
 .desk-sidebar::after {
   content: "";
   position: absolute;
@@ -801,7 +805,8 @@ dialog.desk-cmdk::backdrop { background: var(--backdrop); backdrop-filter: blur(
   min-width: 0;
   visibility: hidden;
 }
-.d-home-slide.is-active { visibility: visible; animation: home-slide-in .36s ease-out both; }
+.d-home-slide.is-active { visibility: visible; }
+.d-home-hero.is-ready .d-home-slide.is-active { animation: home-slide-in .26s ease-out both; }
 @keyframes home-slide-in {
   from { opacity: 0; transform: translateX(12px); }
   to { opacity: 1; transform: translateX(0); }

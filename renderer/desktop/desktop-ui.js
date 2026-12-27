@@ -50,8 +50,8 @@
       accent: 'var(--course-psych)',
       hub: PATH.checklist,
       links: [
-        { key: 'checklist', label: '复习清单', href: PATH.psychCheck, hint: '11 章' },
-        { key: 'bank', label: '题库', href: PATH.psychBank, hint: '273 题' },
+        { key: 'checklist', label: '复习清单', href: PATH.psychCheck, hint: '5 大考点' },
+        { key: 'bank', label: '题库', href: PATH.psychBank, hint: '346 题' },
         { key: 'mistakes', label: '错题集', href: PATH.psychWrong, hint: '重做' }
       ]
     },
@@ -249,22 +249,21 @@
     </div>
   </div>`;
 
-  /* -------- Mount -------- */
+  /* -------- Mount (runs as soon as document.body exists to prevent layout flash) -------- */
   document.documentElement.classList.add('desk-mode');
-  document.body.classList.add('desk-shell');
-  if (currentCourse) document.body.classList.add('desk-course');
-
-  const shellMarkup = document.createElement('div');
-  shellMarkup.id = 'desk-chrome';
-  shellMarkup.innerHTML = sidebarHtml + topbarHtml;
-  const frag = document.createDocumentFragment();
-  while (shellMarkup.firstChild) frag.appendChild(shellMarkup.firstChild);
-  document.body.insertBefore(frag, document.body.firstChild);
-
-  /* -------- Sidebar collapse -------- */
   const COLLAPSE_KEY = 'desk-sidebar-collapsed';
-  const collapseBtn = $('#desk-collapse');
-  const setCollapsed = (collapsed, persist = true) => {
+  try { if (localStorage.getItem(COLLAPSE_KEY) === '1') document.documentElement.classList.add('sidebar-collapsed'); } catch {}
+
+  let shellMounted = false;
+  let collapseBtn = null;
+  let collapseAnimTimer = 0;
+
+  const setCollapsed = (collapsed, persist = true, animate = false) => {
+    if (animate) {
+      document.documentElement.classList.add('desk-animating');
+      clearTimeout(collapseAnimTimer);
+      collapseAnimTimer = setTimeout(() => document.documentElement.classList.remove('desk-animating'), 220);
+    }
     document.documentElement.classList.toggle('sidebar-collapsed', !!collapsed);
     if (persist) { try { localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0'); } catch {} }
     if (collapseBtn) {
@@ -273,9 +272,45 @@
       collapseBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     }
   };
-  try { if (localStorage.getItem(COLLAPSE_KEY) === '1') setCollapsed(true, false); } catch {}
-  collapseBtn?.addEventListener('click', () => setCollapsed(!document.documentElement.classList.contains('sidebar-collapsed')));
-  const toggleSidebar = () => setCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'));
+  const toggleSidebar = () => setCollapsed(!document.documentElement.classList.contains('sidebar-collapsed'), true, true);
+
+  function mountShellNow() {
+    if (shellMounted || !document.body) return false;
+    shellMounted = true;
+    document.body.classList.add('desk-shell');
+    if (currentCourse) document.body.classList.add('desk-course');
+
+    const shellMarkup = document.createElement('div');
+    shellMarkup.id = 'desk-chrome';
+    shellMarkup.innerHTML = sidebarHtml + topbarHtml;
+    const frag = document.createDocumentFragment();
+    while (shellMarkup.firstChild) frag.appendChild(shellMarkup.firstChild);
+    document.body.insertBefore(frag, document.body.firstChild);
+
+    collapseBtn = $('#desk-collapse');
+    setCollapsed(document.documentElement.classList.contains('sidebar-collapsed'), false, false);
+    collapseBtn?.addEventListener('click', toggleSidebar);
+    $('#desk-theme-toggle')?.addEventListener('click', toggleTheme);
+    $('#desk-back')?.addEventListener('click', () => history.back());
+    $('#desk-forward')?.addEventListener('click', () => history.forward());
+    $('#desk-fullscreen-btn')?.addEventListener('click', toggleFullscreen);
+    $('#desk-topbar')?.addEventListener('dblclick', (e) => {
+      if (e.target.closest('a, button, input, select, textarea, [role="button"]')) return;
+      try { window.DesktopWindow?.toggleMaximize?.(); } catch {}
+    });
+    $('#desk-command-btn')?.addEventListener('click', () => window.__deskOpenCommandPalette?.());
+    updateThemeToggle();
+    updateHistoryButtons();
+    return true;
+  }
+
+  if (!mountShellNow()) {
+    const bodyObs = new MutationObserver(() => {
+      if (mountShellNow()) bodyObs.disconnect();
+    });
+    bodyObs.observe(document.documentElement, { childList: true });
+    document.addEventListener('DOMContentLoaded', () => { bodyObs.disconnect(); mountShellNow(); }, { once: true });
+  }
 
   /* -------- Theme quick toggle -------- */
   function resolvedTheme() {
@@ -318,16 +353,15 @@
     updateThemeToggle();
     document.dispatchEvent(new CustomEvent('desk-theme-change', { detail: { theme: next } }));
   }
-  $('#desk-theme-toggle')?.addEventListener('click', toggleTheme);
   try {
     new MutationObserver(updateThemeToggle).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   } catch {}
   updateThemeToggle();
 
   /* -------- History / fullscreen -------- */
-  const backBtn = $('#desk-back');
-  const forwardBtn = $('#desk-forward');
   function updateHistoryButtons() {
+    const backBtn = $('#desk-back');
+    const forwardBtn = $('#desk-forward');
     if (!backBtn || !forwardBtn) return;
     let canBack = false, canForward = false;
     try {
@@ -342,8 +376,6 @@
     backBtn.disabled = !canBack;
     forwardBtn.disabled = !canForward;
   }
-  backBtn?.addEventListener('click', () => history.back());
-  forwardBtn?.addEventListener('click', () => history.forward());
   try {
     window.navigation?.addEventListener?.('navigatesuccess', updateHistoryButtons);
     window.navigation?.addEventListener?.('currententrychange', updateHistoryButtons);
@@ -358,11 +390,6 @@
     const native = document.querySelector('.desk-fs-btn');
     if (native) native.click();
   }
-  $('#desk-fullscreen-btn')?.addEventListener('click', toggleFullscreen);
-  $('#desk-topbar')?.addEventListener('dblclick', (e) => {
-    if (e.target.closest('a, button, input, select, textarea, [role="button"]')) return;
-    try { window.DesktopWindow?.toggleMaximize?.(); } catch {}
-  });
 
   /* -------- Last visit (for the home "continue" card) -------- */
   if (ctx.key !== 'home') {
@@ -384,12 +411,18 @@
     const fallback = lib.parentElement?.querySelector('.d-library-empty');
     if (fallback) fallback.hidden = !!lib.querySelector('.book');
   }
-  const libraryEl = document.getElementById('library');
-  if (libraryEl) {
-    try { new MutationObserver(syncLibraryFallback).observe(libraryEl, { childList: true, subtree: true }); } catch {}
-    addEventListener('pageshow', syncLibraryFallback);
-    syncLibraryFallback();
+  function initDomFeatures() {
+    mountShellNow();
+    const libraryEl = document.getElementById('library');
+    if (libraryEl) {
+      try { new MutationObserver(syncLibraryFallback).observe(libraryEl, { childList: true, subtree: true }); } catch {}
+      addEventListener('pageshow', syncLibraryFallback);
+      syncLibraryFallback();
+    }
+    mountCommandPalette();
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDomFeatures, { once: true });
+  else initDomFeatures();
 
   /* -------- Command palette -------- */
   const buildCommands = () => {
@@ -403,8 +436,8 @@
       { group: '生理学', label: '复习清单', sub: '12 章 · 135 个知识点', href: PATH.physCheck, icon: 'checklist', kw: 'shengli 生理学 复习 清单' },
       { group: '生理学', label: '题库', sub: '12 章章节练习', href: PATH.physBank, icon: 'bank', kw: 'shengli 生理学 题库 刷题' },
       { group: '生理学', label: '错题集', sub: '重做生理学错题', href: PATH.physWrong, icon: 'mistakes', kw: 'shengli 生理学 错题 重做' },
-      { group: '医学心理学', label: '复习清单', sub: '11 章 · 77 个知识点', href: PATH.psychCheck, icon: 'checklist', kw: 'xinli xinlixue 心理学 医学心理学 复习' },
-      { group: '医学心理学', label: '题库', sub: '273 道章节题', href: PATH.psychBank, icon: 'bank', kw: 'xinli 心理学 医学心理学 题库 刷题' },
+      { group: '医学心理学', label: '复习清单', sub: '5 大考点 · 80 个知识点', href: PATH.psychCheck, icon: 'checklist', kw: 'xinli xinlixue 心理学 医学心理学 复习' },
+      { group: '医学心理学', label: '题库', sub: '346 道题（含真题卷与总论小测）', href: PATH.psychBank, icon: 'bank', kw: 'xinli 心理学 医学心理学 题库 刷题 真题' },
       { group: '医学心理学', label: '错题集', sub: '重做医学心理学错题', href: PATH.psychWrong, icon: 'mistakes', kw: 'xinli 心理学 错题 重做' },
       { group: '医学遗传学', label: '复习清单', sub: '26 级自学讲义', href: PATH.geneCheck, icon: 'checklist', kw: 'yichuan 遗传学 医学遗传学 讲义 复习' },
       { group: '医学遗传学', label: '往年回忆题', sub: '130 道按考法合并', href: PATH.geneRecall, icon: 'bank', kw: 'yichuan 遗传学 回忆题 往年' },
@@ -513,10 +546,8 @@
       }
     });
 
-    $('#desk-command-btn')?.addEventListener('click', open);
     window.__deskOpenCommandPalette = open;
   }
-  mountCommandPalette();
 
   /* -------- Keyboard shortcuts -------- */
   const isTyping = (el) => !!el && (el.closest?.('input, textarea, select, [contenteditable="true"]') || el.isContentEditable);

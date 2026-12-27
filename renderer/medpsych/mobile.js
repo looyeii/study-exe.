@@ -4,13 +4,26 @@ function mobileEscape(value){
  return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 }
 
-function mindMap(title,subtitle,nodes,actions=''){
- const html=nodes.map(node=>'<li><a class="map-node" href="'+mobileEscape(node.href)+'">'+
-  (node.id?'<span class="node-index">'+mobileEscape(node.id)+'</span>':'')+
+function mindMap(title,subtitle,nodes,actions='',topExtra=''){
+ const html=nodes.map(node=>'<li><a class="map-node'+(node.kind==='exam'?' is-exam-paper':'')+'" href="'+mobileEscape(node.href)+'"'+(node.chapterId?' data-chapter-id="'+mobileEscape(node.chapterId)+'"':'')+'>'+
+  (node.id?'<span class="node-index'+(node.kind==='exam'?' is-exam-badge':'')+'">'+mobileEscape(node.id)+'</span>':'')+
   '<span class="node-body"><strong>'+mobileEscape(node.label)+'</strong>'+
   (node.meta?'<small>'+mobileEscape(node.meta)+'</small>':'')+'</span></a></li>').join('');
- return '<header class="map-root"><h1>'+mobileEscape(title)+'</h1><p>'+mobileEscape(subtitle)+'</p></header>'+actions+
+ return '<header class="map-root"><h1>'+mobileEscape(title)+'</h1><p>'+mobileEscape(subtitle)+'</p></header>'+actions+topExtra+
   '<ul class="branches" aria-label="导图分支">'+html+'</ul>';
+}
+
+function blueprintMarkup(meta,forBank=false){
+ if(!meta||!Array.isArray(meta.blueprint)||!meta.blueprint.length)return '';
+ const chips=meta.blueprint.map(row=>{
+  const href=forBank?('bank.html?chapter='+encodeURIComponent(row.id)):('#c'+row.id);
+  return '<a class="bp-chip" href="'+href+'">'+
+   '<span class="bp-top"><span class="bp-name">'+mobileEscape(row.title)+'</span><span class="bp-score">'+row.score+' 分</span></span>'+
+   '<span class="bp-detail">'+mobileEscape(row.detail)+'</span></a>';
+ }).join('');
+ return '<section class="exam-blueprint" aria-label="考点分类分值分布">'+
+  '<div class="bp-head"><strong>考点分类分值</strong><span>'+mobileEscape(meta.assessment||'')+'</span></div>'+
+  '<div class="bp-grid">'+chips+'</div></section>';
 }
 
 function keepCurrentNavigation(){
@@ -31,10 +44,11 @@ function keepCurrentNavigation(){
 }
 
 function initializeDock(){
- const dock=document.querySelector('.rail-dock');
+ const dock=document.querySelector('.rail-dock, .course-rail-dock');
+ if(!dock)return;
  const menus=[...document.querySelectorAll('.layout .rail')];
  for(const menu of menus){
-  menu.open=false;
+  menu.open=document.documentElement.classList.contains('desk-mode');
   dock.append(menu);
   menu.addEventListener('toggle',()=>{
    if(menu.open)for(const sibling of menus)if(sibling!==menu)sibling.open=false;
@@ -59,9 +73,13 @@ function initializeDock(){
 
 function initializeChecklist(){
  const main=document.querySelector('.layout main');
+ const metaEl=document.querySelector('#exam-meta');
+ const meta=metaEl?JSON.parse(metaEl.textContent):null;
+ const scoreMap=Object.fromEntries((meta?.blueprint||[]).map(row=>[row.id,row]));
  const chapterList=[...main.querySelectorAll('.chapter')].map(section=>({
   element:section,
   id:section.id,
+  code:section.id.slice(1),
   label:section.querySelector('h2').textContent.replace(/^\d+\s*/,''),
   items:[...section.querySelectorAll('.item')].map(item=>({
    element:item,id:item.id,label:item.querySelector('h3').textContent
@@ -83,7 +101,7 @@ function initializeChecklist(){
  jump.innerHTML='<option value="">全部知识点</option>'+chapterList.map(group=>
   '<optgroup label="'+mobileEscape(group.label)+'">'+group.items.map(item=>
    '<option value="'+item.id+'">'+mobileEscape(item.label)+'</option>').join('')+'</optgroup>').join('');
- document.querySelector('.rail-dock').append(jump);
+ document.querySelector('.rail-dock, .course-rail-dock')?.append(jump);
  jump.addEventListener('change',()=>{
   if(jump.value&&'#'+jump.value!==location.hash)location.hash=jump.value;
  });
@@ -114,13 +132,34 @@ function initializeChecklist(){
    navigation.querySelector('.topic-parent').href='#'+group.id;
    document.title=item.label+' · 医学心理学';
   }else{
-   const nodes=group?group.items.map(node=>({
-    href:'#'+node.id,label:node.label,meta:node.element.classList.contains('done')?'已掌握':''
-   })):chapterList.map(node=>({
-    href:'#'+node.id,label:node.label,id:node.id.slice(1),meta:node.items.length+' 个知识点'
-   }));
-   const actions=group?'<div class="map-actions"><a href="#">‹ 全部章节</a></div>':'';
-   map.innerHTML=mindMap(group?.label??'医学心理学复习清单',group?nodes.length+' 个知识点':'11 章 · '+allItems.length+' 个知识点',nodes,actions);
+   let nodes;
+   if(group){
+    nodes=group.items.map(node=>({
+     href:'#'+node.id,label:node.label,meta:node.element.classList.contains('done')?'已掌握':''
+    }));
+   }else{
+    nodes=chapterList.map(node=>{
+     const info=scoreMap[node.code];
+     const metaText=info?(info.score+' 分 · '+node.items.length+' 个知识点'):(node.items.length+' 个知识点');
+     return {href:'#'+node.id,label:node.label,id:node.code,chapterId:node.code,meta:metaText};
+    });
+    if(meta?.pastExam){
+     nodes.push({
+      href:'bank.html?chapter=exam',
+      label:meta.pastExam.title,
+      id:'真题',
+      chapterId:'exam',
+      kind:'exam',
+      meta:meta.pastExam.meta+' · 去刷题'
+     });
+    }
+   }
+   const actions=group?'<div class="map-actions"><a href="#">‹ 全部考点分类</a></div>':'';
+   const topExtra=group?'':blueprintMarkup(meta,false);
+   const groupInfo=group?scoreMap[group.code]:null;
+   const sub=group?(groupInfo?(groupInfo.score+' 分（'+groupInfo.detail+'）· '+nodes.length+' 个知识点'):(nodes.length+' 个知识点')):
+    (chapterList.length+' 大考点分类 · '+allItems.length+' 个知识点');
+   map.innerHTML=mindMap(group?.label??'医学心理学复习清单',sub,nodes,actions,topExtra);
    document.title=(group?.label??'复习清单')+' · 医学心理学';
   }
   scrollTo(0,0);

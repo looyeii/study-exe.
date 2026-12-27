@@ -1,8 +1,25 @@
 'use strict';
 
-let mobileQuestions={};
+let mobileQuestions=null;
+let mobileQuestionsPromise=null;
 let bankMap, practiceScope, positionSelect;
 let resetNotice='';
+
+function loadMobileQuestions(){
+ if(mobileQuestions)return Promise.resolve(mobileQuestions);
+ const embedded=document.querySelector('#mobile-questions');
+ if(embedded){
+  mobileQuestions=JSON.parse(embedded.textContent);
+  return Promise.resolve(mobileQuestions);
+ }
+ if(!mobileQuestionsPromise){
+  mobileQuestionsPromise=fetch('mobile-questions.json')
+   .then(r=>r.ok?r.json():{})
+   .then(d=>{mobileQuestions=d||{};return mobileQuestions})
+   .catch(()=>{mobileQuestions={};return mobileQuestions});
+ }
+ return mobileQuestionsPromise;
+}
 
 function bankLink(params={}){
  const values=new URLSearchParams(params).toString();
@@ -20,7 +37,8 @@ function setupMobileBank(){
   return;
  }
 
- mobileQuestions=JSON.parse(document.querySelector('#mobile-questions').textContent);
+ const embedded=document.querySelector('#mobile-questions');
+ if(embedded)mobileQuestions=JSON.parse(embedded.textContent);
  initializeMobileZoom();
  const pageHead=document.querySelector('.bank header.page');
  practiceScope=document.createElement('div');
@@ -124,9 +142,10 @@ function initializeMobileZoom(){
  reset.onclick=fit;
  root.addEventListener('click',event=>{
   const trigger=event.target.closest('[data-zoom]');
-  if(!trigger||!dialog.open)return;
+  if(!trigger)return;
   sourceWidth=Number(trigger.dataset.zoom);
-  fit();
+  if(dialog.open)fit();
+  else zoom.addEventListener('load',()=>{if(dialog.open)fit()},{once:true});
  });
  addEventListener('resize',()=>{if(dialog.open)applyScale(percent)});
 
@@ -153,14 +172,32 @@ function initializeMobileZoom(){
 }
 
 function renderBankMap(){
- const scoped=qs.filter(questionScope.matches);
+ const scoped=typeof questionScope!=='undefined'?qs.filter(questionScope.matches):qs;
  const pool=mistakesOnly?scoped.filter(isMistake):scoped;
  const mode=mistakesOnly?{mode:'mistakes'}:{};
  const count=scoped.filter(isMistake).length;
- const nodes=Object.entries(chapterNames).sort(([a],[b])=>a.localeCompare(b)).map(([id,title])=>{
+ const scoreMap=Object.fromEntries((examMeta?.blueprint||[]).map(row=>[row.id,row]));
+ const orderedIds=Object.keys(chapterNames).filter(id=>id!=='exam').sort((a,b)=>a.localeCompare(b));
+ const nodes=orderedIds.map(id=>{
+  const title=chapterNames[id];
   const total=pool.filter(q=>linkedTopics(q).some(t=>t.startsWith(id))).length;
-  return {href:bankLink({...mode,chapter:id}),label:title,meta:total+' 道题',id};
+  const info=scoreMap[id];
+  const meta=info?(info.score+' 分 · '+total+' 道题'):(total+' 道题');
+  return {href:bankLink({...mode,chapter:id}),label:title,meta,id,chapterId:id};
  });
+ if(chapterNames.exam){
+  const examTotal=pool.filter(q=>q.topic==='exam').length;
+  if(!mistakesOnly||examTotal>0){
+   nodes.push({
+    href:bankLink({...mode,chapter:'exam'}),
+    label:chapterNames.exam,
+    meta:examTotal+' 道真题 · 无解析 · 含标准答案',
+    id:'真题',
+    chapterId:'exam',
+    kind:'exam'
+   });
+  }
+ }
  const shuffleIcon='<svg class="map-btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
  const actions='<nav class="map-actions" aria-label="刷题入口"><div class="map-primary-group"><a class="map-primary" href="'+bankLink({...mode,play:'1'})+'">'+
   (mistakesOnly?'重做全部错题':'直接刷题')+'</a>'+
@@ -174,7 +211,8 @@ function renderBankMap(){
   const counts=new Map();
   for(const q of pool)for(const id of linkedTopics(q))counts.set(id,(counts.get(id)??0)+1);
   for(const node of nodes){
-   const linked=topics.filter(t=>t.id.startsWith(node.id)&&counts.has(t.id));
+   if(node.chapterId==='exam')continue;
+   const linked=topics.filter(t=>t.id.startsWith(node.chapterId)&&counts.has(t.id));
    if(!linked.length)continue;
    topicLinks.push('<h2>'+text(node.label)+'</h2>'+linked.map(t=>
     '<a href="'+bankLink({...mode,topic:t.id})+'">'+text(t.title)+'<span>'+counts.get(t.id)+' 道</span></a>').join(''));
@@ -199,21 +237,30 @@ function renderRaster([width,height,pixels]){
 }
 
 function androidPrompt(q){
- const art=mobileQuestions[q.id];
+ const art=mobileQuestions&&mobileQuestions[q.id];
+ if(!art){
+  loadMobileQuestions().then(()=>draw());
+  const choices=q.rows.map((_,index)=>choiceButton(index,''));
+  return choicePanel(q,'<p class="stem">'+text(q.stem)+'</p>',choices,true);
+ }
  const body='<div class="stem mobile-stem" data-zoom="'+q.width+'"><span class="visually-hidden">'+text(q.stem)+'</span>'+renderRaster(art.stem)+'</div>';
  const choices=art.options.map((image,index)=>choiceButton(index,'',renderRaster(image)));
  return choicePanel(q,body,choices);
 }
 
 function mobileExplanation(q,answer){
+ const hasAnalysis=Boolean(q.analysis&&q.analysis.trim())&&!q.noAnalysis;
+ const answerHtml=text(answer).replace(/\n/g,'<br>');
  return '<details class="answer mobile-explanation" hidden>'+
-  '<summary><span class="attempt-badge"></span> · 答案与解析</summary>'+
-  '<h3>参考答案</h3><p>'+text(answer)+'</p><h3>解析</h3><p>'+text(q.analysis)+'</p>'+
+  '<summary><span class="attempt-badge"></span> · '+(hasAnalysis?'答案与解析':'标准答案')+'</summary>'+
+  '<h3>参考答案</h3><p>'+answerHtml+'</p>'+
+  (hasAnalysis?'<h3>解析</h3><p>'+text(q.analysis)+'</p>':'')+
   '<p class="detail">核对依据　'+reference(q)+'</p></details>';
 }
 
 function updateMobileAnswer(article,q,attempt,correct,recite=false){
  const panel=article.querySelector('.mobile-explanation');
+ if(!panel)return;
  if(recite){
   panel.hidden=false;
   panel.open=true;
