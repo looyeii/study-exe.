@@ -288,6 +288,7 @@ window.addEventListener('mouseup', e => { if (e.button === 3) history.back(); el
   contextBridge.exposeInMainWorld('NativeOCR', {
     open:options=>ipcRenderer.invoke('native-ocr:open',options),
     run:(id,model,input,dims)=>ipcRenderer.invoke('native-ocr:run',id,model,input,dims),
+    runTensors:(id,model,feeds,options)=>ipcRenderer.invoke('native-ocr:run-tensors',id,model,feeds,options),
     close:id=>ipcRenderer.invoke('native-ocr:close',id)
   });
 })();
