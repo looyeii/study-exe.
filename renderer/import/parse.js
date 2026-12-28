@@ -163,20 +163,195 @@ function problem(q){
  if(types.slice(0,3).includes(q.type)&&(!keyOf(q)||q.type==='单选题'&&keyOf(q).length!==1))return '核对答案';
  return '';
 }
+const T2S_FROM='丟並乾亂亙亞佇佈佔併來侖侶侷俁係俠俬倀倆倉個們倖倫偉側偵偽傑傖傘備傢傭傯傳傴債傷傾僂僅僉僑僕僞僥僨僱價儀儁儂億儈儉儐儔儕儘償優儲儷儺儻儼兇兌兒兗內兩冊冑冪凈凍凜凱別刪剄則剋剎剛剝剮剴創剷劃劇劉劊劌劍劑勁動務勛勝勞勢勱勳勵勸勻匭匯匱區協卹卻卽厙厠厤厭厲厴參叄叢吒吳吶呂咼員唄唸問啓啞啟喚喪喫喬單喲嗆嗇嗎嗚嗩嗶嘆嘍嘔嘖嘗嘜嘩嘮嘯嘰嘵嘸噁噓噝噠噥噦噯噲噴噸噹嚀嚇嚌嚐嚕嚙嚥嚦嚨嚮嚳嚴嚶囀囁囂囅囈囉囌囑囪圇國圍園圓圖團垻埡埰執堅堊堖堝堯報場塊塋塏塒塗塚塢塤塵塹墊墜墮墰墳墻墾壇壎壓壘壙壚壜壞壟壠壢壩壯壺壽夠夢夥夾奐奧奩奪奬奮奼妝姍姦娛婁婦婭媧媯媼媽嫋嫗嫵嫺嫻嬀嬈嬋嬌嬙嬡嬤嬪嬰嬸孃孌孫學孿宮寀寢實寧審寫寬寵寶將專尋對導尷屆屍屜屢層屨屬岡峯峴島峽崍崑崗崙崢崬嵐嵗嶁嶄嶇嶗嶠嶧嶸嶺嶼嶽巋巒巔巖巰巹帥師帳帶幀幃幗幘幟幣幫幬幹幾庫廁廂廄廈廕廚廝廟廠廡廢廣廩廬廳弒弔弳張強彆彈彌彎彔彙彥彫彿後徑從徠復徵徹恆恥悅悵悶悽惡惱惲惻愛愜愨愴愷愾慄態慍慘慚慟慣慤慪慫慮慳慶慼慾憂憊憐憑憒憚憤憫憮憲憶懇應懌懍懞懟懣懨懲懶懷懸懺懼懾戀戇戔戧戩戰戲戶拋挱挾捨捫捱捲掃掄掙掛採揀揚換揮損搖搗搶摑摜摟摯摳摶摺摻撈撐撓撟撣撥撫撲撳撻撾撿擁擄擇擊擋擔據擠擣擬擯擰擱擲擴擷擺擻擼擾攄攆攏攔攖攙攛攜攝攢攣攤攪攬敎敗敘敵數斂斃斕斬斷於旂旣昇時晉晝暈暉暢暫曄曆曇曉曏曖曠曬書會朧朮東枴柵柺査桿梔梘條梟棄棊棖棗棟棧棲椏楊楓楨業極榘榦榪榮榿構槍槓槧槨槳樁樂樅樑樓標樞樣樸樹樺橈橋機橢橫檁檉檔檜檢檣檯檳檸檻櫃櫓櫚櫛櫝櫞櫟櫥櫧櫨櫪櫫櫬櫱櫳櫸櫻欄欅權欏欒欖欞欽歎歐歟歡歲歷歸歿殘殞殤殫殭殮殯殲殺殻殼毀毆毿氂氈氌氣氫氬氳氾汎汙決沒沖況泝洩洶浹涇涼淒淚淥淨淩淪淵淶淺渙減渦測渾湊湞湧湯溈準溝溫溼滄滅滌滎滙滬滯滲滷滸滾滿漁漚漢漣漬漲漵漸漿潁潑潔潙潛潤潯潰潷潿澀澆澇澗澠澤澩澮澱濁濃濕濘濛濟濤濫濰濱濺濼濾瀅瀆瀉瀋瀏瀕瀘瀝瀟瀠瀦瀧瀨瀰瀲瀾灃灄灑灕灘灝灣灤灧灩災為烏烴無煉煒煙煢煥煩煬熒熗熱熾燁燈燉燒燙燜營燦燬燭燴燻燼燾爍爐爛爭爲爺爾牀牆牘牽犖犛犢犧狀狹狽猙猶猻獁獃獄獅獎獨獪獫獰獲獵獷獸獺獻獼玀現琱琺琿瑋瑣瑤瑩瑪璉璣璦環璽璿瓊瓏瓔瓚甌甕產産甦甯畝畢畫異畵當疇疊痙痠痾瘂瘋瘍瘓瘞瘡瘧瘺瘻療癆癇癉癒癘癟癡癢癤癥癧癩癬癭癮癰癱癲發皁皚皰皸皺盃盜盞盡監盤盧盪眞眥眾睏睜睞瞘瞞瞼矇矚矯硃硤硨硯碩碭碸確碼磚磣磧磯磽礆礎礙礦礪礫礬礱祕祿禍禎禦禪禮禰禱禿秈稅稈稜稟種稱穀穌積穎穡穢穩穫窩窪窮窯窶窺竄竅竇竈竊竪競筆筍筧箇箋箏節範築篋篤篩篳簀簍簑簞簡簣簫簽簾籃籌籜籟籠籤籩籪籬籮籲粵糉糝糞糧糰糲糴糶糹糾紀紂約紅紆紇紈紉紋納紐紓純紕紗紙級紛紜紡紮細紱紲紳紹紺紼紿絀終絃組絆絎結絕絛絝絞絡絢給絨統絲絳絶絹綁綃綆綈綉綏綑經綜綞綠綢綣綫綬維綰綱網綳綴綵綸綹綺綻綽綾綿緄緇緊緋緑緒緔緗緘緙線緝緞締緡緣緦編緩緬緯緱緲練緶緹緻縈縉縊縋縐縑縛縝縞縟縣縧縫縭縮縱縲縴縵縶縷縹總績繃繅繆繒織繕繚繞繡繢繩繪繫繭繮繯繰繳繹繼繽繾纈纊續纍纏纓纔纖纘纜缽罈罌罎罰罵罷羅羆羈羋羣羥羨義羶習翫翹耬耮聖聞聯聰聲聳聵聶職聹聽聾肅脅脈脛脣脩脫脹腎腖腡腦腫腳腸膃膚膠膩膽膾膿臉臍臏臘臚臟臠臥臨臺與興舉舊舘艙艤艦艫艱艷芻苧茲荊莊莖莢莧華菴菸萇萊萬萵葉葒葤葦葯葷蒐蒓蒔蒞蒼蓀蓆蓋蓮蓯蓴蓽蔔蔘蔞蔣蔥蔦蔭蕁蕆蕎蕒蕓蕕蕘蕢蕩蕪蕭蕷薈薊薌薑薔薟薦薩薹薺藍藎藝藥藪藴藶藹藺蘄蘆蘇蘊蘋蘚蘞蘢蘭蘺蘿處虛虜號虧虯蛺蛻蜆蝕蝟蝦蝨蝸螄螞螢螻蟄蟈蟎蟣蟬蟯蟲蟶蟻蠅蠆蠍蠐蠑蠔蠟蠣蠱蠶蠻衆衊術衕衚衛衝袞裊裏補裝裡製複褲褳褸褻襇襉襖襝襠襤襪襬襯襲覈見規覓視覘覡覦親覬覯覲覷覺覽覿觀觴觶觸訁訂訃計訊訌討訐訓訕訖託記訛訝訟訣訥訪設許訴訶診註証詁詆詎詐詒詔評詘詛詞詠詡詢詣試詩詫詬詭詮詰話該詳詵詼詿誄誅誆誇誌認誑誒誕誘誚語誠誡誣誤誥誦誨說説誰課誶誹誼調諂諄談諉請諍諏諑諒論諗諛諜諞諡諢諤諦諧諫諭諮諱諳諶諷諸諺諼諾謀謁謂謄謅謊謎謐謔謖謗謙謚講謝謠謡謨謫謬謭謳謹謾譁證譎譏譖識譙譚譜譟譫譭譯議譴護譽譾讀變讎讒讓讕讖讚讜讞豈豎豐豔豬貓貝貞負財貢貧貨販貪貫責貯貰貲貳貴貶買貸貺費貼貽貿賀賁賂賃賄賅資賈賊賑賒賓賕賚賜賞賠賡賢賣賤賦賧質賫賬賭賴賺賻購賽賾贄贅贈贊贋贍贏贐贓贖贗贛贜趕趙趨趲跡踐踰踴蹌蹕蹟蹠蹣蹤蹺躉躊躋躍躑躒躓躕躚躡躥躦躪軀車軋軌軍軒軔軛軟軤軫軲軸軹軺軻軼軾較輅輇載輊輒輓輔輕輛輜輝輞輟輥輦輩輪輯輳輸輻輾輿轂轄轅轆轉轍轎轔轟轡轢轤辦辭辮辯農迴逕這連週進遊運過達違遙遜遞遠遡適遲遷選遺遼邁還邇邊邏邐郟郵鄆鄉鄒鄔鄖鄧鄭鄰鄲鄴鄶鄺酈醃醖醜醞醣醫醬釀釁釃釅釋釐釒釓釔釕釗釘釙針釣釤釦釧釩釵釷釹釺鈀鈁鈄鈅鈈鈉鈍鈎鈐鈑鈔鈕鈞鈡鈣鈥鈦鈧鈮鈰鈳鈴鈷鈸鈹鈺鈽鈾鈿鉀鉅鉆鉈鉉鉍鉑鉕鉗鉚鉛鉞鉢鉤鉦鉬鉭鉳鉸鉺鉻鉿銀銃銅銑銓銖銘銚銜銠銣銥銦銨銩銪銫銬銱銳銷銹銻銼鋁鋃鋅鋇鋌鋏鋒鋝鋟鋣鋤鋥鋦鋨鋪鋭鋮鋯鋰鋱鋶鋸鋼錁錄錆錇錈錐錒錕錘錙錚錛錟錠錢錦錨錫錮錯録錳錶錸錼鍀鍁鍃鍅鍆鍇鍊鍋鍍鍔鍘鍛鍤鍥鍩鍬鍰鍵鍶鍺鍼鍾鎂鎄鎇鎊鎌鎔鎖鎘鎚鎢鎣鎦鎧鎩鎪鎬鎭鎮鎰鎳鎵鎸鎿鏃鏇鏈鏌鏍鏑鏗鏘鏜鏝鏞鏟鏡鏢鏤鏨鏵鏷鏹鏽鐃鐋鐐鐒鐓鐔鐘鐙鐝鐠鐦鐧鐨鐫鐮鐲鐳鐵鐸鐺鐿鑄鑊鑌鑑鑒鑔鑠鑣鑥鑭鑰鑲鑷鑹鑼鑽鑾鑿钁長門閂閃閆閉開閌閎閏閑閒間閔閘閡閣閤閥閨閩閫閬閭閱閲閶閹閻閼閽閾閿闃闆闇闈闊闋闌闐闔闕闖關闞闡闢闥陘陝陞陣陰陳陸陽隉隊階隕際隨險隱隴隸隻雋雖雙雛雜雞離難雲電霑霧霽靂靄靈靚靜靦靨鞏鞝鞦鞽韁韃韆韉韋韌韓韙韜韝韞韻響頁頂頃項順頇須頊頌頎頏預頑頒頓頗領頜頡頤頦頭頰頷頸頹頻頽顆題額顎顏顓顔願顙顛類顢顥顧顫顬顯顰顱顳顴風颮颯颱颳颶颼飄飆飈飛飠飢飩飪飫飭飯飱飲飴飼飽飾餃餅餈餉養餌餑餒餓餘餚餛餞餡館餬餱餳餵餷餼餾餿饃饅饈饉饊饋饌饑饒饗饜饞饢馬馭馮馱馳馴駁駐駑駒駔駕駘駙駛駝駟駡駢駭駱駿騁騅騍騎騏騖騙騫騭騮騰騶騷騸騾驀驁驂驃驄驅驊驍驏驕驗驚驛驟驢驤驥驪骯髏髒體髕髖髮鬆鬍鬚鬢鬥鬧鬨鬩鬮鬱魎魘魚魯魴魷鮁鮃鮎鮐鮑鮒鮚鮝鮞鮪鮫鮭鮮鯀鯁鯇鯉鯊鯔鯖鯗鯛鯝鯡鯢鯤鯧鯨鯪鯫鯰鯴鯽鯿鰈鰉鰍鰐鰒鰓鰠鰣鰥鰨鰩鰭鰱鰲鰳鰵鰷鰹鰻鰾鱅鱈鱉鱒鱔鱖鱗鱘鱝鱟鱧鱭鱷鱸鱺鳥鳧鳩鳬鳳鳴鳶鴆鴇鴉鴕鴛鴝鴟鴣鴦鴨鴯鴰鴻鴿鵂鵑鵒鵓鵜鵝鵠鵡鵪鵬鵯鵰鵲鶇鶉鶓鶘鶚鶥鶩鶯鶴鶻鶼鶿鷀鷂鷄鷓鷗鷙鷚鷥鷦鷯鷲鷳鷴鷸鷹鷺鸌鸕鸚鸛鸝鸞鹵鹹鹺鹼鹽麗麥麩麪麫麯麴麵麼麽黃黌點黨黲黴黷黽黿鼉鼕鼴齊齋齎齏齒齔齙齜齟齠齡齣齦齧齪齬齲齶齷龍龐龔龕龜';
+const T2S_TO='丢并干乱亘亚伫布占并来仑侣局俣系侠私伥俩仓个们幸伦伟侧侦伪杰伧伞备家佣偬传伛债伤倾偻仅佥侨仆伪侥偾雇价仪俊侬亿侩俭傧俦侪尽偿优储俪傩傥俨凶兑儿兖内两册胄幂净冻凛凯别删刭则克刹刚剥剐剀创铲划剧刘刽刿剑剂劲动务勋胜劳势劢勋励劝匀匦汇匮区协恤却即厍厕历厌厉厣参叁丛咤吴呐吕呙员呗念问启哑启唤丧吃乔单哟呛啬吗呜唢哔叹喽呕啧尝唛哗唠啸叽哓呒恶嘘咝哒哝哕嗳哙喷吨当咛吓哜尝噜啮咽呖咙向喾严嘤啭嗫嚣冁呓啰苏嘱囱囵国围园圆图团坝垭采执坚垩垴埚尧报场块茔垲埘涂冢坞埙尘堑垫坠堕坛坟墙垦坛埙压垒圹垆坛坏垄垅坜坝壮壶寿够梦伙夹奂奥奁夺奖奋姹妆姗奸娱娄妇娅娲妫媪妈袅妪妩娴娴妫娆婵娇嫱嫒嬷嫔婴婶娘娈孙学孪宫采寝实宁审写宽宠宝将专寻对导尴届尸屉屡层屦属冈峰岘岛峡崃昆岗仑峥岽岚岁嵝崭岖崂峤峄嵘岭屿岳岿峦巅岩巯卺帅师帐带帧帏帼帻帜币帮帱干几库厕厢厩厦荫厨厮庙厂庑废广廪庐厅弑吊弪张强别弹弥弯录汇彦雕佛后径从徕复征彻恒耻悦怅闷凄恶恼恽恻爱惬悫怆恺忾栗态愠惨惭恸惯悫怄怂虑悭庆戚欲忧惫怜凭愦惮愤悯怃宪忆恳应怿懔蒙怼懑恹惩懒怀悬忏惧慑恋戆戋戗戬战戏户抛挲挟舍扪挨卷扫抡挣挂采拣扬换挥损摇捣抢掴掼搂挚抠抟折掺捞撑挠挢掸拨抚扑揿挞挝捡拥掳择击挡担据挤捣拟摈拧搁掷扩撷摆擞撸扰摅撵拢拦撄搀撺携摄攒挛摊搅揽教败叙敌数敛毙斓斩断于旗既升时晋昼晕晖畅暂晔历昙晓向暧旷晒书会胧术东拐栅拐查杆栀枧条枭弃棋枨枣栋栈栖桠杨枫桢业极矩干杩荣桤构枪杠椠椁桨桩乐枞梁楼标枢样朴树桦桡桥机椭横檩柽档桧检樯台槟柠槛柜橹榈栉椟橼栎橱槠栌枥橥榇蘖栊榉樱栏榉权椤栾榄棂钦叹欧欤欢岁历归殁残殒殇殚僵殓殡歼杀壳壳毁殴毵牦毡氇气氢氩氲泛泛污决没冲况溯泄汹浃泾凉凄泪渌净凌沦渊涞浅涣减涡测浑凑浈涌汤沩准沟温湿沧灭涤荥汇沪滞渗卤浒滚满渔沤汉涟渍涨溆渐浆颍泼洁沩潜润浔溃滗涠涩浇涝涧渑泽泶浍淀浊浓湿泞蒙济涛滥潍滨溅泺滤滢渎泻沈浏濒泸沥潇潆潴泷濑弥潋澜沣滠洒漓滩灏湾滦滟滟灾为乌烃无炼炜烟茕焕烦炀荧炝热炽烨灯炖烧烫焖营灿毁烛烩熏烬焘烁炉烂争为爷尔床墙牍牵荦牦犊牺状狭狈狰犹狲犸呆狱狮奖独狯猃狞获猎犷兽獭献猕猡现雕珐珲玮琐瑶莹玛琏玑瑷环玺璇琼珑璎瓒瓯瓮产产苏宁亩毕画异画当畴叠痉酸疴痖疯疡痪瘗疮疟瘘瘘疗痨痫瘅愈疠瘪痴痒疖症疬癞癣瘿瘾痈瘫癫发皂皑疱皲皱杯盗盏尽监盘卢荡真眦众困睁睐眍瞒睑蒙瞩矫朱硖砗砚硕砀砜确码砖碜碛矶硗硷础碍矿砺砾矾砻秘禄祸祯御禅礼祢祷秃籼税秆棱禀种称谷稣积颖穑秽稳获窝洼穷窑窭窥窜窍窦灶窃竖竞笔笋笕个笺筝节范筑箧笃筛筚箦篓蓑箪简篑箫签帘篮筹箨籁笼签笾簖篱箩吁粤粽糁粪粮团粝籴粜纟纠纪纣约红纡纥纨纫纹纳纽纾纯纰纱纸级纷纭纺扎细绂绁绅绍绀绋绐绌终弦组绊绗结绝绦绔绞络绚给绒统丝绛绝绢绑绡绠绨绣绥捆经综缍绿绸绻线绶维绾纲网绷缀彩纶绺绮绽绰绫绵绲缁紧绯绿绪绱缃缄缂线缉缎缔缗缘缌编缓缅纬缑缈练缏缇致萦缙缢缒绉缣缚缜缟缛县绦缝缡缩纵缧纤缦絷缕缥总绩绷缫缪缯织缮缭绕绣缋绳绘系茧缰缳缲缴绎继缤缱缬纩续累缠缨才纤缵缆钵坛罂坛罚骂罢罗罴羁芈群羟羡义膻习玩翘耧耢圣闻联聪声耸聩聂职聍听聋肃胁脉胫唇修脱胀肾胨脶脑肿脚肠腽肤胶腻胆脍脓脸脐膑腊胪脏脔卧临台与兴举旧馆舱舣舰舻艰艳刍苎兹荆庄茎荚苋华庵烟苌莱万莴叶荭荮苇药荤搜莼莳莅苍荪席盖莲苁莼荜卜参蒌蒋葱茑荫荨蒇荞荬芸莸荛蒉荡芜萧蓣荟蓟芗姜蔷莶荐萨苔荠蓝荩艺药薮蕴苈蔼蔺蕲芦苏蕴苹藓蔹茏兰蓠萝处虚虏号亏虬蛱蜕蚬蚀猬虾虱蜗蛳蚂萤蝼蛰蝈螨虮蝉蛲虫蛏蚁蝇虿蝎蛴蝾蚝蜡蛎蛊蚕蛮众蔑术同胡卫冲衮袅里补装里制复裤裢褛亵裥裥袄裣裆褴袜摆衬袭核见规觅视觇觋觎亲觊觏觐觑觉览觌观觞觯触讠订讣计讯讧讨讦训讪讫托记讹讶讼诀讷访设许诉诃诊注证诂诋讵诈诒诏评诎诅词咏诩询诣试诗诧诟诡诠诘话该详诜诙诖诔诛诓夸志认诳诶诞诱诮语诚诫诬误诰诵诲说说谁课谇诽谊调谄谆谈诿请诤诹诼谅论谂谀谍谝谥诨谔谛谐谏谕咨讳谙谌讽诸谚谖诺谋谒谓誊诌谎谜谧谑谡谤谦谥讲谢谣谣谟谪谬谫讴谨谩哗证谲讥谮识谯谭谱噪谵毁译议谴护誉谫读变雠谗让谰谶赞谠谳岂竖丰艳猪猫贝贞负财贡贫货贩贪贯责贮贳赀贰贵贬买贷贶费贴贻贸贺贲赂赁贿赅资贾贼赈赊宾赇赉赐赏赔赓贤卖贱赋赕质赍账赌赖赚赙购赛赜贽赘赠赞赝赡赢赆赃赎赝赣赃赶赵趋趱迹践逾踊跄跸迹跖蹒踪跷趸踌跻跃踯跞踬蹰跹蹑蹿躜躏躯车轧轨军轩轫轭软轷轸轱轴轵轺轲轶轼较辂辁载轾辄挽辅轻辆辎辉辋辍辊辇辈轮辑辏输辐辗舆毂辖辕辘转辙轿辚轰辔轹轳办辞辫辩农回迳这连周进游运过达违遥逊递远溯适迟迁选遗辽迈还迩边逻逦郏邮郓乡邹邬郧邓郑邻郸邺郐邝郦腌酝丑酝糖医酱酿衅酾酽释厘钅钆钇钌钊钉钋针钓钐扣钏钒钗钍钕钎钯钫钭钥钚钠钝钩钤钣钞钮钧钟钙钬钛钪铌铈钶铃钴钹铍钰钸铀钿钾巨钻铊铉铋铂钷钳铆铅钺钵钩钲钼钽锫铰铒铬铪银铳铜铣铨铢铭铫衔铑铷铱铟铵铥铕铯铐铞锐销锈锑锉铝锒锌钡铤铗锋锊锓铘锄锃锔锇铺锐铖锆锂铽锍锯钢锞录锖锫锩锥锕锟锤锱铮锛锬锭钱锦锚锡锢错录锰表铼镎锝锨锪钫钔锴炼锅镀锷铡锻锸锲锘锹锾键锶锗针钟镁锿镅镑镰镕锁镉锤钨蓥镏铠铩锼镐镇镇镒镍镓镌镎镞旋链镆镙镝铿锵镗镘镛铲镜镖镂錾铧镤镪锈铙铴镣铹镦镡钟镫镢镨锎锏镄镌镰镯镭铁铎铛镱铸镬镔鉴鉴镲铄镳镥镧钥镶镊镩锣钻銮凿镢长门闩闪闫闭开闶闳闰闲闲间闵闸阂阁合阀闺闽阃阆闾阅阅阊阉阎阏阍阈阌阒板暗闱阔阕阑阗阖阙闯关阚阐辟闼陉陕升阵阴陈陆阳陧队阶陨际随险隐陇隶只隽虽双雏杂鸡离难云电沾雾霁雳霭灵靓静腼靥巩绱秋鞒缰鞑千鞯韦韧韩韪韬鞲韫韵响页顶顷项顺顸须顼颂颀颃预顽颁顿颇领颌颉颐颏头颊颔颈颓频颓颗题额颚颜颛颜愿颡颠类颟颢顾颤颥显颦颅颞颧风飑飒台刮飓飕飘飙飚飞饣饥饨饪饫饬饭飧饮饴饲饱饰饺饼糍饷养饵饽馁饿余肴馄饯馅馆糊糇饧喂馇饩馏馊馍馒馐馑馓馈馔饥饶飨餍馋馕马驭冯驮驰驯驳驻驽驹驵驾骀驸驶驼驷骂骈骇骆骏骋骓骒骑骐骛骗骞骘骝腾驺骚骟骡蓦骜骖骠骢驱骅骁骣骄验惊驿骤驴骧骥骊肮髅脏体髌髋发松胡须鬓斗闹哄阋阄郁魉魇鱼鲁鲂鱿鲅鲆鲇鲐鲍鲋鲒鲞鲕鲔鲛鲑鲜鲧鲠鲩鲤鲨鲻鲭鲞鲷鲴鲱鲵鲲鲳鲸鲮鲰鲶鲺鲫鳊鲽鳇鳅鳄鳆鳃鳋鲥鳏鳎鳐鳍鲢鳌鳓鳘鲦鲣鳗鳔鳙鳕鳖鳟鳝鳜鳞鲟鲼鲎鳢鲚鳄鲈鲡鸟凫鸠凫凤鸣鸢鸩鸨鸦鸵鸳鸲鸱鸪鸯鸭鸸鸹鸿鸽鸺鹃鹆鹁鹈鹅鹄鹉鹌鹏鹎雕鹊鸫鹑鹋鹕鹗鹛鹜莺鹤鹘鹣鹚鹚鹞鸡鹧鸥鸷鹨鸶鹪鹩鹫鹇鹇鹬鹰鹭鹱鸬鹦鹳鹂鸾卤咸鹾碱盐丽麦麸面面曲曲面么么黄黉点党黪霉黩黾鼋鼍冬鼹齐斋赍齑齿龀龅龇龃龆龄出龈啮龊龉龋腭龌龙庞龚龛龟';
+const T2S_MAP=new Map();
+{const f=[...T2S_FROM],t=[...T2S_TO];for(let i=0;i<f.length;i++)T2S_MAP.set(f[i],t[i]);}
+function toSimplified(s){
+ let out='';
+ for(const ch of String(s||''))out+=T2S_MAP.get(ch)||ch;
+ return out;
+}
+function stripJudgeMarks(s){
+ return String(s||'').replace(/[⟪]标[⟫]|[⟪]选[⟫]/g,'').replace(/[✅✔☑✓❌✗✘]/g,'').replace(/(?<=[一-龥A-Za-z0-9）)])\s*√\s*$/,'');
+}
+function cleanOptionDisplay(s){
+ return clean(stripJudgeMarks(s).replace(/^[●◉○〇□◎]+\s*/,''));
+}
+function extractStemTypeHint(stem){
+ let s=clean(stem),type='';
+ const kindRe='单项选择题?|单选题?|多项选择题?|多选题?|不定项选择题?|判断题?|填空题?|简答题?|问答题?|名词解释题?|论述题?';
+ const lead=s.match(new RegExp('^[（(【\\[]\\s*('+kindRe+')\\s*[）)】\\]]\\s*'));
+ if(lead){type=sectionTypeOf(lead[1])||type;s=s.slice(lead[0].length).trim();}
+ const trail=s.match(new RegExp('\\s*[（(【\\[]\\s*('+kindRe+')\\s*[）)】\\]]\\s*([？?。.:：])?\\s*$'));
+ if(trail){type=sectionTypeOf(trail[1])||type;s=(s.slice(0,trail.index)+(trail[2]||'')).trim();}
+ return {stem:s,type};
+}
 function sameText(s){
- return clean(s).normalize('NFKC').replace(/\s+/g,'').replace(/[。.]$/,'');
+ return toSimplified(stripJudgeMarks(clean(s)).normalize('NFKC'))
+  .replace(/[·•．‧∙・]/g,'·')
+  .replace(/[−–—]/g,'-')
+  .replace(/[“”]/g,'"')
+  .replace(/\s+/g,'')
+  .replace(/[。.]$/,'');
+}
+function editDist(a,b){
+ if(a===b)return 0;
+ if(!a)return b.length;
+ if(!b)return a.length;
+ if(a.length<b.length){const tmp=a;a=b;b=tmp;}
+ let prev=new Int32Array(b.length+1),curr=new Int32Array(b.length+1);
+ for(let j=0;j<=b.length;j++)prev[j]=j;
+ for(let i=1;i<=a.length;i++){
+  curr[0]=i;
+  const ca=a.charCodeAt(i-1);
+  for(let j=1;j<=b.length;j++){
+   const cost=ca===b.charCodeAt(j-1)?0:1;
+   curr[j]=Math.min(prev[j]+1,curr[j-1]+1,prev[j-1]+cost);
+  }
+  const tmp=prev;prev=curr;curr=tmp;
+ }
+ return prev[b.length];
+}
+function charOverlap(a,b){
+ if(!a||!b)return 0;
+ const m=new Map();
+ for(const c of a)m.set(c,(m.get(c)||0)+1);
+ let hit=0;
+ for(const c of b){const n=m.get(c);if(n>0){hit++;m.set(c,n-1);}}
+ return 2*hit/(a.length+b.length);
+}
+function numericTokens(s){
+ return (String(s||'').match(/\d+(?:\.\d+)?/g)||[]).join('|');
+}
+function matchSingleOption(rawPart,normOpts){
+ const a=sameText(rawPart);
+ if(!a)return {idx:-1,fuzzy:false};
+ const exact=[];
+ for(let i=0;i<normOpts.length;i++)if(normOpts[i]&&normOpts[i]===a)exact.push(i);
+ if(exact.length===1)return {idx:exact[0],fuzzy:false};
+ const pref=clean(rawPart).match(/^([A-N])[.．、:：)\s]+(.+)$/i);
+ if(pref){
+  const k=letters.indexOf(pref[1].toUpperCase());
+  if(k>=0&&k<normOpts.length&&normOpts[k]&&sameText(pref[2])===normOpts[k])return {idx:k,fuzzy:false};
+ }
+ if(normOpts.length<2||a.length<2)return {idx:-1,fuzzy:false};
+ const aNums=numericTokens(a);
+ const scored=[];
+ for(let i=0;i<normOpts.length;i++){
+  const b=normOpts[i];
+  if(!b)continue;
+  const bNums=numericTokens(b);
+  if(aNums&&bNums&&aNums!==bNums){scored.push({i,sim:0,editSim:0,overlap:0,ed:999,maxLen:Math.max(a.length,b.length)});continue;}
+  const maxLen=Math.max(a.length,b.length);
+  const ed=editDist(a,b);
+  const editSim=1-ed/maxLen;
+  const overlap=charOverlap(a,b);
+  const sim=0.6*editSim+0.4*overlap;
+  scored.push({i,sim,editSim,overlap,ed,maxLen});
+ }
+ if(!scored.length)return {idx:-1,fuzzy:false};
+ scored.sort((x,y)=>y.sim-x.sim);
+ const best=scored[0],second=scored[1]||{sim:0};
+ const gap=best.sim-second.sim;
+ if(best.maxLen<3)return {idx:-1,fuzzy:false};
+ const ok=best.maxLen<=4
+  ?(best.ed<=1&&best.sim>=0.65&&gap>=0.22)
+  :(best.editSim>=0.65&&best.overlap>=0.65&&best.sim>=0.72&&gap>=0.15);
+ return ok?{idx:best.i,fuzzy:true}:{idx:-1,fuzzy:false};
+}
+function coverOptionsExact(target,normOpts){
+ if(!target||normOpts.length<2||target.length>600)return '';
+ const items=normOpts.map((s,i)=>({i,s})).filter(x=>x.s&&target.includes(x.s));
+ if(items.length<2)return '';
+ const foundMasks=new Set();
+ const failed=new Set();
+ function dfs(pos,mask,count){
+  if(foundMasks.size>=2)return;
+  if(pos===target.length){
+   if(count>=2)foundMasks.add(mask);
+   return;
+  }
+  const stateKey=pos+':'+mask;
+  if(failed.has(stateKey))return;
+  const before=foundMasks.size;
+  for(const it of items){
+   if(mask&(1<<it.i))continue;
+   if(target.startsWith(it.s,pos)){
+    dfs(pos+it.s.length,mask|(1<<it.i),count+1);
+    if(foundMasks.size>=2)return;
+   }
+  }
+  if(foundMasks.size===before)failed.add(stateKey);
+ }
+ dfs(0,0,0);
+ if(foundMasks.size!==1)return '';
+ const mask=[...foundMasks][0];
+ let out='';
+ for(let i=0;i<normOpts.length;i++)if(mask&(1<<i))out+=letters[i];
+ return out;
+}
+function alignAnswer(text,opts){
+ const raw=clean(text);
+ if(!raw||!opts||!opts.length)return {key:'',fuzzy:false};
+ const normOpts=opts.map(s=>sameText(s));
+ const a=sameText(raw);
+ if(!a)return {key:'',fuzzy:false};
+ // 1. Exact single option match
+ const exactIds=normOpts.map((s,i)=>s&&s===a?letters[i]:'').filter(Boolean);
+ if(exactIds.length===1)return {key:exactIds[0],fuzzy:false};
+ const pref=raw.match(/^([A-N])[.．、:：)\s]+(.+)$/i);
+ if(pref){
+  const k=letters.indexOf(pref[1].toUpperCase());
+  if(k>=0&&k<normOpts.length&&normOpts[k]&&sameText(pref[2])===normOpts[k])return {key:letters[k],fuzzy:false};
+ }
+ // 2. Delimited multi-option alignment (punctuations, 和/及, or double spaces)
+ const tryParts=parts=>{
+  const cleaned=parts.map(clean).filter(Boolean);
+  if(cleaned.length<2||cleaned.length>opts.length)return null;
+  const matched=[],seen=new Set();let anyFuzzy=false;
+  for(const part of cleaned){
+   const r=matchSingleOption(part,normOpts);
+   if(r.idx<0||seen.has(r.idx))return null;
+   seen.add(r.idx);matched.push(letters[r.idx]);
+   if(r.fuzzy)anyFuzzy=true;
+  }
+  return {key:matched.sort().join(''),fuzzy:anyFuzzy};
+ };
+ const punctParts=raw.split(/[,，;；、\n]+/).map(clean).filter(Boolean);
+ if(punctParts.length>=2){
+  const r1=tryParts(punctParts);
+  if(r1)return r1;
+  // Handle mixed Chinese list like "甲、乙和丙"
+  const expanded=[];
+  for(const p of punctParts){
+   const single=matchSingleOption(p,normOpts);
+   if(single.idx>=0)expanded.push(p);
+   else expanded.push(...p.split(/[和及]/).map(clean).filter(Boolean));
+  }
+  if(expanded.length>punctParts.length){
+   const r2=tryParts(expanded);
+   if(r2)return r2;
+  }
+ }
+ if(/[和及]/.test(raw)){
+  const r3=tryParts(raw.split(/[,，;；、\n]+|\s*[和及]\s*/));
+  if(r3)return r3;
+ }
+ if(/\s{2,}/.test(raw)){
+  const r4=tryParts(raw.split(/\s{2,}/));
+  if(r4)return r4;
+ }
+ // 3. Unambiguous exact cover segmentation (no delimiters)
+ const covered=coverOptionsExact(a,normOpts);
+ if(covered)return {key:covered,fuzzy:false};
+ // 4. Conservative single-option similarity fallback
+ const single=matchSingleOption(raw,normOpts);
+ if(single.idx>=0)return {key:letters[single.idx],fuzzy:single.fuzzy};
+ return {key:'',fuzzy:false};
 }
 function matchAnswer(text,opts){
- const a=sameText(text);
- if(!a)return '';
- const ids=opts.map((s,i)=>sameText(s)===a?letters[i]:'').filter(Boolean);
- if(ids.length===1)return ids[0];
- const parts=text.split(/[,，;；、]\s*/);
- if(parts.length>1&&parts.length<=opts.length){
-   const codes=parts.map(v=>{const list=opts.map(s=>sameText(s));const k=list.indexOf(sameText(v));return k>=0&&k===list.lastIndexOf(sameText(v))?letters[k]:''});
-   if(codes.every(Boolean)&&new Set(codes).size===codes.length)return codes.sort().join('');
- }
- return '';
+ return alignAnswer(text,opts).key;
 }
 function auditRows(rows){
  const counts=new Map();
@@ -198,19 +373,50 @@ function quizText(s){
 }
 // Offline line classifier for screenshot controls and scanned option markers.
 function optionLine(s,expected){
- const m=s.match(/^([○〇O0o●□◎◉☑口)）:：\s]{0,6}|[Cc]\s+)([A-Ha-hＡ-Ｈａ-ｈ∈])([.．、:：，,·)）-]?)(\s*)(.+)$/);
+ const m=s.match(/^([○〇O0o●□◎◉☑✅✔口)）:：\s]{0,6}|[Cc]\s+)([A-Ha-hＡ-Ｈａ-ｈ∈Єє])([.．、:：，,·)）-]?)(\s*)(.+)$/);
  if(!m)return null;
- const label=normalize(m[2]).toLowerCase().replace('∈','e');
+ const label=normalize(m[2]).toLowerCase().replace(/[∈Єє]/,'e');
  const k=label.charCodeAt(0)-97;
  const x=[1,!!m[1],!!m[3],!!m[4],k===expected,k===0,/^[a-zA-Z]/.test(m[5]),/^[一-龥]/.test(m[5]),/^[型类与和或组]/.test(m[5]),m[5].length>2].map(Number);
- return {label,x,body:m[5]};
+ return {label,x,body:m[5],marked:/[●◉☑✅✔]/.test(m[1]||'')};
 }
 function quizLabel(s,expected){
  const prefix=s.match(/^[A-Ha-h]\s+([A-Ha-h])[.．、]/);
  if(prefix&&prefix[1].toUpperCase()===letters[expected])s=s.slice(1).trimStart();
  const h=optionLine(s,expected);
  if(!h||typeof quizWeights==='undefined'||h.x.reduce((v,x,i)=>v+x*quizWeights[i],0)<1)return s;
- return h.label+'. '+h.body;
+ return (h.marked?'⟪选⟫':'')+h.label+'. '+h.body;
+}
+function splitQuizMultiOptions(line){
+ if(!line||/^(?:正确答案|参考答案|答案|我的答案|您的答案|你的答案|试题\s*\d+)/.test(line))return [line];
+ const re=/(?:^|(?<=\s|[✅✔☑❌✗✘]))(?:[○〇O0o●◉□◎☑✅✔❌]\s*)?([a-hA-H∈Єє])\s*[.．、:：)）](?!\d)/g;
+ const hits=[...line.matchAll(re)].map(m=>{
+  const ch=m[1].toLowerCase().replace(/[∈Єє]/,'e');
+  return {index:m.index,k:ch.charCodeAt(0)-97,raw:m[0]};
+ });
+ if(hits.length<2)return [line];
+ // Select longest strictly ascending consecutive option sequence (step === 1)
+ let best=[];
+ for(let i=0;i<hits.length;i++){
+  const seq=[hits[i]];
+  for(let j=i+1;j<hits.length;j++){
+   if(hits[j].k===seq.at(-1).k+1&&hits[j].index>seq.at(-1).index+seq.at(-1).raw.length)seq.push(hits[j]);
+  }
+  if(seq.length>best.length)best=seq;
+ }
+ if(best.length<2)return [line];
+ const out=[];
+ if(best[0].index>0){
+  const head=clean(line.slice(0,best[0].index));
+  if(head)out.push(head);
+ }
+ for(let i=0;i<best.length;i++){
+  const start=best[i].index;
+  const end=i+1<best.length?best[i+1].index:line.length;
+  const seg=clean(line.slice(start,end));
+  if(seg)out.push(seg);
+ }
+ return out.length?out:[line];
 }
 function parseQuiz(raw){
  const out=[];
@@ -219,25 +425,29 @@ function parseQuiz(raw){
  for(let j=1;j<blocks.length;j+=2){
    const no=blocks[j],block=blocks[j+1];
    let stem='',options=[],part=-1,solution='',check='',used=[],typeHint='',subjectiveMode=false;
+   const markedSet=new Set();
    const body=block.replace(/^(\d)\s*([+−-])\s*\n([○〇O0]?\s*[a-h][.．]\s*[A-Z][a-z])(?=\s)/gm,'$3$1$2');
-   const quizLines=body.split('\n').map(clean).filter(Boolean);
+   const quizLines=body.split('\n').map(clean).filter(Boolean).flatMap(splitQuizMultiOptions);
    for(let ix=0;ix<quizLines.length;ix++){
      let s=quizLines[ix];
-     s=s.replace(/\s{5,}\S{1,5}$/,'');
+     if(!/\s{2,}(?:[○〇O0o●◉□◎]\s*)?[a-hA-H∈Єє][.．、:：)）]/.test(s))s=s.replace(/\s{5,}\S{1,5}$/,'');
      if(!s||/^(?:正|确|错|误|正确|错误|选择一项.*|选择一项或多项.*|标记试题|通知菜单.*|file:.*|\/|\d{4}\/\d+\/.*|[\uE000-\uF8FF]+)$/.test(s))continue;
      if(/^(?:correct|incorrect)\s*feedback\s*[:：]?$/i.test(s))continue;
-     const kindLine=s.match(/^(?:题型\s*[:：]\s*)?(?:[【\[]\s*)?(单选题|多选题|判断题|填空题|简答题|问答题|名词解释|论述题)(?:\s*[】\]])?\s*(.*)$/);
-     if(kindLine&&(!kindLine[2]||/^[【\[]/.test(s))){
-       typeHint=kindLine[1];subjectiveMode=isSubjective(typeHint);used.push(s);
+     const kindLine=s.match(/^(?:题型\s*[:：]\s*)?(?:[【\[（(]\s*)?(单项选择题?|单选题?|多项选择题?|多选题?|不定项选择题?|判断题?|填空题?|简答题?|问答题?|名词解释|论述题?)(?:\s*[】\]）)])?\s*(.*)$/);
+     if(kindLine&&(!kindLine[2]||/^[【\[（(]/.test(s))){
+       typeHint=sectionTypeOf(kindLine[1])||kindLine[1];subjectiveMode=isSubjective(typeHint);used.push(s);
        s=kindLine[2];if(!s)continue;
      }
      if(/^正确答案(?:是|为|[:：])/.test(s)){
        const leading=s.replace(/^正确答案[是为]?\s*[:：]?\s*/,'');used.push(s);
        if(options.length){
          solution=leading;
-         for(let k=ix+1;k<quizLines.length&&!matchAnswer(solution,options);k++){
+         for(let k=ix+1;k<quizLines.length&&!alignAnswer(solution,options).key;k++){
            const tail=quizLines[k];
-           if(!options.some(o=>sameText(o).startsWith(sameText(solution+tail))))break;
+           if(/^(?:首页|开始于|完成于|结束回顾|试题\s*\d+|(?:我|您|你)的(?:答案|回答))/.test(tail))break;
+           const contSingle=options.some(o=>sameText(o).startsWith(sameText(solution+tail)));
+           const contMulti=/[,，、；;和及]\s*$/.test(solution)&&options.some(o=>sameText(o).startsWith(sameText(tail)));
+           if(!contSingle&&!contMulti)break;
            solution+=tail;used.push(tail);
          }
        }else{
@@ -258,17 +468,20 @@ function parseQuiz(raw){
        stem+=stem?'\n'+s:s;
        continue;
      }
+     let lineMarked=/^[●◉✅✔☑]\s*[)）]?\s*(?=[a-hA-Hé∈Єє])/.test(s)||/[✅✔☑⟪]/.test(s);
      s=quizLabel(s,part+1);
-     s=s.replace(/^[○〇O0o●□]\s*[)）]?\s*(?=[a-hA-Hé])/,'')
-        .replace(/^é(?=[.·])/,'e').replace(/^([a-h])[-·]/,'$1.')
+     if(s.startsWith('⟪选⟫')){lineMarked=true;s=s.slice(3);}
+     s=s.replace(/^[○〇O0o●◉□✅✔☑]\s*[)）]?\s*(?=[a-hA-Hé∈Єє])/,'')
+        .replace(/^[é∈Єє](?=[.,．、，:：\s·])/,'e').replace(/^([a-h])[-·]/,'$1.')
         .replace(/“([^“”"]{1,30})[“"]/g,'“$1”').replace(/"([^"]{1,30})"/g,'“$1”');
      // If two labelled options enclose exactly as many short lines as missing
      // labels, preserve the lines as tentative options and require verification.
      if(part>=0&&part<7&&/^[一-龥]/.test(s)&&!/^.[a-h][.、:：,，]/.test(s)&&s.length<50){
        for(let n=ix+1;n<Math.min(ix+7,quizLines.length);n++){
-         const label=quizLines[n].match(/^[○〇O0o●□]?\s*([a-h])[.·、:：]/);
+         const label=quizLines[n].match(/^[○〇O0o●◉□✅✔☑]?\s*([a-h∈Єє])[.·、:：]/);
          if(label){
-           if(letters.indexOf(label[1].toUpperCase())===part+1+n-ix){
+           const lbl=label[1].toLowerCase().replace(/[∈Єє]/,'e');
+           if(letters.indexOf(lbl.toUpperCase())===part+1+n-ix){
              s=letters[part+1].toLowerCase()+'.'+s;check='核对自动补齐的选项序号';
            }
            break;
@@ -279,7 +492,7 @@ function parseQuiz(raw){
      if(part>=0&&part<7&&s[0]?.toUpperCase()===letters[part+1]&&/^[A-Ha-h][一-龥]/.test(s)){
        s=s[0].toLowerCase()+'.'+s.slice(1);check='核对选项序号';
      }
-     s=s.replace(/^[口局回〇O©○□]\s*(?=[“<])/,'').replace(/^[〇O口]{1,2}([a-e])\1(?=[.，,])/,'$1').replace(/^5\s+(?=\S)/,'5. ').replace(/^[^\s]{1,2}\s+_?(?=[a-h<5“。]\s*[.,，、])/,'').replace(/^([a-e])\1\s+/,'$1. ').replace(/^[©○●◎□☑口O三号]\s*(?=[a-h<“.])/,'');
+     s=s.replace(/^[口局回〇O©○□]\s*(?=[“<])/,'').replace(/^[〇O口]{1,2}([a-e])\1(?=[.，,])/,'$1').replace(/^5\s+(?=\S)/,'5. ').replace(/^[^\s]{1,2}\s+_?(?=[a-h<5“。]\s*[.,，、])/,'').replace(/^([a-e])\1\s+/,'$1. ').replace(/^[©○●◉◎□☑✅✔口O三号]\s*(?=[a-h<“.])/,'');
      const m=s.match(/^([a-h]|[<“5。])\s*[.,．、，:：]\s*(.*)$|^([a-h])\s+(.+)$/);
      if(m||part>=0&&/^[.．]\s*/.test(s)){
        const id=m&&(m[1]||m[3]);
@@ -288,24 +501,52 @@ function parseQuiz(raw){
        if(options[n]){check='选项序号重复';s=options[n]+' / '+s}
        const duplicate=options[n];part=n;
        while(options.length<=part)options.push('');
-       options[part]=duplicate?s:m?(m[2]??m[4]):s.slice(1).trim();
+       const val=duplicate?s:m?(m[2]??m[4]):s.slice(1).trim();
+       options[part]=val.replace(/^(?:[．、,，]+|\.(?!\d))+\s*/,'');
+       if(lineMarked||/[✅✔☑]|⟪标⟫/.test(val))markedSet.add(part);
      }else if(part<0)stem+=s;
-     else options[part]+=s;
+     else{
+       options[part]+=s;
+       if(lineMarked||/[✅✔☑]|⟪标⟫/.test(s))markedSet.add(part);
+     }
    }
+   const stemHint=extractStemTypeHint(stem);
+   stem=stemHint.stem;
+   if(stemHint.type&&!typeHint)typeHint=stemHint.type;
    if(isSubjective(typeHint)||(!typeHint&&!options.length)){
      const type=isSubjective(typeHint)?typeHint:(guessTypeFromStem(stem)||types[4]);
      const parsed=splitSummaryEntry([solution]);
      out.push({no,chapter:'',stem:clean(stem),options:[],answer:clean(parsed.answer),note:clean(parsed.note),type,check,raw:'试题 '+no+'\n'+used.join('\n')});
      continue;
    }
-   let answer=matchAnswer(solution,options);
-   if(!answer&&/^[A-H]$/i.test(solution)&&options[letters.indexOf(solution.toUpperCase())])answer=solution.toUpperCase();
-   if(!answer&&solution){
-     answer=matchAnswer(quizText(solution),options.map(quizText));
-     if(answer)check='核对原文符号';
+   options=options.map(cleanOptionDisplay);
+   const checks=check?[check]:[];
+   const addQuizCheck=msg=>{if(msg&&!checks.includes(msg))checks.push(msg);};
+   const markedList=[...markedSet].filter(k=>k>=0&&k<options.length).sort((a,b)=>a-b).map(k=>letters[k]);
+   const markKey=markedList.length>=1&&markedList.length<options.length?markedList.join(''):'';
+   let answer='';
+   if(solution){
+     let aligned=alignAnswer(solution,options);
+     if(!aligned.key&&/^[A-H](?:[\s,，、;；]*[A-H])*$/i.test(clean(solution))){
+       const ls=[...new Set(clean(solution).toUpperCase().replace(/[^A-H]/g,''))].filter(c=>options[letters.indexOf(c)]).sort().join('');
+       if(ls)aligned={key:ls,fuzzy:false};
+     }
+     if(!aligned.key){
+       const qt=alignAnswer(quizText(solution),options.map(quizText));
+       if(qt.key){aligned=qt;addQuizCheck('核对原文符号');}
+     }
+     if(aligned.key){
+       answer=aligned.key;
+       if(aligned.fuzzy)addQuizCheck('答案按相似度匹配，请核对');
+     }else if(options.length>1){
+       addQuizCheck('答案文字与选项不一致');
+     }
+   }else if(markKey){
+     answer=markKey;
+     addQuizCheck('答案来自选项标记，请核对');
    }
-   if(!answer&&solution&&options.length>1)check='答案文字与选项不一致';
-   out.push({no,chapter:'',stem,options,answer,type:answer.length>1?types[1]:types[0],check,
+   const finalType=answer.length>1?types[1]:(typeHint||types[0]);
+   out.push({no,chapter:'',stem,options,answer,type:finalType,check:checks.join(' · '),
       note:!answer&&solution?'原文答案：'+solution:'',raw:'试题 '+no+'\n'+used.join('\n')});
  }
   return normalizeQuestions(auditRows(out));
@@ -367,8 +608,16 @@ function parse(raw){
    if(a){part=a.kind;t=a.rest;if(!t)return}
    const subjective=isSubjective(section)||(q&&isSubjective(q.type));
    const allowOptions=!subjective&&(part==='stem'||typeof part==='number');
-   const o=allowOptions&&t.match(/^(?:[（(]([A-N])[)）]|([A-N])\s*[.．、:：)）])\s*(.*)$/);
-   if(o&&!a){part=letters.indexOf(o[1]||o[2]);t=o[3]}
+   const o=allowOptions&&t.match(/^(?:([●◉✅✔☑])\s*|[○〇□◎]\s*)?(?:[（(]([A-N])[)）]|([A-N])\s*([.．、:：)）]))\s*(.*)$/);
+   if(o&&!a){
+     part=letters.indexOf(o[2]||o[3]);
+     let rest=o[5];
+     const d=o[4]||'';
+     if(/[.．]/.test(d))rest=rest.replace(/^(?:．+|\.(?!\d))+\s*/,'');
+     else if(d==='、')rest=rest.replace(/^、+\s*/,'');
+     else if(/[,，]/.test(d))rest=rest.replace(/^[,，]+\s*/,'');
+     t=(o[1]?'⟪选⟫':'')+rest;
+   }
    if(o&&!a&&allowOptions&&q.options.length===part&&part<letters.length-1){
      const split=t.split(new RegExp('\\s{2,}'+letters[part+1]+'(?=[一-龥])'));
      if(split.length===2){
@@ -388,10 +637,28 @@ const rawLines=normalize(raw)
  .replace(/^(\d{1,3})[,，](?=\s*[^\d])/gm,'$1、')
  .replace(/^[ \t]*\d+\s*\/\s*\d+\s*$/gm,'')
  .replace(/(^|\s)[”=“](?=[A-N][.、．])/g,'$1')
- .replace(/(^|[\s])([a-n])(?=[.．、)）])/g,(_,sp,k)=>sp+k.toUpperCase())
+ .replace(/(^|[\s✅✔☑❌○〇□◎●◉])([∈Єє])(?=[.．、)）])/g,'$1E')
+ .replace(/(^|[\s✅✔☑❌○〇□◎●◉])([a-n])(?=[.．、)）])/g,(_,sp,k)=>sp+k.toUpperCase())
+ .replace(/([✅✔☑❌])(?=(?:[○〇□◎●◉]\s*)?[A-N][.．、)）])/g,'$1\n')
  .replace(/([一-龥，。？）])([A-E])(?=[.．、][一-龥])/g,'$1\n$2')
  .replace(/(答案\s*[:：]\s*)([a-n]+)(?=\s|$)/g,(_,p,k)=>p+k.toUpperCase()).replace(/\r\n?/g,'\n')
- .replace(/[ \t　]+(?=[（(]?[A-N][.．、:：)）])/g,'\n')
+ .split('\n').map(ln=>{
+   const startOpt=ln.match(/^\s*(?:[●◉○〇□◎✅✔☑]\s*)?(?:[（(]([A-N])[)）]|([A-N])[.．、:：)）])\s*/);
+   if(!startOpt)return ln.replace(/[ \t　]+(?=(?:[●◉○〇□◎✅✔☑]\s*)?[（(]?[A-N][.．、:：)）])/g,'\n');
+   let cur=letters.indexOf(startOpt[1]||startOpt[2]);
+   let out=ln.slice(0,startOpt[0].length),rest=ln.slice(startOpt[0].length);
+   const re=/[ \t　]+(?=(?:[●◉○〇□◎✅✔☑]\s*)?[（(]?([A-N])[.．、:：)）])/g;
+   let last=0,m;
+   while((m=re.exec(rest))){
+     const nextIdx=letters.indexOf(m[1]);
+     if(m.index>last&&rest.slice(last,m.index).trim()&&nextIdx>cur){
+       out+=rest.slice(last,m.index)+'\n';
+       last=m.index+m[0].length;
+       cur=nextIdx;
+     }
+   }
+   return out+rest.slice(last);
+ }).join('\n')
  .replace(/(?:【|\[)?(?:参考答案|正确答案|标准答案|试题答案|答案解析|答案|解析|详解)(?:】|\]|[：:])/g,v=>'\n'+v)
   .replace(/(^|\n)(?:参考|标准|正确)?答案[:：]\s*(?=\d+\s*[.、．:：)）]\s*[A-N])/g,'\n答案汇总\n')
   .split('\n').map(clean);
@@ -617,14 +884,15 @@ const rawLines=normalize(raw)
    begin('1',lines[0]);lines.slice(1).forEach(line)
  }
  for(const r of rows){
-   const styled=[];
+   const styled=[],signaled=[];
    r.options=r.options.map((v,k)=>{
      if(v.includes('⟪标⟫'))styled.push(letters[k]);
-     return v.replace(/⟪标⟫/g,'');
+     if(v.includes('⟪选⟫')||/[✅✔☑]/.test(v)||/^[●◉]\s*/.test(v))signaled.push(letters[k]);
+     return cleanOptionDisplay(v);
    });
-   for(const k of ['answer','note','stem'])r[k]=r[k].replace(/⟪标⟫/g,'');
-   const tag=r.stem.match(/^[【\[](单选题?|多选题?|判断题?|填空题?|简答题?|问答题?|名词解释|论述题?)[】\]]/);
-   if(tag){r.type=tag[1]==='名词解释'?tag[1]:tag[1].replace(/题?$/,'题');r.stem=r.stem.slice(tag[0].length).trim()}
+   for(const k of ['answer','note','stem'])r[k]=r[k].replace(/⟪标⟫|⟪选⟫/g,'');
+   const stemHint=extractStemTypeHint(r.stem);
+   if(stemHint.type){r.type=stemHint.type;r.stem=stemHint.stem;}
    if(r.type===types[1]&&r.options.length)r.stem=r.stem.replace(/([^（(\s])\s+([A-N]{2,6})\s*[)）]([.。]?)$/,'$1（$2）$3');
    if(r.options.length)r.stem=r.stem.replace(/(_+)([a-n])(?=_+)/g,(_,p,c)=>p+c.toUpperCase());
    if(r.options.length&&/^[A-N]$/.test(r.key||'')){
@@ -646,28 +914,40 @@ const rawLines=normalize(raw)
    const inline=embedded&&(embedded[1]||embedded[2]);
    if(embedded)r.stem=r.stem.replace(embedded[0],embedded[2]?embedded[0].replace(/[A-N]_+$/,'______'):embedded[0].includes('_')?'______':'（　）');
    else if(r.options.length&&/^[A-N]$/.test(r.key||''))r.stem=r.stem.replace(new RegExp('([为是指]|\\s)'+r.key+'\\s*[。.]?$'),'$1（　）');
-   const mark=styled.length<r.options.length?styled.join(''):'';
-   if(mark&&!r.answer&&!inline&&!r.key)r.check='Word 格式标记';
-   const candidates=[r.answer,inline,r.key,r.extraKey,mark].filter(Boolean).map(v=>{
+   const allMarks=[...new Set([...styled,...signaled])].sort();
+   const mark=allMarks.length>=1&&allMarks.length<r.options.length?allMarks.join(''):'';
+   let usedFuzzy=false;
+   const explicitCandidates=[r.answer,inline,r.key,r.extraKey].filter(Boolean).map(v=>{
      let value=normalize(v);
      if(r.options.length&&/^[a-hA-H](?:[\s,，、;；]*[a-hA-H])*$/.test(value))value=value.toUpperCase();
      if(!r.options.length)return value;
      if(/^[A-N]+[.．、:：]\s*/.test(value)&&value.length>2){
        const m=value.match(/^([A-N]+)[.．、:：]\s*(.+)$/);
-       if(m&&matchAnswer(m[2],r.options)===m[1])return m[1];
+       if(m&&alignAnswer(m[2],r.options).key===m[1])return m[1];
      }
      if(/^[A-N](?:[\s,，、;；]*[A-N])*$/.test(value))return [...new Set(value.replace(/[^A-N]/g,''))].sort().join('');
-     return matchAnswer(value,r.options)||value;
+     const aligned=alignAnswer(value,r.options);
+     if(aligned.key){if(aligned.fuzzy)usedFuzzy=true;return aligned.key;}
+     return value;
    });
-   const answers=[...new Set(candidates)];
+   const answers=[...new Set(explicitCandidates)];
    delete r.extraKey;
    if(answers.length>1){
      r.note='原文答案冲突，请核对：'+answers.join(' / ')+'\n'+r.note;r.answer='';
-   }else r.answer=answers[0]||'';
+   }else if(answers.length===1){
+     r.answer=answers[0];
+     if(usedFuzzy)addCheck(r,'答案按相似度匹配，请核对');
+   }else if(mark){
+     r.answer=mark;
+     addCheck(r,signaled.length?'答案来自选项标记，请核对':'Word 格式标记');
+   }else{
+     r.answer='';
+   }
    delete r.key;
    if(/^[A-N](?:[\s,，、;；]+[A-N])+$/.test(r.answer))r.answer=r.answer.replace(/[\s,，、;；]/g,'');
    const split=r.answer.match(/^([A-N]+|正确|错误|对|错|√|×)[。．.，,\s]+(.+)$/s);
    if(split&&!r.note&&(r.options.length||r.type==='判断题')){r.answer=split[1];r.note=split[2]}
+   if(r.options.length&&!isSubjective(r.type)&&/^[A-N]{2,}$/.test(r.answer))r.type=types[1];
    const inferred=!r.type;
    if(inferred)r.type=inferQuestionType(r);
    if(r.type==='判断题'&&r.options.length===2&&/^(错|错误|否)/.test(r.options[0])){

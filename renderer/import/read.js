@@ -26,7 +26,21 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
       const fail=e=>{clearTimeout(timer);reject(Error('离线 OCR 运行失败，请检查电脑内存、驱动或缩小图片。 '+e))};
       worker.onerror=e=>fail(e.message);
       worker.onmessage=async e=>{
-        if(e.data.native){const {id,model,input,dims}=e.data;try{const result=await NativeOCR.run(nativeSession.id,model,input,dims);worker.postMessage({...result,nativeReply:true,id},[result.data.buffer]);}catch(error){worker.postMessage({nativeReply:true,id,error:error.message});}return;}
+        if(e.data.native){
+          const {id,model,input,dims,feeds,outputs}=e.data;
+          try{
+            if(feeds){
+              const result=await NativeOCR.runTensors(nativeSession.id,model,feeds,{outputs});
+              const transfers=[];
+              for(const v of Object.values(result.outputs||{}))if(v?.data?.buffer)transfers.push(v.data.buffer);
+              worker.postMessage({...result,nativeReply:true,id},transfers);
+            }else{
+              const result=await NativeOCR.run(nativeSession.id,model,input,dims);
+              worker.postMessage({...result,nativeReply:true,id},[result.data.buffer]);
+            }
+          }catch(error){worker.postMessage({nativeReply:true,id,error:error.message});}
+          return;
+        }
         clearTimeout(timer);e.data.error?fail(e.data.error):resolve(e.data);
       };
       worker.postMessage(data,transfer);
@@ -50,8 +64,11 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
         keys,det,rec},transfer);
     }
     const image=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height);
+    const colorGrid=extractColorGrid(image);
     improveScanContrast(image);
-    const result=await send({image,top,bottom},[image.data.buffer]);
+    const transfers=[image.data.buffer];
+    if(colorGrid)transfers.push(colorGrid.data.buffer);
+    const result=await send({image,colorGrid,top,bottom},transfers);
     const backend=document.querySelector('#ocrBackendStatus');if(backend)backend.textContent='OCR 后端：'+({dml:'GPU · DirectML (PP-OCRv5 Server)',cpu:'CPU · 原生 ONNX (PP-OCRv5 Server)',webgpu:'GPU · WebGPU (PP-OCRv5 Mobile)',webnn:'NPU · WebNN (PP-OCRv5 Mobile)',wasm:'CPU · '+result.threads+' 线程 (PP-OCRv5 Mobile)'}[result.backend]||result.backend);
     return result.text;
   }
@@ -203,6 +220,44 @@ function stripCrossPageEdges(pages){
   if((stripBotSeq||stripBotRep)&&e.last>=0&&e.last!==e.first)e.ls[e.last]='';
   pages[i].text=e.ls.filter((_,idx)=>idx!==e.first&&idx!==e.last?true:e.ls[idx]!=='').join('\n');
  }
+}
+
+// Pre-contrast 2x2 color & highlight grid extracted from original RGB image before contrast stretching.
+function extractColorGrid({data,width,height}){
+ let hits=0;
+ for(let i=0;i<data.length;i+=64){
+  const r=data[i],g=data[i+1],b=data[i+2];
+  const mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b),ch=mx-mn;
+  if(ch<38)continue;
+  const luma=(r+2*g+b)>>2;
+  if((luma<165&&ch>=50&&ch*100>=mx*32)||(luma>=165&&mx>=185&&ch>=38)){
+   if(++hits>=4)break;
+  }
+ }
+ if(hits<4)return null;
+ const gw=(width+1)>>1,gh=(height+1)>>1;
+ const grid=new Uint8Array(gw*gh*2);
+ for(let gy=0;gy<gh;gy++){
+  const y0=gy<<1,y1=y0+1<height?y0+1:y0;
+  const rOff0=y0*width*4,rOff1=y1*width*4,gRow=gy*gw*2;
+  for(let gx=0;gx<gw;gx++){
+   const x0=gx<<1,x1=x0+1<width?x0+1:x0;
+   let ci=0,hl=0,dk=0;
+   const offs=[rOff0+x0*4,rOff0+x1*4,rOff1+x0*4,rOff1+x1*4];
+   for(let k=0;k<4;k++){
+    const o=offs[k],r=data[o],g=data[o+1],b=data[o+2];
+    const mx=r>g?(r>b?r:b):(g>b?g:b),mn=r<g?(r<b?r:b):(g<b?g:b),ch=mx-mn;
+    const luma=(r+2*g+b)>>2;
+    if(luma<175)dk++;
+    if(ch>=50&&luma<165&&ch*100>=mx*32)ci++;
+    else if(ch>=38&&luma>=165&&mx>=185)hl++;
+   }
+   const gi=gRow+gx*2;
+   grid[gi]=(ci&0x0f)|((hl&0x0f)<<4);
+   grid[gi+1]=dk;
+  }
+ }
+ return {width:gw,height:gh,data:grid};
 }
 
 // Local illumination normalization, color/faint-gray watermark suppression, and contrast stretch.
