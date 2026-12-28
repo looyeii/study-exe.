@@ -3262,36 +3262,382 @@ body.desk-course .study-map .node-index.is-exam-badge {
   letter-spacing: .03em;
 }
 
-/* Self-study structured paragraph tags in Medical Psychology checklist */
-body.desk-course .item p.pt-block {
-  margin: 11px 0;
-  line-height: 1.85;
+/* Medical Psychology self-study structured blocks & full-chapter reading mode (Desktop) */
+body.desk-course .map-actions :is(a, button) {
+  border-radius: 999px;
 }
-body.desk-course .item .pt-tag {
-  display: inline-block;
-  padding: 1px 8px;
-  margin: 0 8px 0 0;
-  border-radius: 6px;
-  font-size: 12.5px;
-  font-weight: 650;
-  line-height: 1.6;
-  vertical-align: 1px;
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=topic] .chapter.current-chapter > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+body.desk-course:not(.android-app)[data-screen=checklist] .chapter-mode-switch {
+  margin-left: auto;
+  min-height: 30px;
+  padding: 3px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--cs-line);
   background: var(--cs-soft);
   color: var(--cs-accent);
-  border: 1px solid var(--cs-line);
+  font-size: 12px;
+  font-weight: 640;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
 }
-body.desk-course .item .pt-tag[data-kind="warn"] {
+body.desk-course:not(.android-app)[data-screen=checklist] .chapter-mode-switch:hover {
+  background: var(--cs-accent);
+  color: var(--on-brand);
+  border-color: var(--cs-accent);
+}
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=chapter] .layout > main {
+  padding-bottom: 14px;
+}
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=chapter] .chapter.current-chapter {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=chapter] .chapter.current-chapter > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 20px 30px 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+  color: var(--ink);
+  font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
+  font-size: 24px;
+  font-weight: 680;
+  line-height: 1.38;
+  box-shadow: var(--cs-shadow);
+}
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=chapter] .chapter.current-chapter > h2::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: var(--cs-accent);
+}
+body.desk-course:not(.android-app)[data-screen=checklist] .chapter-read-meta {
+  margin: 0 0 18px;
+  padding: 0 30px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 18px 18px;
+  box-shadow: var(--cs-shadow);
+}
+body.desk-course:not(.android-app)[data-screen=checklist] .crm-line {
+  font-size: 13px;
+  gap: 8px 10px;
+}
+body.desk-course:not(.android-app)[data-screen=checklist] .crm-score {
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  padding: 1px 9px;
+  font-size: 12.5px;
+}
+body.desk-course:not(.android-app)[data-screen=checklist] .crm-filter-chip {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+  color: var(--cs-accent);
+}
+body.desk-course:not(.android-app)[data-screen=checklist] .crm-show-all {
+  background: var(--cs-accent);
+}
+body.desk-course:not(.android-app)[data-screen=checklist][data-view=chapter] .chapter.current-chapter .item {
+  margin: 0 0 18px;
+  padding: 24px 32px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--cs-shadow);
+  scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 18px);
+}
+
+/* Desktop polish for Apple-style right-edge collapsible tool orb */
+body.desk-course .edge-orb {
+  width: 36px;
+  height: 52px;
+  border-color: color-mix(in srgb, var(--cs-line) 85%, transparent);
+  box-shadow: -3px 6px 20px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+body.desk-course .edge-orb-ring {
+  width: 23px;
+  height: 23px;
+  border-color: color-mix(in srgb, var(--cs-accent) 38%, transparent);
+  background: color-mix(in srgb, var(--cs-accent) 10%, transparent);
+}
+body.desk-course .edge-orb-core {
+  width: 11px;
+  height: 11px;
+  background: color-mix(in srgb, var(--cs-accent) 85%, transparent);
+}
+body.desk-course .edge-panel {
+  right: 16px;
+  width: 276px;
+  border-radius: 18px;
+  border-color: color-mix(in srgb, var(--cs-line) 78%, transparent);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+body.desk-course .ep-title {
+  color: var(--ink);
+  font-size: 13px;
+}
+body.desk-course .ep-act {
+  color: var(--cs-accent);
+  font-size: 12px;
+  min-height: 54px;
+}
+body.desk-course .ep-act[aria-pressed=true] {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand);
+}
+body.desk-course .ep-toc-item {
+  font-size: 12.5px;
+  min-height: 33px;
+}
+body.desk-course .ep-toc-item.is-current {
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+body.desk-course .ep-toc-code {
+  color: var(--cs-accent);
+  border-color: var(--cs-line);
+  background: var(--cs-soft);
+}
+
+/* Editorial self-study boxes on desktop */
+body.desk-course .sb-hl {
+  font-weight: 680;
+  color: var(--cs-accent);
+  background: color-mix(in srgb, var(--cs-soft) 78%, transparent);
+  padding: 0 5px;
+  border-radius: 4px;
+}
+body.desk-course .sb-lead {
+  margin: 14px 0 16px;
+  padding: 14px 18px;
+  border-left: 3.5px solid var(--cs-accent);
+  border-radius: 12px;
+  gap: 12px;
+}
+body.desk-course .sb-lead-label {
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--cs-accent);
+  border-color: var(--cs-line);
+}
+body.desk-course .sb-lead-body p {
+  font-size: 15.5px;
+  line-height: 1.86;
+}
+body.desk-course .sb-box {
+  margin: 16px 0;
+  border-radius: 13px;
+}
+body.desk-course .sb-head {
+  padding: 10px 16px;
+  gap: 10px;
+}
+body.desk-course .sb-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  border-color: var(--cs-line);
+}
+body.desk-course .sb-title {
+  font-size: 15px;
+  font-weight: 680;
+  color: var(--ink);
+}
+body.desk-course .sb-ol {
+  padding: 4px 16px 10px;
+}
+body.desk-course .sb-li {
+  padding: 10px 0;
+  gap: 11px;
+  font-size: 15.2px;
+  line-height: 1.85;
+}
+body.desk-course .sb-li-no {
+  min-width: 26px;
+  font-size: 12px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  border-color: var(--cs-line);
+}
+body.desk-course .sb-term {
+  padding: 1px 9px;
+  margin-right: 9px;
+  border-radius: 6px;
+  font-size: 14px;
+  border-color: var(--cs-line);
+  background: var(--cs-soft);
+  color: var(--ink);
+}
+body.desk-course .sb-grid {
+  gap: 12px;
+  padding: 14px 16px;
+}
+body.desk-course .sb-grid.sb-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1120px) {
+  body.desk-course .sb-grid.sb-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+body.desk-course .sb-card {
+  padding: 13px 15px;
+  border-radius: 11px;
+  transition: border-color .15s ease;
+}
+body.desk-course .sb-card:hover {
+  border-color: var(--cs-line);
+}
+body.desk-course .sb-card-head {
+  padding: 2px 9px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  border-color: var(--cs-line);
+  color: var(--cs-accent);
+}
+body.desk-course .sb-card-body {
+  font-size: 14.8px !important;
+  line-height: 1.82 !important;
+}
+body.desk-course .sb-chain {
+  padding: 14px 16px 15px;
+}
+body.desk-course .sb-step {
+  gap: 13px;
+  padding-bottom: 14px;
+}
+body.desk-course .sb-step-no {
+  width: 27px;
+  height: 27px;
+  font-size: 12px;
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  border-color: var(--cs-line);
+}
+body.desk-course .sb-step:not(:last-child)::before {
+  left: 13px;
+  top: 28px;
+}
+body.desk-course .sb-step-head {
+  padding: 2px 9px;
+  margin-bottom: 5px;
+  font-size: 14px;
+  color: var(--ink);
+}
+body.desk-course .sb-step-body {
+  font-size: 15px !important;
+  line-height: 1.84 !important;
+}
+body.desk-course .sb-eq-list {
+  padding: 12px 16px 14px;
+  gap: 10px;
+}
+body.desk-course .sb-eq-row {
+  padding: 10px 13px;
+  border-radius: 10px;
+}
+body.desk-course .sb-eq-name {
+  font-size: 13px;
+  padding: 2px 9px;
+}
+body.desk-course .sb-eq-body {
+  font-size: 15px;
+}
+body.desk-course .sb-prose-wrap {
+  padding: 13px 16px;
+}
+body.desk-course .sb-prose {
+  font-size: 15.2px !important;
+  line-height: 1.86 !important;
+}
+body.desk-course .sb-box[data-kind="warn"] .sb-badge {
   background: var(--bad-bg);
   color: var(--bad-label);
   border-color: var(--bad-line);
 }
-body.desk-course .item .pt-tag[data-kind="formula"] {
+body.desk-course .sb-box[data-kind="warn"] .sb-hl {
+  color: var(--bad-label);
+  background: color-mix(in srgb, var(--bad-bg) 78%, transparent);
+}
+body.desk-course .sb-box[data-kind="formula"] .sb-badge {
   background: var(--good-bg);
   color: var(--good-label);
   border-color: var(--good-line);
 }
-body.desk-course .item .pt-tag[data-kind="case"] {
-  background: var(--soft);
+body.desk-course .sb-box[data-kind="formula"] .sb-hl {
+  color: var(--good-label);
+  background: color-mix(in srgb, var(--good-bg) 75%, transparent);
+}
+body.desk-course .sb-box[data-kind="case"] .sb-badge {
+  background: var(--paper);
   color: var(--brand);
-  border-color: var(--line);
+  border-color: var(--strong-line);
+}
+body.desk-course .sb-table {
+  min-width: 0;
+  font-size: 14.4px;
+  line-height: 1.78;
+}
+body.desk-course .sb-table th,
+body.desk-course .sb-table td {
+  padding: 10px 14px;
+}
+body.desk-course .sb-table thead th {
+  background: color-mix(in srgb, var(--cs-soft) 62%, var(--paper));
+  color: var(--cs-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+body.desk-course .sb-table tbody th {
+  color: var(--ink);
+  min-width: 112px;
+  max-width: 180px;
+}
+body.desk-course :is(.sb-lead, .sb-box) {
+  scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 22px);
+}
+body.desk-course .topic-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+body.desk-course .topic-links a.topic-jump-chip {
+  min-height: 30px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--cs-line);
+  background: var(--field);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+body.desk-course .topic-links a.topic-jump-chip:hover {
+  background: var(--cs-soft);
+  border-color: var(--cs-accent);
+  color: var(--cs-accent);
+}
+body.desk-course .topic-links .tjc-code {
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+  font-size: 11px;
 }
