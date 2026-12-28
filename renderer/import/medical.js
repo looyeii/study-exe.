@@ -43,7 +43,7 @@ const medical=(()=>{
    let raw=text.replace(/\r\n?/g,'\n')
     .replace(/^\s*(?:第\s*\d+\s*页(?:\s*共\s*\d+\s*页)?|[-—]\s*\d+\s*[-—])\s*$/gm,'')
     .replace(/^[ \t]*(?:[一二三四五六七八九十]+[、.．]\s*)?([Aa][1-4](?:\s*[\/、]\s*[Aa]?[34])?|[Bb]1|[Xx])\s*型(?:选择)?题[：:]?[ \t]*$/gm,(_,t)=>/^x/i.test(t)?'多项选择题':'单项选择题')
-    .replace(/^[ \t]*(?:【|\[)(单选题|多选题|判断题|填空题|简答题|问答题|名词解释|论述题)(?:】|\])\s*(\d+[.、．])/gm,'$2【$1】')
+    .replace(/^[ \t]*(?:【|\[)(单选题?|多选题?|判断题?|填空题?|简答题?|问答题?|名词解释|论述题?)(?:】|\])\s*(\d+[.、．])/gm,'$2【$1】')
     .replace(/^(?:参考)?答案表[：:]?\s*/gm,'答案汇总\n')
     .replace(/(答案汇总\n)(?:题号\s+)?(\d+(?:[ \t]+\d+)+)\n(?:答案[：:]?\s*)?([A-N]+(?:[ \t]+[A-N]+)+)(?=\n|$)/g,(all,h,ns,vs)=>{
       const nums=ns.split(/\s+/),values=vs.split(/\s+/);
@@ -51,11 +51,11 @@ const medical=(()=>{
     });
    if(/得分/.test(raw)&&/正确答案/.test(raw))return raw;
    // A platform may display a bare ordinal and a separate question type.
-   raw=raw.replace(/^(\d+)\s*[.、．]?\s*[\[【（(](单选题|多选题|判断题|填空题|简答题|问答题|名词解释|论述题)[】\]）)]\s*/gm,'$1. 【$2】')
+   raw=raw.replace(/^(\d+)\s*[.、．]?\s*[\[【（(](单选题?|多选题?|判断题?|填空题?|简答题?|问答题?|名词解释|论述题?)[】\]）)]\s*/gm,'$1. 【$2】')
      .replace(/^(?:我的答案|学生答案)[：:].*$/gm,'')
      .replace(/^\s*(?:请)?选择一项(?:或多项)?[：:]?\s*$/gm,'')
      .replace(/^\s*[-—]{2,}[^-\n—]{2,20}[-—]{2,}\s*$/gm,'')
-     .replace(/^正确答案\s*[：:]/gm,'答案：');
+     .replace(/^正确答案(?:是|为)?\s*[：:]/gm,'答案：');
    // A new unnumbered question is supported by two independent option runs.
    const lines=splitLabels(offlineLabels(expand(raw))).split('\n');
    let serial=0,seenB=false;
@@ -63,11 +63,11 @@ const medical=(()=>{
      const line=lines[i].trim(),m=line.match(numbered);
      if(/^(?:参考)?答案汇总/.test(line))break;
      if(m){serial=number(m);seenB=false;continue}
-     if(/^B[.、．:：]/.test(line))seenB=true;
-     if(!line||/^(?:[A-N][.、．:：)）]|答案|参考答案|正确答案|解析|详解|说明[：:])/.test(line)||sectionTypeOf(line))continue;
+     if(/^(?:[●◉○〇□◎✅✔☑]\s*)?B[.、．:：]/.test(line))seenB=true;
+     if(!line||/^(?:(?:[●◉○〇□◎✅✔☑]\s*)?[A-N][.、．:：)）]|答案|参考答案|正确答案|解析|详解|说明[：:])/.test(line)||sectionTypeOf(line))continue;
      if(serial&&!seenB)continue;
      if(!/[?？。:：)）]$/.test(line)&&!/[（(][\s　]*[)）]/.test(line))continue;
-     if(/^\s*A[.、．:：]/.test(lines[i+1]||'')&&/^\s*B[.、．:：]/.test(lines[i+2]||'')){
+     if(/^\s*(?:[●◉○〇□◎✅✔☑]\s*)?A[.、．:：]/.test(lines[i+1]||'')&&/^\s*(?:[●◉○〇□◎✅✔☑]\s*)?B[.、．:：]/.test(lines[i+2]||'')){
        lines[i]=(++serial)+'. '+line;
        seenB=false;
      }

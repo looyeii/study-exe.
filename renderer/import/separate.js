@@ -26,23 +26,85 @@ function orderedOptions(s){
       !/(?:答案|解析)[：:]/.test(s.slice(0,first.index))&&
       (first.index===0||/[\s?？:：。.)）]$/.test(s.slice(0,first.index))||
        (run.length>=4&&run.every(h=>/[a-z]/i.test(s[h.index+2]))))){
-     for(const h of run.reverse())s=s.slice(0,h.index).trimEnd()+'\n'+h[1].toUpperCase()+'. '+s.slice(h.index+2).trimStart();
+     for(const h of run.reverse()){
+       let pre=s.slice(0,h.index),icon='';
+       const im=pre.match(/(^|[\s])([●◉○〇□◎✅✔☑])[ \t]*$/);
+       if(im){icon=im[2]+' ';pre=pre.slice(0,pre.length-im[0].length+im[1].length);}
+       s=pre.trimEnd()+'\n'+icon+h[1].toUpperCase()+'. '+s.slice(h.index+2).trimStart();
+     }
      return s;
    }
  }
- // Missing punctuation in OCR. Require four consecutive whitespace-delimited labels.
- const bare=[...s.matchAll(/(?<=\s)([a-hA-H])(?=[一-龥A-Za-z0-9])/g)];
- for(let i=0;i+3<bare.length;i++){
-   const first=bare[i][1];
-   if(!/[Aa]/.test(first))continue;
-   const run=[];
-   for(const h of bare.slice(i,i+8)){
-     if(h[1].charCodeAt(0)!==first.charCodeAt(0)+run.length)break;
-     run.push(h);
+ // Missing punctuation in OCR. Search for a strictly increasing valid label subsequence.
+ const ansCutMatch=s.match(/(?:^|\n)\s*(?:(?:参考|正确|标准)?答案|解析|详解)\s*[：:]/);
+ const ansCut=ansCutMatch?ansCutMatch.index:s.length;
+ const searchStr=s.slice(0,ansCut);
+ if(/[一-龥]/.test(searchStr)){
+   const bare=[...searchStr.matchAll(/(?<=\s)([a-hA-H])(?=[\p{L}\p{N}])/gu)].filter(h=>{
+     const isUpper=h[1]>='A'&&h[1]<='H';
+     const nextCh=searchStr[h.index+1]||'';
+     if(isUpper&&!/[Ⅰ-Ⅻⅰ-ⅻ0-9]/.test(nextCh)&&/(?:维生素|蛋白|因子|血型|抗体|辅酶|抗原|免疫球蛋白)\s*$/.test(searchStr.slice(Math.max(0,h.index-8),h.index)))return false;
+     return true;
+   });
+   const charCls=ch=>{
+     if(!ch)return 'other';
+     if(/[一-龥]/.test(ch))return 'han';
+     if(/[0-9]/.test(ch))return 'digit';
+     if(/[a-z]/.test(ch))return 'lower';
+     if(/[A-Z]/.test(ch))return 'upper';
+     if(/[Ⅰ-Ⅻⅰ-ⅻ]/.test(ch))return 'roman';
+     if(/[α-ωΑ-Ω]/.test(ch))return 'greek';
+     return 'other';
+   };
+   let bestRun=null,bestRunScore=0;
+   for(const isUpper of [false,true]){
+     const cands=bare.filter(h=>(h[1]>='A'&&h[1]<='H')===isUpper).map(h=>{
+       const k=h[1].toUpperCase().charCodeAt(0)-65;
+       const nextCh=searchStr[h.index+1]||'';
+       const cls=charCls(nextCh);
+       let base=2.0;
+       if(!isUpper&&cls==='lower')base=-3.5;
+       else if(isUpper&&cls==='lower')base=-2.5;
+       if(k===0&&/[?？:：。.)）]\s*$/.test(searchStr.slice(Math.max(0,h.index-10),h.index)))base+=1.5;
+       return {h,k,idx:h.index,cls,base};
+     });
+     if(cands.length<4)continue;
+     const dp=new Array(cands.length).fill(null);
+     for(let i=0;i<cands.length;i++){
+       const c=cands[i];
+       if(c.k===0){
+         dp[i]={score:c.base,prev:-1,len:1,prevSeg:0};
+         continue;
+       }
+       for(let j=0;j<i;j++){
+         if(!dp[j]||cands[j].k!==c.k-1)continue;
+         const segLen=searchStr.slice(cands[j].idx+1,c.idx).trim().length;
+         if(segLen<1)continue;
+         let step=c.base+2.5+(c.cls===cands[j].cls?1.5:0)+(segLen===1?-1.0:segLen===2?-0.3:0.4);
+         if(dp[j].prev>=0)step-=0.3*Math.abs(Math.log((segLen+4)/(dp[j].prevSeg+4)));
+         const sc=dp[j].score+step;
+         if(!dp[i]||sc>dp[i].score)dp[i]={score:sc,prev:j,len:dp[j].len+1,prevSeg:segLen};
+       }
+     }
+     for(let i=0;i<cands.length;i++){
+       if(!dp[i]||dp[i].len<4)continue;
+       const tailLen=searchStr.slice(cands[i].idx+1).trim().length;
+       if(tailLen<1)continue;
+       let sc=dp[i].score;
+       if(dp[i].prev>=0)sc-=0.3*Math.abs(Math.log((tailLen+4)/(dp[i].prevSeg+4)));
+       if(sc>bestRunScore){
+         bestRunScore=sc;
+         const run=[];
+         for(let p=i;p>=0;p=dp[p].prev)run.push(cands[p].h);
+         run.reverse();
+         bestRun=run;
+       }
+     }
    }
-   if(run.length<4||!/[一-龥]/.test(s)||run.some(h=>/(?:维生素|蛋白|因子|血型|抗体)\s*$/.test(s.slice(Math.max(0,h.index-6),h.index))))continue;
-   for(const h of run.reverse())s=s.slice(0,h.index).trimEnd()+'\n'+h[1].toUpperCase()+'. '+s.slice(h.index+1);
-   return s;
+   if(bestRun&&bestRun.length>=4){
+     for(const h of bestRun.slice().reverse())s=s.slice(0,h.index).trimEnd()+'\n'+h[1].toUpperCase()+'. '+s.slice(h.index+1);
+     return s;
+   }
  }
  return null;
 }
@@ -62,20 +124,64 @@ function offlineLabels(raw){
    const s=part.replace(/[Ａ-Ｈａ-ｈ]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
    const ordered=orderedOptions(s);
    if(ordered!==null){result.push(ordered);continue}
-   const hits=labelFeatures(s).filter(h=>!/^\s*[)）]*[。.]*[ \t]*(?:\n|$)/.test(s.slice(h.end))&&h.features.reduce((v,x,i)=>v+x*labelWeights[i],0)>0.6);
-   const group=[];
-   for(const h of hits){
-     if(!group.length&&h.k!==0)continue;
-     if(h.k===0&&group.length===1){group[0]=h;continue}
-     if(group.some(g=>g.k===h.k))continue;
-     if(h.k>group.length+2)continue;
-     group.push(h);
+   const ansCutMatch=s.match(/(?:^|\n)\s*(?:(?:参考|正确|标准)?答案|解析|详解)\s*[：:]/);
+   const ansCut=ansCutMatch?ansCutMatch.index:s.length;
+   const hits=labelFeatures(s).map(h=>({...h,score:h.features.reduce((v,x,i)=>v+x*labelWeights[i],0),delim:s.slice(h.start,h.end).replace(/[（(【\[\sA-Ha-h]/g,'')}))
+     .filter(h=>h.start<ansCut&&!/^\s*[)）]*[。.]*[ \t]*(?:\n|$)/.test(s.slice(h.end))&&h.score>0.6);
+   const dp=new Array(hits.length).fill(null);
+   for(let i=0;i<hits.length;i++){
+     const hi=hits[i];
+     const capScore=Math.min(hi.score,12);
+     if(hi.k===0){
+       dp[i]={score:capScore,prev:-1,count:1,prevLen:0};
+     }
+     for(let j=0;j<i;j++){
+       if(!dp[j])continue;
+       const hj=hits[j];
+       if(hi.start<=hj.end||hi.k<=hj.k)continue;
+       const dk=hi.k-hj.k;
+       if(dk>2||hi.k>dp[j].count+2)continue;
+       const gap=s.slice(hj.end,hi.start);
+       const segLen=gap.trim().length;
+       if(segLen<1)continue;
+       let crossesBlock=false;
+       if(/\n[ \t]*\n/.test(gap)){
+         for(let m=j+1;m<i;m++){if(hits[m].k===0||hits[m].k===hi.k){crossesBlock=true;break;}}
+       }
+       if(crossesBlock)continue;
+       let step=capScore+(dk===1?3.0:-2.0);
+       if(hi.features[7]===hj.features[7]&&hi.features[14]===hj.features[14]){
+         step+=(hi.delim===hj.delim?1.5:0.4);
+       }
+       if(/\n[ \t]*\n/.test(gap))step-=4.0;
+       if(segLen<=1)step-=1.2;
+       if(dp[j].prev>=0)step-=0.35*Math.abs(Math.log((segLen+4)/(dp[j].prevLen+4)));
+       const sc=dp[j].score+step;
+       if(!dp[i]||sc>dp[i].score)dp[i]={score:sc,prev:j,count:dp[j].count+1,prevLen:segLen};
+     }
    }
-   if(group.length<2||!group.some(h=>h.k===1)&&group.length<3||
-      group.length===2&&!group.every(h=>h.features[7]||h.features[1]&&h.features[3])){result.push(part);continue}
+   let group=[],bestScore=-Infinity;
+   for(let i=0;i<hits.length;i++){
+     if(!dp[i]||dp[i].count<2)continue;
+     const tailLen=s.slice(hits[i].end,ansCut).trim().length;
+     if(tailLen<1)continue;
+     const chain=[];
+     for(let p=i;p>=0;p=dp[p].prev)chain.push(hits[p]);
+     chain.reverse();
+     if(!chain.some(h=>h.k===1)&&chain.length<3)continue;
+     if(chain.length===2&&!chain.every(h=>h.features[7]||h.features[1]&&h.features[3]))continue;
+     let sc=dp[i].score;
+     if(dp[i].prev>=0)sc-=0.35*Math.abs(Math.log((tailLen+4)/(dp[i].prevLen+4)));
+     if(tailLen<=1)sc-=1.2;
+     if(sc>bestScore||(sc===bestScore&&chain.length>group.length)){bestScore=sc;group=chain;}
+   }
+   if(group.length<2){result.push(part);continue}
    let t=part;
-   for(const h of group.reverse()){
-     t=t.slice(0,h.start).trimEnd()+'\n'+'ABCDEFGH'[h.k]+'. '+t.slice(h.end).trimStart();
+   for(const h of group.slice().reverse()){
+     let pre=t.slice(0,h.start),icon='';
+     const im=pre.match(/(^|[\s])([●◉○〇□◎✅✔☑])[ \t]*$/);
+     if(im){icon=im[2]+' ';pre=pre.slice(0,pre.length-im[0].length+im[1].length);}
+     t=pre.trimEnd()+'\n'+icon+'ABCDEFGH'[h.k]+'. '+t.slice(h.end).trimStart();
    }
    result.push(t);
  }
