@@ -3641,3 +3641,271 @@ body.desk-course .topic-links .tjc-code {
   color: var(--cs-accent);
   font-size: 11px;
 }
+
+/* --------------------------------------------------------------------------
+   14. Top-right keep-wrong pill & zero-flicker locked choice rows
+   -------------------------------------------------------------------------- */
+body.desk-course .q > header .q-head-actions,
+body.desk-course .q > header.head .q-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+body.desk-course .keep-wrong-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--strong-line, var(--line));
+  background: var(--field, var(--paper));
+  color: var(--muted);
+  font: 600 12px/1.2 var(--ui-font, "Microsoft YaHei", sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+body.desk-course .keep-wrong-btn:hover {
+  border-color: var(--cs-accent);
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+body.desk-course .keep-wrong-btn.is-kept {
+  border-color: color-mix(in srgb, var(--warm, #b45309) 42%, var(--line));
+  background: color-mix(in srgb, var(--warm, #b45309) 13%, var(--paper));
+  color: var(--warm, #b45309);
+}
+body.desk-course .keep-wrong-btn.is-kept:hover {
+  background: color-mix(in srgb, var(--warm, #b45309) 20%, var(--paper));
+}
+body.desk-shell.bank-app label.choice-row.is-locked {
+  cursor: default;
+}
+body.desk-shell.bank-app label.choice-row.is-locked:hover {
+  border-color: var(--line);
+  background: var(--paper);
+}
+body.desk-shell.bank-app label.choice-row.is-locked.right:hover {
+  border-color: var(--good-line);
+  background: var(--good-bg);
+}
+body.desk-shell.bank-app label.choice-row.is-locked.wrong:hover {
+  border-color: var(--bad-line);
+  background: var(--bad-bg);
+}
+body.desk-shell.bank-app label.choice-row.is-locked input {
+  pointer-events: none;
+  opacity: .72;
+}
+
+/* --------------------------------------------------------------------------
+   15. Collapsible right-side rail & Apple AssistiveTouch-inspired edge orb
+   -------------------------------------------------------------------------- */
+body.desk-course .rail-collapse-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 4px;
+  margin: 0 0 2px;
+}
+body.desk-course .rail-collapse-title {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  user-select: none;
+}
+body.desk-course .rail-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 26px;
+  padding: 2px 8px 2px 6px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 600 11.5px/1.2 var(--ui-font, "Microsoft YaHei", sans-serif);
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+body.desk-course .rail-collapse-btn:hover {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+  color: var(--cs-accent);
+}
+body.desk-course .rail-collapse-btn:active {
+  transform: scale(.97);
+}
+
+/* Collapsed layout: gracefully hide the right rail and center main content */
+body.desk-shell.bank-app[data-view=practice].right-rail-collapsed {
+  grid-template-columns: minmax(0, var(--cs-main-max));
+  gap: 0;
+}
+body.desk-shell.bank-app[data-view=practice].right-rail-collapsed > .bank-navigation {
+  display: none !important;
+}
+body.desk-shell.checklist-app[data-view=topic].right-rail-collapsed,
+body.desk-shell.checklist-app[data-view=topic-map].right-rail-collapsed {
+  grid-template-columns: minmax(0, var(--cs-main-max));
+  gap: 0;
+}
+body.desk-shell.checklist-app.right-rail-collapsed > aside.chapter-rail {
+  display: none !important;
+}
+body.desk-course:not(.android-app).right-rail-collapsed .layout {
+  grid-template-columns: minmax(0, var(--cs-main-max));
+  gap: 0;
+}
+body.desk-course:not(.android-app).right-rail-collapsed .layout > .course-rail {
+  display: none !important;
+}
+
+/* Apple AssistiveTouch-inspired docked edge orb */
+body.desk-course .rail-assistive-orb {
+  position: fixed;
+  right: -13px;
+  top: 48%;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  background: color-mix(in srgb, var(--paper) 74%, var(--ink) 7%);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  color: var(--ink);
+  box-shadow:
+    0 4px 16px color-mix(in srgb, var(--ink) 12%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 60%, transparent);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(22px) scale(.86);
+  transition:
+    right .24s cubic-bezier(.22, 1, .36, 1),
+    opacity .22s ease,
+    transform .24s cubic-bezier(.22, 1, .36, 1),
+    box-shadow .22s ease,
+    border-color .2s ease,
+    background .2s ease;
+}
+body.desk-course.right-rail-collapsed .rail-assistive-orb {
+  opacity: .52;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+body.desk-course[data-view=map] .rail-assistive-orb {
+  display: none !important;
+}
+body.desk-course.right-rail-collapsed .rail-assistive-orb:hover,
+body.desk-course.right-rail-collapsed .rail-assistive-orb:focus-visible,
+body.desk-course.right-rail-collapsed .rail-assistive-orb.is-dragging {
+  right: 12px;
+  opacity: .98;
+  border-color: color-mix(in srgb, var(--cs-accent) 44%, var(--line));
+  background: color-mix(in srgb, var(--paper) 88%, var(--cs-soft) 12%);
+  box-shadow:
+    0 8px 26px color-mix(in srgb, var(--ink) 16%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--cs-accent) 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 72%, transparent);
+  transform: translateY(-50%) translateX(0) scale(1.04);
+  outline: none;
+}
+body.desk-course.right-rail-collapsed .rail-assistive-orb.is-dragging {
+  transition: opacity .15s ease, box-shadow .15s ease;
+  cursor: grabbing;
+}
+body.desk-course .rail-orb-ring {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent);
+  background: color-mix(in srgb, var(--paper) 64%, transparent);
+  transition: border-color .2s ease, background .2s ease;
+}
+body.desk-course .rail-orb-core {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cs-accent) 14%, var(--paper));
+  color: var(--cs-accent);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+body.desk-course.right-rail-collapsed .rail-assistive-orb:hover .rail-orb-ring,
+body.desk-course.right-rail-collapsed .rail-assistive-orb:focus-visible .rail-orb-ring {
+  border-color: color-mix(in srgb, var(--cs-accent) 30%, transparent);
+}
+body.desk-course.right-rail-collapsed .rail-assistive-orb:hover .rail-orb-core,
+body.desk-course.right-rail-collapsed .rail-assistive-orb:focus-visible .rail-orb-core {
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+
+/* Soft floating tooltip to the left of the orb on hover */
+body.desk-course .rail-assistive-orb::before {
+  content: attr(data-tip);
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  padding: 5px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink);
+  font: 600 12px/1.3 var(--ui-font, "Microsoft YaHei", sans-serif);
+  white-space: nowrap;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 12%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(6px);
+  transition: opacity .18s ease, transform .2s cubic-bezier(.22, 1, .36, 1);
+}
+body.desk-course.right-rail-collapsed .rail-assistive-orb:hover::before,
+body.desk-course.right-rail-collapsed .rail-assistive-orb:focus-visible::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+body.desk-course.right-rail-collapsed .rail-assistive-orb.is-dragging::before {
+  opacity: 0;
+}
+
+/* Dark theme glass tuning for the edge orb */
+:root[data-theme=dark] body.desk-course .rail-assistive-orb {
+  background: color-mix(in srgb, var(--paper) 78%, #fff 10%);
+  border-color: color-mix(in srgb, #fff 18%, transparent);
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, .42),
+    inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+:root[data-theme=dark] body.desk-course .rail-orb-ring {
+  border-color: rgba(255, 255, 255, .16);
+  background: rgba(255, 255, 255, .06);
+}
+:root[data-theme=dark] body.desk-course .rail-orb-core {
+  background: color-mix(in srgb, var(--cs-accent) 28%, var(--paper));
+}
+
+@media (max-width: 980px) {
+  body.desk-course .rail-collapse-bar,
+  body.desk-course .rail-assistive-orb {
+    display: none !important;
+  }
+}

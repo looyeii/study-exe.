@@ -19,6 +19,7 @@
     try { initChecklistRail(); } catch (e) { console.warn('[course] checklist rail', e); }
     try { initGeneticsToc(); } catch (e) { console.warn('[course] toc', e); }
     try { initBankMapProgress(); } catch (e) { console.warn('[course] map progress', e); }
+    try { initCollapsibleRightRail(); } catch (e) { console.warn('[course] collapsible rail', e); }
   }
 
   /* ------------------------------------------------------------------------
@@ -271,6 +272,140 @@
         paint();
       });
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     Collapsible right-side rail (knowledge points & chapters) with
+     Apple AssistiveTouch-inspired edge-docked orb when collapsed.
+     ------------------------------------------------------------------------ */
+  function initCollapsibleRightRail() {
+    const rail =
+      document.querySelector('body.desk-shell.bank-app > .bank-navigation') ||
+      document.querySelector('body.desk-shell.checklist-app > aside.chapter-rail') ||
+      document.querySelector('body.desk-course:not(.android-app) .layout > .course-rail');
+    if (!rail || rail.querySelector('.rail-collapse-bar')) return;
+
+    const STORAGE_KEY = 'course-right-rail-v1';
+    const isChecklistOnly = rail.matches('aside.chapter-rail');
+    const expandLabel = isChecklistOnly ? '展开章节目录' : '展开章节与知识点';
+    const barTitle = isChecklistOnly ? '章节目录' : '章节与知识点';
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return {
+          collapsed: Boolean(raw.collapsed),
+          topRatio: typeof raw.topRatio === 'number' && raw.topRatio >= 0.08 && raw.topRatio <= 0.92 ? raw.topRatio : 0.48
+        };
+      } catch {
+        return { collapsed: false, topRatio: 0.48 };
+      }
+    }
+
+    function saveState(next) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+    }
+
+    const state = loadState();
+
+    // 1. Add sleek collapse header inside the right rail
+    const bar = document.createElement('div');
+    bar.className = 'rail-collapse-bar';
+    bar.innerHTML =
+      `<span class="rail-collapse-title">${barTitle}</span>` +
+      `<button type="button" class="rail-collapse-btn" aria-label="收起${barTitle}" title="收起至右侧边缘">` +
+      `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      `<path d="M7.5 5.5 12 10l-4.5 4.5"/><path d="M14.5 4.5v11"/>` +
+      `</svg><span>收起</span></button>`;
+    rail.prepend(bar);
+
+    // 2. Create Apple AssistiveTouch-inspired docked orb on the right edge
+    const orb = document.createElement('button');
+    orb.type = 'button';
+    orb.className = 'rail-assistive-orb';
+    orb.setAttribute('aria-label', expandLabel);
+    orb.setAttribute('aria-expanded', String(!state.collapsed));
+    orb.setAttribute('data-tip', expandLabel);
+    orb.innerHTML =
+      `<span class="rail-orb-ring" aria-hidden="true">` +
+      `<span class="rail-orb-core">` +
+      `<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">` +
+      `<path d="M4.5 4.75h7M4.5 8h7M4.5 11.25h4.5"/>` +
+      `</svg></span></span>`;
+    document.body.appendChild(orb);
+
+    function applyOrbPosition() {
+      const topbarH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--desk-topbar-h')) || 48;
+      const minTop = topbarH + 28;
+      const maxTop = Math.max(minTop, window.innerHeight - 28);
+      const y = Math.round(minTop + (maxTop - minTop) * state.topRatio);
+      orb.style.top = y + 'px';
+    }
+
+    function applyCollapsed(collapsed, persist = true) {
+      state.collapsed = collapsed;
+      document.body.classList.toggle('right-rail-collapsed', collapsed);
+      orb.setAttribute('aria-expanded', String(!collapsed));
+      orb.tabIndex = collapsed ? 0 : -1;
+      if (persist) saveState(state);
+    }
+
+    const collapseBtn = bar.querySelector('.rail-collapse-btn');
+    collapseBtn.addEventListener('click', () => applyCollapsed(true, true));
+
+    // Support vertical dragging along the right edge like iOS AssistiveTouch
+    let dragStartY = 0;
+    let dragStartTop = 0;
+    let dragging = false;
+    let moved = false;
+
+    orb.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true;
+      moved = false;
+      dragStartY = e.clientY;
+      dragStartTop = orb.getBoundingClientRect().top + orb.offsetHeight / 2;
+      orb.setPointerCapture(e.pointerId);
+      orb.classList.add('is-dragging');
+    });
+
+    orb.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dy = e.clientY - dragStartY;
+      if (!moved && Math.abs(dy) < 5) return;
+      moved = true;
+      const topbarH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--desk-topbar-h')) || 48;
+      const minTop = topbarH + 28;
+      const maxTop = Math.max(minTop, window.innerHeight - 28);
+      const clamped = Math.max(minTop, Math.min(maxTop, dragStartTop + dy));
+      orb.style.top = Math.round(clamped) + 'px';
+      state.topRatio = maxTop > minTop ? (clamped - minTop) / (maxTop - minTop) : 0.48;
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      orb.classList.remove('is-dragging');
+      try { orb.releasePointerCapture(e.pointerId); } catch {}
+      if (moved) {
+        saveState(state);
+      } else {
+        applyCollapsed(false, true);
+      }
+    };
+
+    orb.addEventListener('pointerup', endDrag);
+    orb.addEventListener('pointercancel', endDrag);
+    orb.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        applyCollapsed(false, true);
+      }
+    });
+
+    window.addEventListener('resize', applyOrbPosition, { passive: true });
+    applyOrbPosition();
+    applyCollapsed(state.collapsed, false);
   }
 
   if (document.readyState === 'loading') {
