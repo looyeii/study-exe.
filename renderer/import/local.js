@@ -40,7 +40,7 @@ async function downloadWebImages(imageUrls,media,onProgress){
  await Promise.all(workers);
  return {ok,failed};
 }
-let db,book,progress,idx=0,view=[],session=[],attempts={},pointer=0,choices=[],redo=false,recite=false,shuffled=false,token='',source='',method='file',preferWebCapture=false;
+let db,book,progress,idx=0,view=[],session=[],attempts={},clearedInSession=new Set(),pointer=0,choices=[],redo=false,recite=false,shuffled=false,token='',source='',method='file',preferWebCapture=false;
 const path=id=>'/local.html?id='+encodeURIComponent(id);
 const key=id=>'bank-run:'+id;
 const saved=id=>JSON.parse(localStorage.getItem(key(id))||'{}');
@@ -67,9 +67,9 @@ function dismissible(el){
  el.prepend(close);
  el.dismissTimer=setTimeout(close.onclick,10000);
 }
-function page(html){
+function page(html,opts){
  root.innerHTML=html+'<p role="status" id="notice" hidden></p>';
- scrollTo(0,0)
+ if(!opts||!opts.preserveScroll)scrollTo(0,0);
 }
 function data(action,...args){
  return new Promise((ok,fail)=>{
@@ -950,7 +950,7 @@ function map(){
 }
 function start(list,retry,random,reciteMode=false){
  if(!list.length)return map();
- session=list.slice();redo=retry;recite=!!reciteMode;shuffled=!!random;attempts={};pointer=0;
+ session=list.slice();redo=retry;recite=!!reciteMode;shuffled=!!random;attempts={};clearedInSession=new Set();pointer=0;
  if(random)for(let i=session.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[session[i],session[j]]=[session[j],session[i]]}
  else if(!redo&&!recite)pointer=Math.max(0,session.findIndex(q=>q.id===progress.last));
  if(location.hash!=='#play')history.pushState(null,'','#play');
@@ -998,16 +998,17 @@ function qaExplain(q,showSelf=false){
    '<b>解析</b>'+(q.note?richText(q.note):'<p>原题未提供解析。</p>')+
    '<div class="row qa-self" id="qaSelfMark"'+(showSelf?'':' hidden')+'><button type="button" id="yes" class="primary">自评答对</button><button type="button" id="no">自评答错</button></div>';
 }
-function play(){
+function play(opts){
  const q=session[pointer],id=q.id,p=progress[id]??={};
  if(!redo&&!recite&&!shuffled&&progress.last!==id){window.CoursePractice?.visit(key(book.id),id);progress.last=id;saveRun()}
  const a=recite?null:(redo?attempts[id]:(p.done||p.submitted?p:null));
  const fill=q.type===types[3],qa=isSubjective(q.type)&&!fill;
- const opts=q.type===types[2]?['正确','错误']:q.options;
+ const optsList=q.type===types[2]?['正确','错误']:q.options;
  const auto=!fill&&!qa&&!problem(q)&&!!keyOf(q),multi=q.type===types[1];
  choices=[];
  const nav='<div class="row local-turn">'+btn('prev','上一题')+btn('exit','目录')+btn('next','下一题')+'</div>';
  const jump='<select aria-label="跳转题目" id="jump">'+options(session.map((_,i)=>(i+1)+' / '+session.length))+'</select>';
+ const showKeep=Boolean(!recite&&a&&a.done&&a.correct&&(redo||clearedInSession.has(id)));
  let body='',explain='',selfMark=false;
  if(recite){
    if(fill){
@@ -1016,7 +1017,7 @@ function play(){
      explain='<section class="explain"><b>参考答案</b>'+(q.answer?richText(q.answer):'<p>原题未提供参考答案。</p>')+'<b>解析</b>'+(q.note?richText(q.note):'<p>原题未提供解析。</p>')+'</section>';
    }else{
      const ansKey=keyOf(q);
-     body=opts.map((v,i)=>'<button class="option '+(ansKey&&ansKey.includes(letters[i])?'good':'')+'" data-letter="'+letters[i]+'" disabled>'+letters[i]+'. '+render(v)+'</button>').join('')+
+     body=optsList.map((v,i)=>'<button class="option '+(ansKey&&ansKey.includes(letters[i])?'good':'')+'" data-letter="'+letters[i]+'" disabled>'+letters[i]+'. '+render(v)+'</button>').join('')+
        '<section class="explain"><b>参考答案</b><p>'+render(q.answer||'原题未提供答案')+'</p>'+(q.note?'<b>解析</b><p>'+render(q.note)+'</p>':'')+'</section>';
    }
  }else if(fill){
@@ -1029,13 +1030,13 @@ function play(){
    }).join('');
    body='<form id="fillForm" class="fill-form" aria-label="填写答案">'+(state.count?'<p class="fill-lead">共 '+state.count+' 个空格，请按顺序填写。</p>':'<p class="fill-lead warn">题干未识别到空格，请返回预览补充空格。</p>')+rows+
      (result?'':'<button class="primary" type="submit" id="checkFill">核对答案</button>')+'</form>'+
-     (result?'<strong class="'+(result.correct?'good':'bad')+'">'+(result.correct?'回答正确':'回答有误')+(result.selected?' · 你的答案 '+esc(result.selected):'')+'</strong>':'');
+     (result?'<strong class="verdict '+(result.correct?'good':'bad')+'">'+(result.correct?'回答正确':'回答有误')+(result.selected?' · 你的答案 '+esc(result.selected):'')+'</strong>':'');
    explain='<section class="explain"'+(!result?' hidden':'')+'><b>参考答案</b>'+fillReference(q)+(q.note?'<b>解析</b>'+richText(q.note):'')+'</section>';
  }else if(qa){
    const done=!!(a&&a.done),submitted=!!(a&&a.submitted&&!done);
    const response=done?(a.response??a.selected??''):submitted?(a.response||''):'';
    if(done){
-     body='<div class="qa-review"><p><small>你的作答</small></p>'+richText(response)+'<strong class="'+(a.correct?'good':'bad')+'">'+(a.correct?'自评：答对':'自评：答错')+'</strong></div>';
+     body='<div class="qa-review"><p><small>你的作答</small></p>'+richText(response)+'<strong class="verdict '+(a.correct?'good':'bad')+'">'+(a.correct?'自评：答对':'自评：答错')+'</strong></div>';
      explain='<section class="explain"><b>参考答案</b>'+(q.answer?richText(q.answer):'<p>原题未提供参考答案。</p>')+'<b>解析</b>'+(q.note?richText(q.note):'<p>原题未提供解析。</p>')+'</section>';
    }else if(submitted){
      body='<div class="qa-review"><p><small>你的作答</small></p>'+richText(response)+'</div>';
@@ -1046,23 +1047,84 @@ function play(){
      explain='<section class="explain" hidden>'+qaExplain(q,false)+'</section>';
    }
  }else{
-   body=opts.map((v,i)=>'<button class="option '+(a&&auto?(keyOf(q).includes(letters[i])?'good':a.selected?.includes(letters[i])?'bad':''):'')+'" data-letter="'+letters[i]+'" '+(a||!auto?'disabled':'')+'>'+letters[i]+'. '+render(v)+'</button>').join('')+
-     (a?'<strong class="'+(a.correct?'good':'bad')+'">'+(a.correct?'正确':'错误')+(a.selected?' · 你的答案 '+esc(a.selected):'')+'</strong>':auto?(multi?btn('grade','提交答案',true):''):btn('reveal','查看答案并自评',true))+
+   body=optsList.map((v,i)=>'<button class="option '+(a&&auto?(keyOf(q).includes(letters[i])?'good':a.selected?.includes(letters[i])?'bad':''):'')+'" data-letter="'+letters[i]+'" '+(a||!auto?'disabled':'')+'>'+letters[i]+'. '+render(v)+'</button>').join('')+
+     (a?'<strong class="verdict '+(a.correct?'good':'bad')+'">'+(a.correct?'正确':'错误')+(a.selected?' · 你的答案 '+esc(a.selected):'')+'</strong>':auto?(multi?btn('grade','提交答案',true):''):btn('reveal','查看答案并自评',true))+
      '<section class="explain" '+(a?'':'hidden')+'><b>参考答案</b><p>'+render(q.answer||'原题未提供答案')+'</p>'+(q.note?'<b>解析</b><p>'+render(q.note)+'</p>':'')+
      (!a&&!auto?'<div class="row">'+btn('no','答错了')+btn('yes','答对了',true)+'</div>':'')+'</section>';
  }
+ const keepBtn='<button type="button" id="keepWrong" class="keep-wrong-btn'+(p.wrong?' is-kept':'')+'" aria-pressed="'+(p.wrong?'true':'false')+'" title="'+(p.wrong?'已保留在错题集中，点击取消保留':'答对已默认移出错题集，点击可保留')+'"'+(showKeep?'':' hidden')+'>'+(p.wrong?'✓ 已保留错题':'保留错题')+'</button>';
  page('<div class="row">'+jump+'<small>'+esc(q.chapter||book.title)+'</small>'+btn('fav',p.fav?'★ 已收藏':'☆ 收藏')+'</div>'+
- '<article class="pane question"><small>'+(recite?'背题模式 · ':redo?'错题重做 · ':shuffled?'乱序刷题 · ':'')+q.type+'</small><h2>'+render(q.stem)+'</h2>'+body+explain+'</article>'+
- nav+'<div class="row">'+btn('flag',p.wrong?'移出错题集':'加入错题集')+(!recite&&a?btn('clear','重新作答'):'')+'</div>');
+ '<article class="pane question"><div class="question-head"><small>'+(recite?'背题模式 · ':redo?'错题重做 · ':shuffled?'乱序刷题 · ':'')+q.type+'</small>'+keepBtn+'</div><h2>'+render(q.stem)+'</h2>'+body+explain+'</article>'+
+ nav+'<div class="row local-footer-actions" id="footerActions">'+btn('flag',p.wrong?'移出错题集':'加入错题集')+(!recite&&a?btn('clear','重新作答'):'')+'</div>',opts);
+ function syncWrongControls(canKeep){
+   const keepEl=$('#keepWrong'),flagEl=$('#flag');
+   if(keepEl){
+     keepEl.hidden=!canKeep;
+     keepEl.classList.toggle('is-kept',!!p.wrong);
+     keepEl.setAttribute('aria-pressed',p.wrong?'true':'false');
+     keepEl.textContent=p.wrong?'✓ 已保留错题':'保留错题';
+     keepEl.title=p.wrong?'已保留在错题集中，点击取消保留':'答对已默认移出错题集，点击可保留';
+   }
+   if(flagEl){
+     flagEl.hidden=!!canKeep;
+     flagEl.textContent=p.wrong?'移出错题集':'加入错题集';
+   }
+ }
+ syncWrongControls(showKeep);
  $('#exit').onclick=()=>history.back();
  $('#fav').onclick=e=>{p.fav=!p.fav;saveRun(id,{fav:true});e.target.textContent=p.fav?'★ 已收藏':'☆ 收藏'};
- $('#flag').onclick=e=>{p.wrong=!p.wrong;saveRun(id,{wrong:true});e.target.textContent=p.wrong?'移出错题集':'加入错题集'};
- if($('#clear'))$('#clear').onclick=()=>{if(redo)delete attempts[id];else{progress[id]={fav:p.fav};saveRun(id,{clear:true})}play()};
+ $('#flag').onclick=()=>{p.wrong=!p.wrong;saveRun(id,{wrong:true});syncWrongControls(Boolean($('#keepWrong')&&!$('#keepWrong').hidden))};
+ $('#keepWrong').onclick=()=>{p.wrong=!p.wrong;saveRun(id,{wrong:true});syncWrongControls(true)};
+ function bindClear(){
+   if($('#clear'))$('#clear').onclick=()=>{if(redo)delete attempts[id];else{progress[id]={fav:p.fav};saveRun(id,{clear:true})}play({preserveScroll:true})};
+ }
+ bindClear();
  function saveResult(result){
+   const wasWrong=!!p.wrong;
    if(redo)attempts[id]=result;
    else Object.assign(p,result);
-   if(!result.correct)p.wrong=true;
-   saveRun(id,{answer:!redo,wrong:!result.correct});play();
+   let wrongChanged=false;
+   if(!result.correct){
+     if(!p.wrong)wrongChanged=true;
+     p.wrong=true;
+     clearedInSession.delete(id);
+   }else if(wasWrong||redo){
+     if(p.wrong)wrongChanged=true;
+     p.wrong=false;
+     clearedInSession.add(id);
+   }
+   saveRun(id,{answer:!redo,wrong:wrongChanged||!result.correct});
+   const canKeep=Boolean(!recite&&result.done&&result.correct&&(redo||clearedInSession.has(id)));
+   if(!fill&&!qa&&auto){
+     const ansKey=keyOf(q);
+     root.querySelectorAll('.option[data-letter]').forEach(btnEl=>{
+       const letter=btnEl.dataset.letter;
+       btnEl.disabled=true;
+       btnEl.classList.remove('selected','good','bad');
+       if(ansKey&&ansKey.includes(letter))btnEl.classList.add('good');
+       else if(result.selected?.includes(letter))btnEl.classList.add('bad');
+     });
+     const gradeBtn=$('#grade');if(gradeBtn)gradeBtn.remove();
+     const explainEl=$('.explain');
+     let verdictEl=root.querySelector('article.question > strong.verdict');
+     if(!verdictEl){
+       verdictEl=document.createElement('strong');
+       if(explainEl)explainEl.before(verdictEl);
+       else root.querySelector('article.question')?.append(verdictEl);
+     }
+     verdictEl.className='verdict '+(result.correct?'good':'bad');
+     verdictEl.textContent=(result.correct?'正确':'错误')+(result.selected?' · 你的答案 '+result.selected:'');
+     if(explainEl)explainEl.hidden=false;
+     syncWrongControls(canKeep);
+     if(!recite&&!$('#clear')){
+       const clearBtn=document.createElement('button');
+       clearBtn.type='button';clearBtn.id='clear';clearBtn.textContent='重新作答';
+       $('#footerActions')?.append(clearBtn);
+       bindClear();
+     }
+     return;
+   }
+   play({preserveScroll:true});
    const box=$('.explain');if(box&&!box.hidden)box.scrollIntoView({block:'nearest'});
  }
  function grade(correct,selected=''){
@@ -1163,6 +1225,11 @@ window.addEventListener('course-practice-updated',e=>{
  const id=current.id,entry=progress[id]||{};
  if($('#fav'))$('#fav').textContent=entry.fav?'★ 已收藏':'☆ 收藏';
  if($('#flag'))$('#flag').textContent=entry.wrong?'移出错题集':'加入错题集';
+ if($('#keepWrong')&&!$('#keepWrong').hidden){
+   $('#keepWrong').classList.toggle('is-kept',!!entry.wrong);
+   $('#keepWrong').setAttribute('aria-pressed',entry.wrong?'true':'false');
+   $('#keepWrong').textContent=entry.wrong?'✓ 已保留错题':'保留错题';
+ }
  const before=previous[id]||{};
  if(!redo&&!recite&&!$('#response')&&!$('#fillForm')&&!choices.length&&
     (entry.done!==before.done||entry.submitted!==before.submitted||entry.selected!==before.selected))play();

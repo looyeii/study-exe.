@@ -219,6 +219,7 @@ const url=new URLSearchParams(location.search);
 const initial=url.get('topic');
 const android=document.body.dataset.screen==='bank';
 const mistakesOnly=url.get('mode')==='mistakes';
+const reviewedInSession=new Set(), clearedInSession=new Set();
 const reciteMode=url.get('recite')==='1';
 const shuffleMode=url.get('shuffle')==='1';
 const shuffleRank=new Map();
@@ -264,7 +265,7 @@ function visible(){
   const examRel=q.examTopics||[];
   const topicMatch=related.some(t=>matchesChapter(t,chapter)&&(!selected||selected.has(t)))||
    Boolean(selected&&examRel.some(t=>selected.has(t)));
-  return (!mistakesOnly||isMistake(q))&&topicMatch&&
+  return (!mistakesOnly||isMistake(q)||reviewedInSession.has(q.id))&&topicMatch&&
    questionScope.matches(q)&&
    (!state.value||(state.value==='open'?!done[q.id]:done[q.id]))&&
    (!term||[q.stem,...(!mistakesOnly?[q.answer,q.key?.join('、')]:[]),q.test,q.ref,...related.map(t=>byTopic[t]?.title||''),...examRel.map(t=>byTopic[t]?.title||''),...(q.jumpLinks||[]).map(j=>j.block||''),...(q.options||[]),...(q.components||[])].join(' ').toLowerCase().includes(term));
@@ -328,8 +329,7 @@ function updateChoices(article,q){
   const explanation=article.querySelector('.answer');
   if(explanation){explanation.hidden=false;explanation.open=true;}
   if(android)updateMobileAnswer(article,q,null,true,true);
-  const remove=article.querySelector('[data-remove-mistake]');
-  if(remove)remove.hidden=true;
+  syncKeepMistake(article,q,false);
   return;
  }
  const attempt=attemptFor(q);
@@ -352,15 +352,24 @@ function updateChoices(article,q){
  const explanation=article.querySelector('.answer');
  if(android||mistakesOnly)explanation.hidden=!attempt;
  if(android)updateMobileAnswer(article,q,attempt,correct);
- const remove=article.querySelector('[data-remove-mistake]');
- if(remove)remove.hidden=!correct;
+ syncKeepMistake(article,q,Boolean(attempt&&correct));
+}
+function syncKeepMistake(article,q,answeredCorrect){
+ const btn=article.querySelector('[data-keep-mistake]');
+ if(!btn)return;
+ const visible=!reciteMode&&answeredCorrect&&(clearedInSession.has(q.id)||(mistakesOnly&&reviewedInSession.has(q.id)));
+ const kept=isMistake(q);
+ btn.hidden=!visible;
+ btn.classList.toggle('is-kept',kept);
+ btn.setAttribute('aria-pressed',kept?'true':'false');
+ btn.textContent=kept?'✓ 已保留错题':'保留错题';
+ btn.title=kept?'已保留在错题集中，点击取消保留':'答对已默认移出错题集，点击可保留';
 }
 function updateSelfMark(article,q){
  if(reciteMode){
   for(const answer of article.querySelectorAll('details.answer')){answer.hidden=false;answer.open=true}
   for(const box of article.querySelectorAll('.self-mark'))box.hidden=true;
-  const remove=article.querySelector('[data-remove-mistake]');
-  if(remove)remove.hidden=true;
+  syncKeepMistake(article,q,false);
   return;
  }
  const outcome=mistakesOnly?reviews.get(q.id):done[q.id]?.outcome;
@@ -368,8 +377,7 @@ function updateSelfMark(article,q){
  for(const answer of article.querySelectorAll('details.answer'))answer.open=completed;
  for(const button of article.querySelectorAll('[data-self-mark]'))button.disabled=Boolean(outcome);
  article.querySelector('.self-result').textContent=outcome==='correct'?'已自评为答对。':outcome==='wrong'?'已自评为答错。':'';
- const remove=article.querySelector('[data-remove-mistake]');
- if(remove)remove.hidden=outcome!=='correct';
+ syncKeepMistake(article,q,outcome==='correct');
 }
 function reference(q){
  const link=q.refUrl?'：<a href="'+text(q.refUrl)+'">Larousse 人物条目 ↗</a>':'';
@@ -404,10 +412,10 @@ function card(q,index=page,count=0){
  
  const completion=mistakesOnly?'<span class="completed-label">已完成</span>':'<label><input type="checkbox" data-done="'+q.id+'" '+(done[q.id]?'checked':'')+'>已完成</label>';
  const links=labels?'<div class="qsource topic-links">'+labels+'</div>':'';
- const remove=mistakesOnly?'<button type="button" class="remove-mistake" data-remove-mistake hidden>移出错题集</button>':'';
+ const keepBtn='<button type="button" class="keep-wrong-btn" data-keep-mistake hidden>保留错题</button>';
  const zoomLink=android&&q.rows?'<button type="button" class="paper-quiz zoom-question" data-zoom="'+q.width+'">放大原题</button>':'';
  const sourceBadge=isExam?'期末真题卷':q.source;
- return '<article class="q '+(done[q.id]?'done':'')+'" id="'+q.id+'"><header class="head"><h2><span class="badge">'+text(q.type)+'</span> <span class="badge">'+text(sourceBadge)+'</span></h2>'+completion+'</header>'+prompt(q)+feedback+remove+'<div class="question-tools"><details><summary>题源与知识点</summary><div class="qsource"><span>'+text(src)+'</span>'+sourceLink+(tag?'<span class="note">'+text(tag)+'</span>':'')+'</div>'+links+'</details>'+zoomLink+'</div></article>';
+ return '<article class="q '+(done[q.id]?'done':'')+'" id="'+q.id+'"><header class="head"><h2><span class="badge">'+text(q.type)+'</span> <span class="badge">'+text(sourceBadge)+'</span></h2><div class="q-head-actions">'+keepBtn+completion+'</div></header>'+prompt(q)+feedback+'<div class="question-tools"><details><summary>题源与知识点</summary><div class="qsource"><span>'+text(src)+'</span>'+sourceLink+(tag?'<span class="note">'+text(tag)+'</span>':'')+'</div>'+links+'</details>'+zoomLink+'</div></article>';
 }
 function updateStatus(filtered=visible()){
  const mistakes=qs.filter(isMistake).length;
@@ -475,9 +483,22 @@ root.addEventListener('change',e=>{
 });
 function grade(article,q,selection){
  drafts.delete(q.id);
- if(mistakesOnly)reviews.set(q.id,selection);
- else{
-  saveProgress(q,{selection,mistake:!isCorrect(q,selection)});
+ const correct=isCorrect(q,selection);
+ const wasMistake=isMistake(q);
+ if(mistakesOnly){
+  reviews.set(q.id,selection);
+  reviewedInSession.add(q.id);
+  if(correct){
+   saveProgress(q,{selection:mainAttempt(q)||selection,outcome:done[q.id]?.outcome,mistake:false});
+   clearedInSession.add(q.id);
+  }else{
+   if(!wasMistake)saveProgress(q,{selection:mainAttempt(q)||selection,outcome:done[q.id]?.outcome,mistake:true});
+   clearedInSession.delete(q.id);
+  }
+ }else{
+  saveProgress(q,{selection,mistake:!correct});
+  if(correct&&wasMistake)clearedInSession.add(q.id);
+  else if(!correct)clearedInSession.delete(q.id);
   article.querySelector('[data-done]').checked=true;
   article.classList.add('done');
  }
@@ -489,9 +510,21 @@ root.addEventListener('click',e=>{
  const self=e.target.closest('[data-self-mark]');
  if(self){
   const article=self.closest('.q'), q=byId[article.id], outcome=self.dataset.selfMark;
-  if(mistakesOnly)reviews.set(q.id,outcome);
-  else{
+  const wasMistake=isMistake(q);
+  if(mistakesOnly){
+   reviews.set(q.id,outcome);
+   reviewedInSession.add(q.id);
+   if(outcome==='correct'){
+    saveProgress(q,{selection:mainAttempt(q),outcome:done[q.id]?.outcome,mistake:false});
+    clearedInSession.add(q.id);
+   }else{
+    if(!wasMistake)saveProgress(q,{selection:mainAttempt(q),outcome:done[q.id]?.outcome,mistake:true});
+    clearedInSession.delete(q.id);
+   }
+  }else{
    saveProgress(q,{outcome,mistake:outcome==='wrong'});
+   if(outcome==='correct'&&wasMistake)clearedInSession.add(q.id);
+   else if(outcome==='wrong')clearedInSession.delete(q.id);
    article.querySelector('[data-done]').checked=true;
    article.classList.add('done');
   }
@@ -499,16 +532,15 @@ root.addEventListener('click',e=>{
   updateStatus();
   return;
  }
- const remove=e.target.closest('[data-remove-mistake]');
- if(remove){
-  const q=byId[remove.closest('.q').id];
-  const review=reviews.get(q.id);
-  if(mistakesOnly&&isMistake(q)&&(q.key?isCorrect(q,review):review==='correct')){
-   saveProgress(q,{selection:mainAttempt(q),outcome:done[q.id]?.outcome,mistake:false});
-   reviews.delete(q.id);
-   draw();
-   if(android)scrollTo({top:0,behavior:'instant'});
-  }
+ const keep=e.target.closest('[data-keep-mistake]');
+ if(keep){
+  const article=keep.closest('.q'), q=byId[article.id];
+  const nextMistake=!isMistake(q);
+  saveProgress(q,{selection:mainAttempt(q),outcome:done[q.id]?.outcome,mistake:nextMistake});
+  if(mistakesOnly)reviewedInSession.add(q.id);
+  clearedInSession.add(q.id);
+  syncKeepMistake(article,q,true);
+  updateStatus();
   return;
  }
  const choice=e.target.closest('[data-choice], [data-submit]');
@@ -572,7 +604,7 @@ addEventListener('storage',e=>{
 addEventListener('pageshow',e=>{
  if(!e.persisted)return;
  done=readStore(progressKey);
- if(mistakesOnly){drafts.clear();reviews.clear()}
+ if(mistakesOnly&&!history.state?.returnQuestion){drafts.clear();reviews.clear();reviewedInSession.clear();clearedInSession.clear()}
  draw();
 });
 setupMobileBank();

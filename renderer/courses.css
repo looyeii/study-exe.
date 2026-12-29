@@ -225,3 +225,34 @@ html, body, body * {
   padding: 0 4px;
   font-size: inherit;
 }
+
+/* Top-right keep-wrong pill on question cards */
+.q > header .q-head-actions,
+.q > header.head .q-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.keep-wrong-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--strong-line, var(--line));
+  background: var(--field, var(--paper));
+  color: var(--muted);
+  font: 600 .8rem/1.2 var(--mobile-font, sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.keep-wrong-btn.is-kept {
+  border-color: color-mix(in srgb, var(--warm, #b45309) 42%, var(--line));
+  background: color-mix(in srgb, var(--warm, #b45309) 13%, var(--paper));
+  color: var(--warm, #b45309);
+}

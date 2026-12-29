@@ -77,6 +77,13 @@
 #local :is(#notice,.warn) button{position:absolute;right:0;top:0;width:44px;padding:0;color:inherit;background:transparent;border:0;font-size:1.3rem}
 #local #jump{flex:1.6}
 #local .question{min-height:180px}
+#local .question-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px;margin-bottom:4px}
+#local .question-head>small{margin:0;min-width:0}
+#local button.keep-wrong-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;width:auto;min-height:30px;padding:4px 11px;margin:0;border-radius:999px;font-size:.8rem;font-weight:600;line-height:1.2;color:var(--muted);background:var(--field);border:1px solid var(--strong-line);cursor:pointer;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+#local button.keep-wrong-btn:hover{color:var(--brand);border-color:var(--brand);background:var(--soft)}
+#local button.keep-wrong-btn.is-kept{color:var(--warm,#b45309);background:color-mix(in srgb,var(--warm,#b45309) 13%,var(--paper));border-color:color-mix(in srgb,var(--warm,#b45309) 42%,var(--line))}
+#local button.keep-wrong-btn.is-kept:hover{background:color-mix(in srgb,var(--warm,#b45309) 20%,var(--paper))}
+#local .local-footer-actions:empty{display:none}
 #local #look div{white-space:pre-wrap}
 #local .tabs{border-radius:12px;background:var(--soft);padding:4px}
 #local .tabs button:not(.primary){background:transparent;border:0}

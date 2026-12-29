@@ -1462,6 +1462,24 @@ body.d-import .desk-main { padding-top: 28px; }
 #local a { color: var(--brand); }
 #local .back { text-decoration: none; }
 #local .question { min-height: 180px; }
+#local .question-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 28px; margin-bottom: 4px; }
+#local .question-head > small { margin: 0; }
+#local button.keep-wrong-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  flex: none; width: auto; min-height: 28px; padding: 3px 11px; margin: 0;
+  border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2;
+  color: var(--muted); background: var(--field); border: 1px solid var(--strong-line);
+  white-space: nowrap; cursor: pointer;
+}
+#local button.keep-wrong-btn:hover { color: var(--brand); border-color: var(--brand); background: var(--soft); }
+#local button.keep-wrong-btn.is-kept {
+  color: var(--warm, #b45309);
+  background: color-mix(in srgb, var(--warm, #b45309) 13%, var(--paper));
+  border-color: color-mix(in srgb, var(--warm, #b45309) 42%, var(--line));
+}
+#local button.keep-wrong-btn.is-kept:hover {
+  background: color-mix(in srgb, var(--warm, #b45309) 20%, var(--paper));
+}
 #local button.option, #local button.map-node {
   display: block; text-align: left; white-space: pre-wrap; font-weight: 500;
   width: 100%; margin: 7px 0 0; padding: 10px 12px; font-size: 12.5px;
