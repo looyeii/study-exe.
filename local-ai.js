@@ -220,8 +220,8 @@ class LocalAI {
     try {
       const connection=await this.prepare(index,!!image,signal);
       const chat=!!image||connection.external;
-      const user=image?[{type:'text',text:'逐字抄写图片中试题题干、选项、原有答案。保留题号和换行。不回答问题、不补写、不解释。'},{type:'image_url',image_url:{url:image}}]:String(prompt).replace(/<\|im_(?:start|end)\|>/g,'').replace(/<\/?think>/g,'');
-      const body=chat?{model:connection.model||'local',messages:[{role:'user',content:user}],temperature:0,max_tokens:image?1536:256,stream:false,chat_template_kwargs:{enable_thinking:false}}:{prompt,temperature:0,n_predict:256,stop:['<|im_end|>','<|endoftext|>'],cache_prompt:true};
+      const user=image?[{type:'text',text:'逐字抄写图片中的所有试题题干、选项、原有答案和解析。保留题号，题干与每个选项各占一行（选项格式为 A. 原文）。若某选项有红字、高亮底色、打勾或画圈标记，保持选项原文不变，并在该题末尾单独写一行“答案：X”；无标记则不要写答案。不要解答问题、不要补写或解释、不要输出代码块。'},{type:'image_url',image_url:{url:image}}]:String(prompt).replace(/<\|im_(?:start|end)\|>/g,'').replace(/<\/?think>/g,'');
+      const body=chat?{model:connection.model||'local',messages:[{role:'user',content:user}],temperature:0,repeat_penalty:1.07,repeat_last_n:128,max_tokens:image?1536:512,stream:false,chat_template_kwargs:{enable_thinking:false}}:{prompt,temperature:0,repeat_penalty:1.05,repeat_last_n:128,n_predict:512,stop:['<|im_end|>','<|endoftext|>'],cache_prompt:true};
       const url=connection.url+(connection.external?(connection.url.endsWith('/v1')?'':'/v1')+'/chat/completions':chat?'/v1/chat/completions':'/completion');
       const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...connection.headers},body:JSON.stringify(body),signal:AbortSignal.any([signal,AbortSignal.timeout(image?600000:240000)])});
       if(!response.ok)throw Error(`本地模型 HTTP ${response.status}`);
@@ -260,7 +260,7 @@ function attachLocalAI(electron) {
   });
   ipcMain.on('local-ai:run',(event,index,id,prompt,image)=>{
     if(!allowed(event)||!Number.isInteger(index)||index<0||index>3||typeof id!=='string'||id.length>100)return;
-    if(typeof prompt!=='string'||prompt.length>24000||image&&(!/^data:image\/jpeg;base64,/.test(image)||image.length>12000000))return;
+    if(typeof prompt!=='string'||prompt.length>24000||image&&(!/^data:image\/(?:png|jpeg|webp);base64,/.test(image)||image.length>24000000))return;
     service.run(index,prompt,image,(text,error)=>{ if(!event.sender.isDestroyed())event.sender.send('local-ai:reply',id,text,error); });
   });
   app.on('before-quit',()=>service.stop());

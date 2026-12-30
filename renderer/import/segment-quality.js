@@ -104,7 +104,7 @@ const segmentQuality=(()=>{
      if(!tail&&opts.some(([,value])=>!value))issues.push(name+'存在空选项');
      if(new Set(opts.map(([,value])=>compact(value)).filter(Boolean)).size!==opts.filter(([,value])=>value).length)issues.push(name+'选项内容重复');
      if(q.no){
-       const identity=String(q.chapter||'')+'\u0000'+String(q.no);
+       const identity=String(q.chapter||'')+'\u0000'+kind+'\u0000'+String(q.no);
        if(seen.has(identity))issues.push(name+'题号重复');seen.add(identity);
      }
      for(const issue of await fieldErrors(stem,'题干',null))issues.push(name+issue);
@@ -119,8 +119,7 @@ const segmentQuality=(()=>{
            const code=keyOf({type:kind===types[1]||/^X/i.test(kind)?types[1]:types[0],options:ordered,answer:matchAnswer(explicit,ordered)||explicit});
            if(!code||((kind===types[0]||/^[AB]/i.test(kind))&&code.length!==1))issues.push(name+'答案与选项不匹配');
          }else if(kind===types[2]&&!keyOf({type:kind,answer:explicit,options:[]}))issues.push(name+'判断题答案格式异常');
-       }else if(!['absent','separate'].includes(q.answerStatus)&&
-           !sourceEvidence.some(r=>r.no===String(q.no)&&!r.answer))issues.push(name+'答案栏为空且未确认原文是否提供答案');
+       }else if(sourceEvidence.some(r=>r.no===String(q.no)&&r.answer))issues.push(name+'原文存在答案但未提取');
        if(q.answerStatus==='uncertain')issues.push(name+'答案未看清');
      }
      // Independently run the local OCR's structural parser over the serialized fields.

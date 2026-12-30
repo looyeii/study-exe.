@@ -224,8 +224,8 @@ async function review(plan,items,file,text,action){
    provider.parentNode.hidden=dedicated;
    provider.options[2].hidden=mode==='cloud';
    $('#remoteModel').parentNode.hidden=dedicated;
-   $('#directHint').hidden=!cloud||!img;
-   $('#directHint').textContent=dedicated?'DeepSeek 原生高清多模态识别。':'图片和 PDF 直接发送给所选云端视觉模型。';
+   $('#directHint').hidden=!cloud||(!img&&!(dedicated&&$('#url')&&window.BankFiles?.capturePageImages));
+   $('#directHint').textContent=dedicated?($('#url')&&window.BankFiles?.capturePageImages?'DeepSeek 独立多模态直识：后台静默渲染网页并分段识图，无需跳转，不经本地 OCR。':'DeepSeek 原生高清多模态识别。'):'图片和 PDF 直接发送给所选云端视觉模型。';
    const deep=provider.selectedIndex===2;
    $('#retryConfig').hidden=!cloud||deep;
    $('#deepseekThink').hidden=!deep;
@@ -333,7 +333,7 @@ async function review(plan,items,file,text,action){
    state.pending=null;state.pendingImage='';
    throw Error('本段仍有结构异常：'+(error?.message||'未能完整识别'));
  }
- async function checkedWordSegment(state,source,active,last,think=thinking()){
+ async function checkedWordSegment(state,source,active,last,think=thinking(),tolerant=false){
    const localTask=wordSegments.reference(source).catch(()=>[]);
    const initial=request(2,'deepseek-flash',false,'context',think);
    const correction=request(2,'deepseek-flash',false,'word-repair',think);
@@ -351,7 +351,7 @@ async function review(plan,items,file,text,action){
    reference=await localTask;
    if(!active())throw Error('已停止识别');
    for(let retry=0;retry<=2;retry++){
-     check=wordSegments.check(obj,reference,{pending:state.pending,last});
+     check=wordSegments.check(obj,reference,{pending:state.pending,last,web:tolerant});
      if(!check.global.length&&!check.invalid.size)break;
      if(retry===2)break;
      if(!active())throw Error('已停止识别');
@@ -371,11 +371,36 @@ async function review(plan,items,file,text,action){
      }
    }
    if(!active())throw Error('已停止识别');
-   check=wordSegments.check(obj,reference,{pending:state.pending,last});
+   check=wordSegments.check(obj,reference,{pending:state.pending,last,web:tolerant});
    const warnings=check.global.slice();
    for(const [i,reasons] of check.invalid)warnings.push('第'+(obj.questions[i]?.no||i+1)+'题：'+reasons.join('、'));
    if(problem&&(warnings.length||!obj))warnings.push(problem);
-   const accepted=(Array.isArray(obj?.questions)?obj.questions:[]).filter((q,i)=>!check.invalid.has(i)&&q&&typeof q==='object');
+   const rawList=Array.isArray(obj?.questions)?obj.questions:[];
+   const accepted=[];
+   for(let i=0;i<rawList.length;i++){
+     const q=rawList[i];
+     if(!q||typeof q!=='object')continue;
+     const issues=check.invalid.get(i);
+     if(issues&&!tolerant)continue;
+     const row={...q};
+     if(issues){
+       const hasContent=String(row.stem||row.sharedStem||'').trim()||String(row.answer||'').trim()||
+         (Array.isArray(row.options)?row.options.length:row.options&&typeof row.options==='object'?Object.keys(row.options).length:0);
+       if(!hasContent)continue;
+       if(row.options&&typeof row.options==='object'){
+         const entries=Array.isArray(row.options)?row.options.map((v,k)=>typeof v==='string'?[letters[k],v]:[String(v?.label||''),String(v?.text??'')]):Object.entries(row.options);
+         const fixed={};
+         for(const [rawLabel,val] of entries){
+           const k=normalize(String(rawLabel)).toUpperCase().replace(/[.、．)）]$/,'');
+           const slot=/^[A-N]$/.test(k)?k:[...letters].find(c=>!(c in fixed));
+           if(slot)fixed[slot]=fixed[slot]?fixed[slot]+' / '+String(val??''):String(val??'');
+         }
+         row.options=fixed;
+       }
+       row.importCheck=[row.importCheck,...issues].filter(Boolean).join(' · ');
+     }
+     accepted.push(row);
+   }
    const keys=(Array.isArray(obj?.answers)?obj.answers:[]).filter(k=>k&&String(k.no??'').trim()&&typeof k.answer==='string'&&k.answer.trim());
    // A failed pending record must not contaminate later independent batches.
    state.pending=null;state.pendingImage='';
@@ -383,12 +408,12 @@ async function review(plan,items,file,text,action){
    for(const q of accepted){delete q.continued;delete q.resumed;delete q.incomplete;delete q.repairId;delete q.answerStatus;}
    if(accepted.length)state.accepted=accepted.at(-1);
    state.previous=source.slice(-1800);
-   if(!accepted.length&&!keys.length&&warnings.length&&!state.pending){
+   if(!accepted.length&&!keys.length&&warnings.length&&!state.pending&&!(tolerant&&obj?.segmentStatus==='no_questions')){
      const error=Error('本段仍有结构异常：'+warnings.join('；'));
      if(fatal)error.message+='；后续已停止';
      throw error;
    }
-   return {raw:JSON.stringify({questions:accepted,answers:keys}),warnings,fatal};
+   return {raw:JSON.stringify({questions:accepted,answers:keys}),warnings:tolerant&&accepted.length?[]:warnings,fatal};
  }
  function unpackChunk(raw){
    const obj=JSON.parse(raw.trim().replace(/^\x60{3}(?:json)?\s*/i,'').replace(/\s*\x60{3}$/,''));
@@ -442,12 +467,40 @@ async function review(plan,items,file,text,action){
    const rows=readQuestions([raw]);
    return !rows.length||rows.some(q=>(medical.broken(q)&&!q.check?.includes('缺少前段'))||q.check?.includes('题号不连续'));
  }
+ async function readImageData(state,dataUrl,active,last,media){
+   const initial=request(2,'deepseek-flash',false,'vision-context',thinking());
+   const repair=request(2,'deepseek-flash',false,'vision-repair',thinking());
+   return deepseekVision.recognize(state,dataUrl,active,!!last,media,initial,repair,cloudError);
+ }
+ async function readImageBatch(tiles,active,media,onProgress=()=>{},concurrency=3){
+   const results=new Array(tiles.length),warnings=[];
+   let cursor=0,done=0,fatal='';
+   const workers=Math.max(1,Math.min(concurrency,tiles.length));
+   await Promise.all(Array.from({length:workers},async()=>{
+     while(active()&&!fatal&&cursor<tiles.length){
+       const index=cursor++;
+       const localState=newDeepState();
+       try{
+         const res=await readImageData(localState,tiles[index],()=>active()&&!fatal,true,media);
+         results[index]=res;
+         if(localState.fatal){fatal=localState.fatal;cancelPending?.();}
+       }catch(error){
+         if(!active())break;
+         if(cloudError(error)){fatal=error.message;cancelPending?.();break;}
+         warnings.push('第 '+(index+1)+' 块网页图识别失败：'+error.message);
+       }finally{
+         done++;onProgress(done,tiles.length);
+       }
+     }
+   }));
+   const chunks=[];
+   for(const group of results)if(Array.isArray(group))chunks.push(...group);
+   if(fatal&&!chunks.length)throw Error(fatal);
+   if(fatal)warnings.push('后续网页图块未处理：'+fatal);
+   return {chunks,warnings};
+ }
  async function readTile(run,canvas,active,media,state=null,meta={last:false}){
-   if(state){
-     const initial=request(2,'deepseek-flash',false,'vision-context',thinking());
-     const repair=request(2,'deepseek-flash',false,'vision-repair',thinking());
-     return deepseekVision.recognize(state,encode(canvas,.98),active,!!meta.last,media,initial,repair,cloudError);
-   }
+   if(state)return readImageData(state,encode(canvas,.98),active,!!meta.last,media);
    let first='',fault=null;
    const full=encode(canvas,.98);
    try{
@@ -554,9 +607,10 @@ async function review(plan,items,file,text,action){
    }
    return n;
  }
- async function split(text,action,plan,word=false){
+ async function split(text,action,plan,word=false,web=false){
    if(!text.trim())throw Error('未提取到文字');
    const deep=isDeepSeek();
+   const useSegmented=deep&&(word||web);
    const read=begin(false,plan),state=deep?newDeepState():null;
    const out=[],failures=[],total=text.length;let stopped=false;
    importProgress.report('recognition',0,total);
@@ -579,10 +633,10 @@ async function review(plan,items,file,text,action){
        out.push(...results.filter(Boolean));if(fatal&&!out.length)throw Error(fatal);if(out.length===segments.length&&!failures.length&&!stopped)await Promise.all(keys.filter(Boolean).map(key=>recognitionCache.remove(key)));text='';
      }
      while(text&&active()){
-       const n=deep&&word?wordSegments.length(text):segmentLength(text,deep?14000:3200);
+       const n=useSegmented?wordSegments.length(text):segmentLength(text,deep?14000:3200);
        try{
-         if(deep&&word){
-           const result=await checkedWordSegment(state,text.slice(0,n),active,n===text.length);
+         if(useSegmented){
+           const result=await checkedWordSegment(state,text.slice(0,n),active,n===text.length,thinking(),web);
            readQuestions([result.raw]);out.push(result.raw);
            if(result.warnings.length)failures.push(...result.warnings.map(message=>'当前段：'+message));
            if(result.fatal){failures.push('云端请求失败，后续未识别');break;}
@@ -598,10 +652,16 @@ async function review(plan,items,file,text,action){
        text=text.slice(n);importProgress.report('recognition',total-text.length,total);
      }
      if(stopped)failures.push('识别已停止，后续未处理');
-     if(state?.pending)failures.push('最后一题未完整识别');
+     if(state?.pending){
+       const leftover={...state.pending,importCheck:[state.pending.importCheck,'跨段题目未完整识别'].filter(Boolean).join(' · ')};
+       delete leftover.continued;delete leftover.resumed;delete leftover.incomplete;delete leftover.repairId;delete leftover.answerStatus;
+       const rawLeft=JSON.stringify({questions:[leftover],answers:[]});
+       try{readQuestions([rawLeft]);out.push(rawLeft);}catch{failures.push('最后一题未完整识别');}
+       state.pending=null;
+     }
      if(!out.length)throw Error(failures.join('；')||'未识别到题目');
      out.failures=failures;return out;
    }finally{cancel.remove()}
  }
- return {mount,status,sync,explainPlan,preflight,begin,split,reviewPlan,review,repair,readTile,mergeVision,cloudError,isDeepSeek,newDeepState,cancelPending,flushImagePending:(state,media)=>deepseekVision.flush(state,media)};
+ return {mount,status,sync,explainPlan,preflight,begin,split,reviewPlan,review,repair,readTile,readImageData,readImageBatch,mergeVision,cloudError,isDeepSeek,newDeepState,cancelPending,flushImagePending:(state,media)=>deepseekVision.flush(state,media)};
 })();

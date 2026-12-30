@@ -810,7 +810,7 @@ class CloudService {
     this.onReply = onReply;
     this.log = log;
     this.generalQueue = new SerialQueue(parallelism);
-    this.deepseekQueue = new SerialQueue();
+    this.deepseekQueue = new SerialQueue(parallelism);
     this.transport=transport;
     this.jobs=new Map();
     this.usage={requests:0,input:0,output:0,usd:0,pricedRequests:0};

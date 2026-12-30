@@ -48,12 +48,13 @@ const wordSegments=(()=>{
    });
    return same.length===1?same[0]:null;
  }
- function check(obj,reference,{pending=null,last=false}={}){
+ function check(obj,reference,{pending=null,last=false,web=false}={}){
    const invalid=new Map(),global=[];
    if(!obj||!Array.isArray(obj.questions)||!Array.isArray(obj.answers??[]))return {invalid,global:['缺少题目或答案表结构']};
    const qs=obj.questions,keys=obj.answers||[];
-   if(!qs.length&&!keys.length&&obj.segmentStatus!=='no_questions')global.push('没有返回题目结构');
-   if(!qs.length&&reference.some(q=>q.stem&&Object.values(q.options).filter(Boolean).length>=2))global.push('本段存在完整题目但未返回');
+   const strongRef=reference.some(q=>q.stem&&Object.values(q.options).filter(Boolean).length>=(web?3:2));
+   if(!qs.length&&!keys.length&&obj.segmentStatus!=='no_questions'&&(!web||strongRef))global.push('没有返回题目结构');
+   if(!qs.length&&strongRef)global.push('本段存在完整题目但未返回');
    if(pending&&!qs.length)global.push('未返回上一段的续题');
    for(let i=0;i<qs.length;i++){
      const q=qs[i],issues=[];
@@ -75,7 +76,7 @@ const wordSegments=(()=>{
          const labels=options.map(([key])=>key);
          if(choice&&options.length<2)issues.push('选择题缺少选项');
          if(labels.some(key=>key.length!==1||!letters.includes(key))||new Set(labels).size!==labels.length||
-           labels.slice().sort().join('')!==letters.slice(0,labels.length))issues.push('选项序号不完整');
+           (!web&&labels.slice().sort().join('')!==letters.slice(0,labels.length)))issues.push('选项序号不完整');
          if(options.some(([,value])=>!value.trim()))issues.push('存在空选项');
          // Use only a confidently matched local question to determine how many
          // boxes the source actually contains. Duplicate text is allowed.
@@ -86,7 +87,7 @@ const wordSegments=(()=>{
        }
        const answer=cleanText(q.answer);
        const hasTable=keys.some(k=>String(k?.no??'')===String(q.no??'')&&cleanText(k?.answer));
-       if(!answer&&!hasTable&&((local?.answer)||!['absent','separate'].includes(q.answerStatus)&&!(local&&!local.answer)))issues.push('答案栏为空');
+       if(!answer&&!hasTable&&((local?.answer)||(!web&&!['absent','separate'].includes(q.answerStatus)&&!(local&&!local.answer))))issues.push('答案栏为空');
        if(options&&answer&&choice){
          const ordered=options.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x[1]);
          const key=keyOf({type:type===types[1]||/^X/i.test(type)?types[1]:types[0],answer:matchAnswer(answer,ordered)||answer,options:ordered});
