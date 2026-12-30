@@ -481,10 +481,12 @@ function importForm(){
  aiMessage='';modelPanel.mount();recognitionAbout.mount(root);
  const fojiaoUrl=method==='url'&&window.FojiaoCache?mountFojiaoUrl():null;
  if(method==='url'&&$('#url')){
-   const urlInput=$('#url'),wxBox=$('#wxUrlBox');
+   const urlInput=$('#url'),wxBox=$('#wxUrlBox'),wxStatus=$('#wxUrlStatus');
    const syncWx=()=>{
      const cleaned=normalizeImportUrl(urlInput.value);
-     if(wxBox)wxBox.hidden=!isWeChatUrl(cleaned)||!!fojiaoUrl?.matches();
+     const isWx=isWeChatUrl(cleaned),isHttp=/^https:\/\/\S+$/i.test(cleaned);
+     if(wxBox)wxBox.hidden=!isHttp||!!fojiaoUrl?.matches();
+     if(wxStatus)wxStatus.textContent=isWx?'已识别微信公众号文章链接，支持正文、表格答案、隐藏答案与题图自动提取。':'已识别网页链接；如遇动态加载、登录或验证页面，可点「在内置页面打开并提取」。';
    };
    urlInput.addEventListener('input',syncWx);syncWx();
    if($('#wxCaptureBtn'))$('#wxCaptureBtn').onclick=()=>{preferWebCapture=true;$('#preview').click()};
@@ -511,7 +513,8 @@ function importForm(){
      let explain=window.CloudImport?cloudPanel.explainPlan():null;
      let plan=window.CloudImport?cloudPanel.reviewPlan():null;
      const files=[...($('#file')?.files||[])],originalFile=files.length===1?files[0]:null,word=/\.docx?$/i.test(originalFile?.name||'');
-     const visualFile=!!originalFile&&(/\.(pdf|png|jpe?g|webp|bmp)$/i.test(originalFile.name)||/^(image\/|application\/pdf)/.test(originalFile.type));
+     const deepUrlVision=method==='url'&&cloud&&cloudPanel.isDeepSeek()&&!!window.BankFiles?.capturePageImages&&!preferWebCapture;
+     const visualFile=deepUrlVision||(!!originalFile&&(/\.(pdf|png|jpe?g|webp|bmp)$/i.test(originalFile.name)||/^(image\/|application\/pdf)/.test(originalFile.type)));
      // Obtain all cloud approvals while the user is still at the import screen.
      // No new confirmation blocks an already running background task.
      if(window.CloudImport)plan=cloudPanel.preflight(cloud&&!/\.json$/i.test(originalFile?.name||''),plan,visualFile);
@@ -598,6 +601,42 @@ function importForm(){
        const url=normalizeImportUrl($('#url').value);
        if(!/^https:\/\/\S+$/i.test(url))throw Error('请输入公开的 https:// 网址或微信公众号文章链接。');
        const statusEl=$('#ocrBackendStatus');
+       let handledByDeepVision=false;
+       if(cloud&&cloudPanel.isDeepSeek()&&!forceCapture&&window.BankFiles?.capturePageImages){
+         importProgress.setStage('后台静默渲染网页…');
+         if(statusEl)statusEl.textContent='正在后台静默渲染网页并切分高清图块（无需跳转）…';
+         const cap=await window.BankFiles.capturePageImages(url);
+         if(cap?.needsVerify)throw Error('该网页触发了安全或人机验证，无法后台静默识别。请点「在内置页面打开并提取」手动完成验证，或复制正文后粘贴导入。');
+         if(cap?.tiles?.length){
+           handledByDeepVision=true;
+           if(!title&&cap.title)title=cap.title;
+           vision=true;
+           cloudPanel.begin(true,plan);
+           let stopped=false;
+           importProgress.complete('prepare');
+           importProgress.setStage('DeepSeek 多模态并发识别 0 / '+cap.tiles.length+' 块');
+           const cancel=document.createElement('button');cancel.type='button';cancel.textContent='停止识别';
+           cancel.onclick=()=>{stopped=true;cancel.disabled=true;cancel.textContent='正在停止';cloudPanel.cancelPending?.();};
+           action.after(cancel);
+           try{
+             if(statusEl)statusEl.textContent='DeepSeek 多模态正在 3 路并发识别（共 '+cap.tiles.length+' 块）…';
+             const batch=await cloudPanel.readImageBatch(cap.tiles,()=>!stopped&&action.isConnected,media,(done,total)=>{
+               importProgress.setStage('DeepSeek 多模态并发识别 '+done+' / '+total+' 块');
+               importProgress.report('recognition',done,total);
+             },3);
+             chunks.push(...batch.chunks);
+             importWarnings.push(...batch.warnings);
+           }catch(error){
+             if(!chunks.length)throw error;
+             importWarnings.push('网页多模态识别提前停止：'+error.message);
+           }finally{
+             cancel.remove();
+             if(statusEl)statusEl.textContent='';
+           }
+           text='';
+         }
+       }
+       if(!handledByDeepVision){
        let rawHtml='';
        if(forceCapture&&window.BankFiles?.capturePage){
          if(statusEl)statusEl.textContent='请在内置页面中等待正文加载完成后点击「提取本页题目」…';
@@ -607,30 +646,33 @@ function importForm(){
        }
        let web=extractWebPage(rawHtml,url);
        if(web.needsCapture&&!forceCapture&&window.BankFiles?.capturePage){
-         if(statusEl)statusEl.textContent='该公众号页面需浏览器环境加载或安全验证，正在打开内置采集页…';
+         if(statusEl)statusEl.textContent='该页面需浏览器环境加载或安全验证，正在打开内置采集页…';
          rawHtml=await captureWebHtml(url);
          web=extractWebPage(rawHtml,url);
        }
-       if(web.needsCapture)throw Error('该公众号链接触发了微信访问验证，请点「在内置页面打开并提取」手动确认后再提取。');
+       if(web.needsCapture)throw Error(window.BankFiles?.capturePage?'该页面需要浏览器环境或人工验证，请点「在内置页面打开并提取」确认后再提取。':'该页面需浏览器环境或验证，暂无法直接抓取，请复制网页正文后切换到「粘贴」导入。');
        if(!title&&web.title)title=web.title;
        const imgTotal=Object.keys(web.imageUrls).length;
        if(imgTotal){
-         if(statusEl)statusEl.textContent='正在下载公众号题图 0 / '+imgTotal+' …';
-         const dl=await downloadWebImages(web.imageUrls,media,(d,t)=>{if(statusEl)statusEl.textContent='正在下载公众号题图 '+d+' / '+t+' …'});
-         if(dl.failed)importWarnings.push('公众号有 '+dl.failed+' 张图片未能下载，请在预览页核对。');
+         if(statusEl)statusEl.textContent='正在下载网页题图 0 / '+imgTotal+' …';
+         const dl=await downloadWebImages(web.imageUrls,media,(d,t)=>{if(statusEl)statusEl.textContent='正在下载网页题图 '+d+' / '+t+' …'});
+         if(dl.failed)importWarnings.push('网页有 '+dl.failed+' 张图片未能下载，请在预览页核对。');
          if(statusEl)statusEl.textContent='';
        }
        const plainBody=clean(web.text.replace(/\[图\d+\]/g,''));
        const downloadedTags=Object.keys(media);
-       if(web.isWeChat&&downloadedTags.length&&plainBody.length<30){
+       const hasQuestionCue=/(?:^|\n)\s*(?:\d+[.、．)）]|第\s*\d+\s*题|[A-E][.、．)）:：]|答案[：:])/m.test(plainBody);
+       const imageOnlyWeb=downloadedTags.length&&(plainBody.length<30||(downloadedTags.length>=2&&plainBody.length<400&&!hasQuestionCue));
+       if(imageOnlyWeb){
          // Pure-image / 小绿书 WeChat quiz post -> pipe downloaded images through existing OCR/Vision
+         if(engine>=0&&!modelPanel.visionReady(engine))throw Error('此网页为纯图片题目，请先下载对应的视觉组件，或切回标准识别。');
          const imgFiles=[];
          for(let i=0;i<downloadedTags.length;i++){
            const blob=await (await fetch(media[downloadedTags[i]])).blob();
            imgFiles.push(new File([blob],'wechat-'+(i+1)+'.png',{type:blob.type||'image/png'}));
          }
          const pieces=[];let doneImgs=0;
-         const directBatch=vision||cloud;
+         const directBatch=vision||cloud||engine>=0;
          const remote=cloud?cloudPanel.begin(true,plan):null;
          const deep=remote&&cloudPanel.isDeepSeek()?cloudPanel.newDeepState():null;
          try{
@@ -650,6 +692,7 @@ function importForm(){
          text=web.text;
        }
        if(web.isWeChat&&$('#webFilter'))$('#webFilter').dataset.skipWechat='1';
+       }
      }else text=$('#raw').value;
      if(!action.isConnected)return;
      importProgress.complete('prepare');
@@ -667,14 +710,25 @@ function importForm(){
          catch{notify('分题模型不可用，已切换到规则识别。')}
        }
        reviewText=text;
+       const markedAnswers=new Map();
+       if(cloud&&!vision&&text.includes('⟪标⟫')){
+         try{
+           for(const r of medical.local(text)){
+             if(r.answer&&r.stem&&r.raw?.includes('⟪标⟫'))markedAnswers.set(sameText(r.stem),r.answer);
+           }
+         }catch{}
+       }
        if(cloud&&!vision){
          reviewText=text.replace(/⟪标⟫/g,'');
-         chunks=await cloudPanel.split(reviewText,action,plan,word);
+         chunks=await cloudPanel.split(reviewText,action,plan,word,method==='url');
          importWarnings.push(...(chunks.failures||[]));
          if(!action.isConnected)return;
        }
        if(cloud){
          items=aiNotes.separate(readQuestions(vision||cloudPanel.isDeepSeek()&&!word?cloudPanel.mergeVision(chunks):chunks));
+         if(markedAnswers.size)for(const q of items){
+           if(!q.answer&&q.stem){const ans=markedAnswers.get(sameText(q.stem));if(ans)q.answer=ans;}
+         }
          importProgress.complete('recognition');
          if(!vision&&!cloudPanel.isDeepSeek())await cloudPanel.repair(items,text,action);
        }else{
@@ -700,8 +754,8 @@ function importForm(){
      aiMessage=removed?'轻量 AI 已过滤 '+removed+' 行，可重新导入查看原文。':'';
      if(cloud)aiMessage+=/\.json$/i.test($('#file')?.files[0]?.name||'')?'题库 JSON 已在本机直接读取。':'';
      else if(vision){
-       aiMessage+='AI 直接读图完成。';
-       if(items.some(medical.broken))aiMessage+=await modelPanel.review(items,engine,action,true);
+       aiMessage+='本地大模型直接读图完成。';
+       if(items.some(medical.broken))aiMessage+=await modelPanel.review(items,engine,action);
      }
      else if(engine>=0)aiMessage+=await modelPanel.review(items,engine,action);
      importProgress.complete('refine');

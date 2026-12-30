@@ -18,24 +18,54 @@ const deepseekVision=(()=>{
  function completeFields(q){
    return Number(!!str(q?.stem||q?.sharedStem))+Number(!!str(q?.type))+Number(!!str(q?.answer))+optionEntries(q).filter(x=>x[1]).length;
  }
+ const answerTableRe=/(?:\d{1,4}[.．、]\s*[A-N]{1,6}\s+){2}\d{1,4}[.．、]\s*[A-N]{1,6}(?=\s|$)/;
+ const supportedType=v=>types.includes(v)||/^(?:[Aa][1-4]|[Bb]1|[Xx])型?题?$/.test(v);
+ // Pure structural check for DeepSeek multimodal output (no local OCR / boundary model coupling).
  async function check(obj,state,last){
-   if(!obj)return {invalid:new Map(),global:['未取得图片识别结果']};
-   const base=wordSegments.check(obj,[],{pending:state.pending,last});
-   for(let i=0;i<obj.questions.length;i++){
-     const q=obj.questions[i];
-     if(!q||typeof q!=='object')continue;
-     const keys=obj.answers.filter(a=>String(a?.no??'')===String(q.no??''));
-     try{
-       const result=await segmentQuality.check(JSON.stringify({questions:[q],answers:keys}),
-         {pending:i===0?state.pending:null,last:last||i!==obj.questions.length-1});
-       // Identical visible options may be faithful to the original printout.
-       const specific=result.issues.filter(v=>!v.includes('选项内容重复'));
-       if(specific.length)base.invalid.set(i,[...new Set([...(base.invalid.get(i)||[]),...specific])]);
-     }catch(e){
-       base.invalid.set(i,[...(base.invalid.get(i)||[]),'题目结构无法校验']);
-     }
+   const invalid=new Map(),global=[];
+   if(!obj||!Array.isArray(obj.questions)||!Array.isArray(obj.answers??[])){
+     return {invalid,global:['未取得有效的图片识别结构']};
    }
-   return base;
+   const qs=obj.questions,keys=obj.answers||[];
+   if(!qs.length&&!keys.length&&obj.segmentStatus!=='no_questions')global.push('此图块未返回题目');
+   if(state.pending&&!qs.length)global.push('未返回上一图块的续题');
+   for(let i=0;i<qs.length;i++){
+     const q=qs[i],issues=[];
+     if(!q||typeof q!=='object'){invalid.set(i,['题目结构为空']);continue;}
+     const tail=q.incomplete===true&&i===qs.length-1&&!last;
+     if(q.incomplete===true&&!tail)issues.push('未完整识别');
+     if(q.continued===true&&!(state.pending&&i===0))issues.push('续题缺少前段');
+     if(state.pending&&i===0){
+       if(state.pending.no&&str(q.no)&&str(q.no)!==str(state.pending.no))issues.push('未接续上一图块未完题');
+       if(str(state.pending.stem)&&!str(q.stem)&&!str(q.sharedStem))issues.push('续题缺少题干');
+     }
+     const kind=str(q.type),stem=str(q.stem),shared=str(q.sharedStem);
+     const opts=optionEntries(q);
+     const isChoice=kind===types[0]||kind===types[1]||/^(?:[Aa][1-4]|[Bb]1|[Xx])型?题?$/.test(kind);
+     if(!tail){
+       if(!supportedType(kind))issues.push('题型为空或无效');
+       if(!stem&&!shared)issues.push('缺少题干');
+       if(answerTableRe.test(stem))issues.push('题干混入答案表');
+       const labels=opts.map(([k])=>k.toUpperCase().replace(/[.、．)）]$/,''));
+       if(isChoice&&opts.length<2)issues.push('选择题缺少选项');
+       if(!isChoice&&kind!==types[2]&&opts.length)issues.push('题型与选项不匹配');
+       if(labels.some(k=>k.length!==1||!letters.includes(k))||new Set(labels).size!==labels.length)issues.push('选项编号重复或无效');
+       if(opts.some(([,v])=>!v))issues.push('存在空选项');
+       if(opts.some(([,v])=>answerTableRe.test(v)))issues.push('选项混入答案表');
+       const ans=str(q.answer);
+       if(q.answerStatus==='uncertain')issues.push('答案未看清');
+       if(ans&&isChoice&&opts.length){
+         const ordered=opts.slice().sort((a,b)=>a[0].localeCompare(b[0])).map(x=>x[1]);
+         const code=keyOf({type:kind===types[1]||/^X/i.test(kind)?types[1]:types[0],options:ordered,answer:matchAnswer(ans,ordered)||ans});
+         if(!code||((kind===types[0]||/^[AB]/i.test(kind))&&code.length!==1))issues.push('答案与选项不匹配');
+       }else if(ans&&kind===types[2]&&!keyOf({type:kind,answer:ans,options:[]})){
+         issues.push('判断题答案格式异常');
+       }
+     }
+     if(issues.length)invalid.set(i,[...new Set(issues)]);
+   }
+   if(keys.some(k=>!k||!str(k.no)||!str(k.answer)))global.push('答案表存在空字段');
+   return {invalid,global};
  }
  function sameQuestion(a,b){
    if(!a||!b)return false;

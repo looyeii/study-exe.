@@ -965,11 +965,11 @@ function isWeChatUrl(url){
 }
 function normalizeImportUrl(raw){
  let s=String(raw||'').trim();
- const found=s.match(/https?:\/\/[^\s<>"'）)】\]]+/i);
+ const found=s.match(/https?:\/\/[^\s<>"'）)】\]」』]+/i);
  if(found)s=found[0];
- else if(/^mp\.weixin\.qq\.com\//i.test(s))s='https://'+s;
- s=s.replace(/[.,;，。；]+$/,'');
- if(/^http:\/\/mp\.weixin\.qq\.com\//i.test(s))s='https://'+s.slice(7);
+ else if(/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+(?:\/[^\s<>"'）)】\]」』]*)?$/i.test(s))s='https://'+s;
+ s=s.replace(/[.,;，。；!！)）\]】>]+$/,'');
+ if(/^http:\/\//i.test(s))s='https://'+s.slice(7);
  return s;
 }
 function extractPictureListUrls(html){
@@ -1083,8 +1083,10 @@ function extractWebPage(html,sourceUrl=''){
  if(!title)title=clean(container.querySelector('title')?.textContent||'');
 
  const jsContent=container.querySelector('#js_content');
- const root=jsContent||container.querySelector('article,main')||container;
+ const mainEl=jsContent||container.querySelector('article,main,[role="main"],.article-content,.post-content,.entry-content,.markdown-body,.rich_media_content');
+ const root=mainEl||container.querySelector('body')||container;
  const captchaHit=/wappoc_appmsgcaptcha|环境异常|访问过于频繁|请在微信客户端打开链接/i.test(raw);
+ const spaOrVerify=/<div[^>]+id=["'](?:app|root|__next|__nuxt)["'][^>]*>\s*<\/div>|enable\s+javascript|请开启\s*JavaScript|请启用\s*JavaScript|安全验证|人机验证|访问验证|Just a moment|cf-browser-verification/i.test(raw);
 
  // Unwrap text inside SVG <foreignObject> before removing decorative SVGs
  root.querySelectorAll('svg').forEach(svg=>{
@@ -1108,7 +1110,7 @@ function extractWebPage(html,sourceUrl=''){
    e.replaceWith('____');
  });
  root.querySelectorAll('u').forEach(e=>{if(!e.textContent.trim())e.replaceWith('____')});
- root.querySelectorAll('script,style,noscript,iframe,nav,footer,select,button,template,object,.qr_code_pc,.js_qrcode_img,.rich_media_meta_list,.weui-dialog,[hidden],[aria-hidden="true"]').forEach(e=>e.remove());
+ root.querySelectorAll('script,style,noscript,iframe,nav,footer,aside,select,button,template,object,.qr_code_pc,.js_qrcode_img,.rich_media_meta_list,.weui-dialog,[hidden],[aria-hidden="true"]').forEach(e=>e.remove());
 
  // Handle tables: remove exam-cover metadata tables; convert answer-key tables to 答案汇总
  root.querySelectorAll('table').forEach(tbl=>{
@@ -1149,17 +1151,22 @@ function extractWebPage(html,sourceUrl=''){
    });
  }
 
- // Extract content images (data-src / src) into [图n] placeholders
+ // Extract content images (data-src / data-original / src) into [图n] placeholders
  const imageUrls={};
  let imgCount=0;
- if(isWeChat){
+ if(isWeChat||/^https?:\/\//i.test(sourceUrl)){
    root.querySelectorAll('img').forEach(img=>{
-     let src=clean(img.getAttribute('data-src')||img.getAttribute('src')||'');
-     if(/^http:\/\/mmbiz\.qpic\.cn\//i.test(src))src='https://'+src.slice(7);
-     if(!/^https:\/\//i.test(src)||/qlogo\.cn|qrcode|wx_fmt=svg/i.test(src)){img.remove();return}
+     let src=clean(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-actualsrc')||img.getAttribute('src')||'');
+     if(!src||/^data:/i.test(src)){img.remove();return}
+     if(!/^https?:\/\//i.test(src)&&/^https?:\/\//i.test(sourceUrl)){
+       try{src=new URL(src,sourceUrl).href;}catch{src='';}
+     }
+     if(/^http:\/\//i.test(src))src='https://'+src.slice(7);
+     if(!/^https:\/\//i.test(src)||/qlogo\.cn|qrcode|wx_fmt=svg|\.svg(?:$|\?)|(?:^|[\/_.-])(?:avatar|favicon|emoji|badge)(?:[\/_.-]|$)/i.test(src)){img.remove();return}
      const w=Number(img.getAttribute('data-w')||img.getAttribute('width')||0);
+     const h=Number(img.getAttribute('data-h')||img.getAttribute('height')||0);
      const ratio=Number(img.getAttribute('data-ratio')||0);
-     if((w>0&&w<60)||(/wx_fmt=gif/i.test(src)&&(ratio>5||(ratio>0&&ratio<0.15)))){img.remove();return}
+     if((w>0&&w<60)||(h>0&&h<40)||(/wx_fmt=gif/i.test(src)&&(ratio>5||(ratio>0&&ratio<0.15)))){img.remove();return}
      if(imgCount>=80){img.remove();return}
      const tag='[图'+(++imgCount)+']';
      imageUrls[tag]=src;
@@ -1193,7 +1200,7 @@ function extractWebPage(html,sourceUrl=''){
    }
  }
 
- const needsCapture=isWeChat&&((!jsContent&&imgCount===0)||(captchaHit&&clean(text).length<80&&imgCount===0));
+ const needsCapture=isWeChat?((!jsContent&&imgCount===0)||(captchaHit&&clean(text).length<80&&imgCount===0)):(clean(text).length<40&&imgCount===0&&(spaOrVerify||(raw.match(/<script\b/gi)||[]).length>=2));
  if(isWeChat&&!needsCapture)text=normalizeWeChatText(text);
  return {title,text,imageUrls,isWeChat,needsCapture};
 }

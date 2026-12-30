@@ -12,8 +12,8 @@ const recognitionAbout=(()=>{
     '<div class="arch-lane cloud-lane"><h4>云端识别</h4><div class="arch-box">DeepSeek / 其他 API</div><div class="arch-arrow">↓</div><div class="arch-box">结构化题目<br>异常检查与修正</div></div></div>'+
     '<div class="arch-arrow">↓</div><div class="arch-box arch-main">本地题库预览与保存</div></div>'+
     '<h3>本地识别原理</h3><div class="architecture">'+
-    '<div class="arch-lanes"><div class="arch-lane"><h4>Word / TXT / 网页</h4><div class="arch-box">直接提取文字</div></div><div class="arch-lane"><h4>图片 / 扫描 PDF</h4><div class="arch-box">PaddleOCR 或 Qwen 读图</div></div></div>'+
-    '<div class="arch-arrow">↓</div><div class="arch-box">本地分题 · 划分题干与选项</div><div class="arch-arrow">↓</div><div class="arch-box">可选本地 Qwen 校对</div><div class="arch-arrow">↓</div><div class="arch-box arch-main">题目结构化 · 题库预览</div></div>'+
+    '<div class="arch-lanes"><div class="arch-lane"><h4>标准识别（PaddleOCR）</h4><div class="arch-box">图片 / PDF 经 PaddleOCR 提字</div><div class="arch-arrow">↓</div><div class="arch-box">本地分题模型结构化</div></div><div class="arch-lane"><h4>本地大模型（Qwen3.5 · 零 OCR）</h4><div class="arch-box">图片 / PDF 直接多模态读图<br>Word / TXT / 网页直提文字</div><div class="arch-arrow">↓</div><div class="arch-box">分题质检 · 异常题大模型重排</div></div></div>'+
+    '<div class="arch-arrow">↓</div><div class="arch-box arch-main">题目结构化 · 题库预览</div></div>'+
     '<h3>DeepSeek 识别原理</h3><div class="architecture">'+
     '<div class="arch-lanes"><div class="arch-lane"><h4>Word 文档</h4><div class="arch-box">本地分题 + 云端分题</div><div class="arch-arrow">↓</div><div class="arch-box">检查必要字段</div></div><div class="arch-lane cloud-lane"><h4>图片 / PDF</h4><div class="arch-box">高清原生多模态读图</div><div class="arch-arrow">↓</div><div class="arch-box">逐题结构校验</div></div></div>'+
     '<div class="arch-arrow">↓</div><div class="arch-box">正常题直接保留<br>异常题针对性修正（最多两轮）</div><div class="arch-arrow">↓</div><div class="arch-box arch-main">合并结果 · 题库预览</div></div>'+

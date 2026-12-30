@@ -14,8 +14,7 @@ const modelPanel=(()=>{
    if(!local&&!window.CloudImport)return;
    const file=!!$('#file');
    area.innerHTML='<label>识别模式<select id="engine"><option>标准识别</option>'+names.map(name=>'<option>'+name+'</option>').join('')+'</select></label>'+
-     '<div id="modelInfo" hidden>'+(file?'<label id="taskLabel">AI 功能<select id="task"><option>文字分题与校对</option><option>读图分题</option></select></label>':'')+
-     '<small id="modelHint"></small><progress id="modelProgress" max="100" hidden></progress><div id="weights"></div><div id="projector"></div></div>';
+     '<div id="modelInfo" hidden><small id="modelHint"></small><progress id="modelProgress" max="100" hidden></progress><div id="weights"></div><div id="projector"></div></div>';
    if(!local||mode>=0&&!info(mode).ready)mode=-1;
    if(!local)for(const option of [...$('#engine').options].slice(1))option.disabled=true;
    if(window.CloudImport){
@@ -24,7 +23,6 @@ const modelPanel=(()=>{
      cloudPanel.mount(area);
    }
    const select=$('#engine'),bar=$('#modelProgress');
-   $('#modelInfo').insertAdjacentHTML('beforeend','<label id="fullLabel"><input type="checkbox" id="fullProof"> 逐题校对</label>');
    if(local&&info(0).gpuOption){
      $('#modelInfo').insertAdjacentHTML('afterbegin','<label><input type="checkbox" id="useGpu"> 自动 GPU 加速</label><small id="gpuStatus"></small>');
      $('#useGpu').onchange=event=>{LocalQwen.enableGpu(event.target.checked);refresh()};
@@ -91,22 +89,17 @@ const modelPanel=(()=>{
      if($('#preview')&&!active&&$('#preview').textContent==='解析并预览')$('#preview').disabled=!!v.busy;
      $('#modelInfo').hidden=mode<0;
      if(mode<0)return;
-     const f=$('#file')?.files[0],task=$('#task');
-     const supportsImage=file&&(!f||/\.(pdf|jpg|jpeg|png|webp|bmp)$/i.test(f.name)||/^(image\/|application\/pdf)/.test(f.type));
-     if(task){
-       if(!supportsImage)task.selectedIndex=0;
-       $('#taskLabel').hidden=!supportsImage;
-       task.disabled=locked||v.busy||v.fetch>=0;
-     }
-     const readingImage=task?.selectedIndex===1,p=info(visionIndex(mode));
-     $('#fullLabel').hidden=readingImage;
+     const files=[...($('#file')?.files||[])];
+     const isVisualFile=f=>/\.(pdf|jpg|jpeg|png|webp|bmp)$/i.test(f.name)||/^(image\/|application\/pdf)/.test(f.type);
+     const readingImage=file&&(!files.length||files.some(isVisualFile));
+     const p=info(visionIndex(mode));
      $('#projector').hidden=!readingImage;
      base(v,locked);vision(p,locked);
      const now=v.fetch>=4?p:v;
      bar.hidden=v.fetch<0;bar.value=now.size?Math.min(100,(now.bytes||0)*100/now.size):0;
      const ready=v.ready&&(!readingImage||p.ready);
-     $('#modelHint').textContent=(v.fetch>=0?now.message+' '+bar.value.toFixed(1)+'% · 请保持前台':ready?'已安装 · 本地运行':v.message||'下载后离线使用')+'。'+
-      (readingImage&&!ready?'读图需下载文字模型和视觉组件。':'');
+     $('#modelHint').textContent=(v.fetch>=0?now.message+' '+bar.value.toFixed(1)+'% · 请保持前台':ready?'已安装 · 纯本地大模型离线运行（不经过 OCR）':v.message||'下载后离线使用')+'。'+
+      (readingImage&&!ready?'图片/PDF 读图需同时安装文字模型和视觉组件。':readingImage?'图片/PDF 将直接由本地多模态模型读图识别。':'纯文本将直接由本地模型整理结构异常题。');
    }
    select.onchange=()=>{
      if(window.CloudImport){
@@ -114,9 +107,16 @@ const modelPanel=(()=>{
        if(remoteMode())localStorage.setItem('import-cloud-channel',select.value);
      }
      mode=remoteMode()?-1:select.selectedIndex-1;refresh()};
-   if(file){$('#task').onchange=refresh;$('#file').addEventListener('change',refresh);$('#force').addEventListener('change',refresh)}
+   if(file){$('#file').addEventListener('change',refresh);$('#force').addEventListener('change',refresh)}
    const resume=()=>{clearInterval(timer);mode=remoteMode()?-1:select.selectedIndex-1;refresh();timer=setInterval(refresh,900)};
    area.resumeModel=resume;resume();
+ }
+ function needsVision(){
+   if(mode<0)return false;
+   const files=[...($('#file')?.files||[])];
+   if(!$('#file'))return false;
+   if(!files.length)return true;
+   return files.some(f=>/\.(pdf|jpg|jpeg|png|webp|bmp)$/i.test(f.name)||/^(image\/|application\/pdf)/.test(f.type));
  }
  function selected(){
    if(!$('#engine'))return -1;
@@ -124,10 +124,11 @@ const modelPanel=(()=>{
    if(['cloud','deepseek'].includes($('#engine').value))return -2;
    const k=$('#engine').selectedIndex-1;
    if(k>=0&&!info(k).ready)throw Error('请先下载文字模型，或切回标准识别。');
-   if(k>=0&&direct()&&!info(visionIndex(k)).ready)throw Error('请下载对应的视觉组件，或选择文字校对。');
+   if(k>=0&&direct()&&!info(visionIndex(k)).ready)throw Error('图片/PDF 需下载对应的视觉组件才能使用本地大模型读图，或切回标准识别。');
    return k;
  }
- function direct(){return mode>=0&&$('#task')?.selectedIndex===1}
+ function direct(){return needsVision()}
+ function visionReady(k){return k>=0&&info(k).ready&&info(visionIndex(k)).ready}
  function ask(k,prompt,tile){
    const id=Date.now()+'-'+Math.floor(Math.random()*1e8);
    return new Promise((resolve,reject)=>{
@@ -140,66 +141,96 @@ const modelPanel=(()=>{
      else LocalQwen.run(k,id,prompt);
    });
  }
- async function readTile(canvas,k){
-   const text=await ask(k,null,canvas.toDataURL('image/jpeg',.92));
-   if(!text.trim())throw Error('此区域未识别到内容，请尝试标准识别。');
-   return text.replace(/^\x60{3}[^\n]*\n|\n\x60{3}\s*$/g,'').trim();
+ function cleanVisionText(text){
+   return String(text||'').replace(/^\x60{3}[^\n]*\n|\n\x60{3}\s*$/g,'').trim();
+ }
+ function hasRepetition(text){
+   const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(s=>s.length>=6);
+   if(lines.length>=4){
+     let streak=1;
+     for(let i=1;i<lines.length;i++){
+       streak=lines[i]===lines[i-1]?streak+1:1;
+       if(streak>=3)return true;
+     }
+     const counts=new Map();
+     for(const l of lines){
+       const n=(counts.get(l)||0)+1;
+       counts.set(l,n);
+       if(n>=4)return true;
+     }
+   }
+   return /(.{12,})\1{2,}/.test(text);
+ }
+ function mergeSplitText(topText,botText){
+   const a=topText.split(/\r?\n/),b=botText.split(/\r?\n/);
+   const norm=s=>s.replace(/[\s\p{P}]+/gu,'').toLowerCase();
+   const maxCheck=Math.min(8,a.length,b.length);
+   for(let k=maxCheck;k>=1;k--){
+     let match=true;
+     for(let i=0;i<k;i++){
+       const x=norm(a[a.length-k+i]),y=norm(b[i]);
+       if(!x||!y||(x!==y&&!(x.length>=6&&y.length>=6&&(x.includes(y)||y.includes(x))))){match=false;break;}
+     }
+     if(match)return [...a,...b.slice(k)].join('\n').trim();
+   }
+   return (topText+'\n'+botText).trim();
+ }
+ async function readTile(canvas,k,depth=0){
+   const dataUrl=canvas.toDataURL('image/png');
+   let raw='';
+   let failed=null;
+   try{raw=cleanVisionText(await ask(k,null,dataUrl));}catch(e){failed=e;}
+   const bad=!raw||hasRepetition(raw)||raw.length>2600;
+   if((failed||bad)&&depth<1&&canvas.height>320){
+     const mid=Math.floor(canvas.height/2);
+     const overlap=Math.min(40,Math.floor(canvas.height*0.06));
+     const makeHalf=(y0,y1)=>{
+       const c=document.createElement('canvas');
+       c.width=canvas.width;c.height=Math.max(1,y1-y0);
+       c.getContext('2d').drawImage(canvas,0,y0,canvas.width,c.height,0,0,c.width,c.height);
+       return c;
+     };
+     const topC=makeHalf(0,Math.min(canvas.height,mid+overlap));
+     const botC=makeHalf(Math.max(0,mid-overlap),canvas.height);
+     try{
+       const t1=await readTile(topC,k,depth+1);
+       const t2=await readTile(botC,k,depth+1);
+       return mergeSplitText(t1,t2);
+     }finally{topC.width=1;botC.width=1;}
+   }
+   if(failed)throw failed;
+   if(!raw)throw Error('此区域未识别到内容，请检查图片清晰度或尝试标准识别。');
+   return raw;
  }
  function finish(){LocalQwen.finish();delete window.qwenReply}
  async function restructure(q,k){
    const body=q.raw?.split(/\n(?:参考答案|正确答案|答案|解析|详解)/)[0];
-   if(!body||body.length>145||/[<>]/.test(body))return;
-   const prompt='<|im_start|>system\n把一道试题的题干和各选项分行。逐字抄写，保留题号。选项格式 A. 原文。不要解答或补写。<|im_end|>\n<|im_start|>user\n'+body+'<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n';
+   if(!body||body.length>520||/[<>]/.test(body))return false;
+   const prompt='<|im_start|>system\n把一道试题的题干和各选项分行整理。逐字保留原文与题号，选项格式为 A. 原文，每个选项占一行。不要解答、不要补写或改写原意。<|im_end|>\n<|im_start|>user\n'+body+'<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n';
    const reply=await ask(k,prompt);
    const parts=medical.local(reply);
-   if(parts.length===1)medical.accept(q,parts[0],q.raw);
+   if(parts.length===1){medical.accept(q,parts[0],q.raw);return true;}
+   return false;
  }
- async function review(items,k,action,structureOnly=false){
+ async function review(items,k,action){
    if(k<0)return '';
+   const targets=items.filter(medical.broken);
+   if(!targets.length)return names[k]+' · 题目结构完整，无需二次整理。';
    active=true;stop=false;
    const cancel=document.createElement('button');
-   cancel.type='button';cancel.textContent='停止校对，保留已处理的题目';
+   cancel.type='button';cancel.textContent='停止整理，保留已处理的题目';
    cancel.onclick=()=>{stop=true;cancel.disabled=true;cancel.textContent='正在停止';LocalQwen.stopModel()};
    action.after(cancel);
-   let edits=0,processed=0,note='';
-   const cache=new Map();
-   let batchFailures=0;
+   let fixed=0,note='';
    try{
-     for(let i=0;i<items.length;i++){
-       importProgress.report('refine',i,items.length);
+     for(let i=0;i<targets.length;i++){
+       importProgress.report('refine',i,targets.length);
        if(stop||!action.isConnected)break;
-       const q=items[i];
-       const suspect=medical.broken(q);
-       if(suspect){
-         await restructure(q,k);
-       }
-       if(structureOnly||stop)continue;
-       const risky=/贵门|旦白|[泌液激]索|[C稀][1I]−|[钠钾钙]离予/.test([q.stem,...q.options].join('\n'));
-       if(!$('#fullProof').checked&&!risky&&!/核对选项|答案文字与选项不一致/.test(q.check||''))continue;
-       const jobs=QwenReview.jobs(q);
-       if(!jobs.length)continue;
-       const missing=jobs.filter(job=>!cache.has(job.s));
-       const length=missing.reduce((n,job)=>n+job.s.length+4,0);
-       if(missing.length>1&&length<=96&&batchFailures<2&&missing.every(job=>!job.s.includes('|'))){
-         const reply=await ask(k,QwenReview.batchPrompt(missing));
-         const values=QwenReview.unpack(missing,reply);
-         if(values){
-           batchFailures=0;
-           missing.forEach((job,j)=>cache.set(job.s,values[j]));
-         }else batchFailures++;
-       }
-       for(const job of jobs){
-         if(stop)break;
-         if(!cache.has(job.s))cache.set(job.s,await ask(k,job.prompt));
-         QwenReview.apply(q,job,cache.get(job.s));
-       }
-       if(q.beforeAI)edits++;
-       if(!stop)processed++;
+       if(await restructure(targets[i],k))fixed++;
      }
-   }catch(e){note=e.message+'，未处理部分保留原识别结果。'}
+   }catch(e){note=' '+e.message+'，未处理部分保留原识别结果。'}
    finally{finish();cancel.remove();active=false}
-   if(structureOnly)return note;
-   return names[k]+' · 校对 '+processed+' 题，修改 '+edits+' 题。'+(stop?'已停止。':note);
+   return names[k]+' · 已整理 '+fixed+'/'+targets.length+' 道结构异常题。'+(stop?'已停止。':note);
  }
- return {mount,selected,review,direct,readTile,finish};
+ return {mount,selected,review,direct,visionReady,readTile,finish};
 })();

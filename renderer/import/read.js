@@ -73,6 +73,7 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
     return result.text;
   }
   async function scan(canvas,label,lastPage=true,report=()=>{}){
+    const localVision=!!vision&&!cloud;
     const ctx=canvas.getContext('2d',{willReadFrequently:true});
     const blocks=[];
     let dark=0;
@@ -80,44 +81,56 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
     const sc=sample.getContext('2d');sc.drawImage(canvas,0,0,32,32);
     const rgb=sc.getImageData(0,0,32,32).data;
     for(let i=0;i<rgb.length;i+=4)if(rgb[i]+rgb[i+1]+rgb[i+2]<255)dark++;
-    if(dark>700&&!cloud){
+    if(dark>700&&!cloud&&!localVision){
       ctx.globalCompositeOperation='difference';ctx.fillStyle='white';
       ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-over';
     }
-    // Split tall screenshots at nearly blank rows to bound OCR working memory.
-    const scale=vision?Math.min(1,(cloud?1450:960)/canvas.width):1;
-    const stride=vision?Math.floor((cloud?900:872)/scale):1920;
-    let previousPad=0;
-    for(let y=0;y<canvas.height;){
-      let crowded=false;
-      let end=Math.min(canvas.height,y+stride);
-      if(end<canvas.height){
-        const strip=ctx.getImageData(0,end-220,canvas.width,220).data;
-        let best=Infinity;
-        for(let j=215;j>=4;j-=2){
-          let score=0;
-          for(let row=j-3;row<=j+3;row+=3)
-            for(let i=0;i<canvas.width;i+=4)
-              if(strip[(row*canvas.width+i)*4]<150)score++;
-          if(score<best){best=score;end=y+stride-220+j}
-          if(!score)break;
+    const columns=localVision?splitTwoColumns(canvas):[canvas];
+    let doneHeight=0;
+    const totalHeight=columns.reduce((sum,col)=>sum+col.height,0)||1;
+    for(let colIndex=0;colIndex<columns.length;colIndex++){
+      const col=columns[colIndex];
+      const colCtx=col.getContext('2d',{willReadFrequently:true});
+      const scale=vision?Math.min(1,(cloud?1450:1024)/col.width):1;
+      const stride=vision?Math.floor((cloud?900:680)/scale):1920;
+      let previousPad=0;
+      for(let y=0;y<col.height;){
+        let crowded=false;
+        let end=Math.min(col.height,y+stride);
+        if(end<col.height){
+          const lookback=Math.min(220,Math.max(40,end-y-40));
+          const strip=colCtx.getImageData(0,end-lookback,col.width,lookback).data;
+          let best=Infinity;
+          for(let j=lookback-5;j>=4;j-=2){
+            let score=0;
+            for(let row=j-3;row<=j+3;row+=3)
+              for(let i=0;i<col.width;i+=4)
+                if(strip[(row*col.width+i)*4]<150)score++;
+            if(score<best){best=score;end=end-lookback+j}
+            if(!score)break;
+          }
+          crowded=best>0;
         }
-        crowded=best>0;
+        const pct=Math.floor(100*(doneHeight+y)/totalHeight);
+        status(label+(columns.length>1?(colIndex?' · 右栏':' · 左栏'):'')+(vision?' · AI 读图 ':' · 识别文字 ')+pct+'%');
+        const tile=document.createElement('canvas');
+        const pad=vision&&crowded?Math.ceil((cloud?100:72)/scale):!vision&&crowded?Math.ceil(col.width*.035):0;
+        const start=Math.max(0,y-previousPad),stop=Math.min(col.height,end+pad);
+        previousPad=pad;
+        tile.width=Math.max(1,Math.round(col.width*scale));tile.height=Math.max(1,Math.round((stop-start)*scale));
+        tile.getContext('2d').drawImage(col,0,start,col.width,stop-start,0,0,tile.width,tile.height);
+        if(localVision)enhanceForLocalVision(tile);
+        const isLastTile=lastPage&&colIndex===columns.length-1&&end===col.height;
+        blocks.push(vision?await vision(tile,{last:isLastTile}):await recognize(tile,y-start,end-start));
+        tile.width=1;
+        y=end;report((doneHeight+y)/totalHeight);
       }
-      status(label+(vision?' · AI 读图 ':' · 识别文字 ')+Math.floor(100*y/canvas.height)+'%');
-      const tile=document.createElement('canvas');
-      const pad=cloud&&vision&&crowded?Math.ceil(100/scale):!vision&&crowded?Math.ceil(canvas.width*.035):0;
-      const start=Math.max(0,y-previousPad),stop=Math.min(canvas.height,end+pad);
-      previousPad=pad;
-      tile.width=Math.max(1,Math.round(canvas.width*scale));tile.height=Math.max(1,Math.round((stop-start)*scale));
-      tile.getContext('2d').drawImage(canvas,0,start,canvas.width,stop-start,0,0,tile.width,tile.height);
-      blocks.push(vision?await vision(tile,{last:lastPage&&end===canvas.height}):await recognize(tile,y-start,end-start));
-      tile.width=1;
-      y=end;report(y/canvas.height);
+      doneHeight+=col.height;
+      if(col!==canvas)col.width=1;
     }
     canvas.width=1;
     // Constrain OCR glyph repairs to explicit chemical, temperature, and microbiological contexts.
-    let out=blocks.join('\n')
+    let out=(localVision?mergeOverlappingBlocks(blocks):blocks.join('\n'))
       .replace(/\bC[1I](?=[−⁻-])/g,'Cl')
       .replace(/(^|[^\d.])一(?=\d+(?:\.\d+)?\s*mV\b)/gm,'$1−')
       .replace(/(^|[^\d])02(?=\s*(?:和|与|、|及)\s*CO[₂2])/gm,'$1O2')
@@ -333,4 +346,137 @@ function improveScanContrast({data,width,height}){
    data[i]=lut[data[i]];data[i+1]=lut[data[i+1]];data[i+2]=lut[data[i+2]];
  }
  return true;
+}
+
+// Detect a clear vertical gutter near the center of wide pages and split two-column exams for sharper local vision.
+function splitTwoColumns(canvas){
+ const w=canvas.width,h=canvas.height;
+ if(w<1100||h<500||h/w>2.4)return [canvas];
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const data=ctx.getImageData(0,0,w,h).data;
+ const xStart=Math.floor(w*.42),xEnd=Math.floor(w*.58);
+ const yStart=Math.floor(h*.08),yEnd=Math.floor(h*.92);
+ const sampleRows=Math.max(1,Math.floor((yEnd-yStart)/4));
+ const darkCount=x=>{
+  let c=0;
+  for(let y=yStart;y<yEnd;y+=4){
+   const off=(y*w+x)*4;
+   if(((data[off]+2*data[off+1]+data[off+2])>>2)<175)c++;
+  }
+  return c;
+ };
+ let runStart=-1,bestStart=-1,bestLen=0;
+ const maxInk=Math.max(1,Math.floor(sampleRows*.012));
+ for(let x=xStart;x<=xEnd;x++){
+  if(darkCount(x)<=maxInk){
+   if(runStart<0)runStart=x;
+  }else if(runStart>=0){
+   const len=x-runStart;
+   if(len>bestLen){bestLen=len;bestStart=runStart;}
+   runStart=-1;
+  }
+ }
+ if(runStart>=0&&xEnd-runStart+1>bestLen){bestLen=xEnd-runStart+1;bestStart=runStart;}
+ if(bestLen<Math.max(14,Math.floor(w*.015)))return [canvas];
+ const splitX=bestStart+Math.floor(bestLen/2);
+ let leftInk=0,rightInk=0;
+ for(let y=yStart;y<yEnd;y+=8){
+  for(let x=Math.floor(w*.06);x<splitX-8;x+=8){
+   const off=(y*w+x)*4;
+   if(((data[off]+2*data[off+1]+data[off+2])>>2)<165)leftInk++;
+  }
+  for(let x=splitX+8;x<Math.floor(w*.94);x+=8){
+   const off=(y*w+x)*4;
+   if(((data[off]+2*data[off+1]+data[off+2])>>2)<165)rightInk++;
+  }
+ }
+ if(leftInk<30||rightInk<30)return [canvas];
+ const makeCol=(x0,cw)=>{
+  const c=document.createElement('canvas');
+  c.width=cw;c.height=h;
+  c.getContext('2d').drawImage(canvas,x0,0,cw,h,0,0,cw,h);
+  return c;
+ };
+ return [makeCol(0,splitX),makeCol(splitX,w-splitX)];
+}
+
+// Gentle illumination normalization for local multimodal vision while preserving colored annotations/highlights.
+function enhanceForLocalVision(canvas){
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const img=ctx.getImageData(0,0,canvas.width,canvas.height);
+ const {data,width,height}=img;
+ if(width<96||height<96)return;
+ let dark=0,total=0;
+ for(let i=0;i<data.length;i+=64){
+  if(((data[i]+2*data[i+1]+data[i+2])>>2)<110)dark++;
+  total++;
+ }
+ if(!total||dark>total*.55)return;
+ const sw=Math.max(8,width>>4),sh=Math.max(8,height>>4);
+ const bg=new Float32Array(sw*sh);
+ let minBg=255,maxBg=0;
+ for(let sy=0;sy<sh;sy++){
+  const py=Math.min(height-1,(sy<<4)+8);
+  for(let sx=0;sx<sw;sx++){
+   const px=Math.min(width-1,(sx<<4)+8);
+   let hi=0;
+   for(let dy=-4;dy<=4;dy+=4){
+    const yy=Math.max(0,Math.min(height-1,py+dy))*width;
+    for(let dx=-4;dx<=4;dx+=4){
+     const off=(yy+Math.max(0,Math.min(width-1,px+dx)))*4;
+     const l=(data[off]+2*data[off+1]+data[off+2])>>2;
+     if(l>hi)hi=l;
+    }
+   }
+   bg[sy*sw+sx]=hi;
+   if(hi<minBg)minBg=hi;
+   if(hi>maxBg)maxBg=hi;
+  }
+ }
+ if(maxBg-minBg<=24||maxBg<=140)return;
+ for(let y=0;y<height;y++){
+  const fy=Math.min(sh-1.001,y/16),y0=fy|0,y1=Math.min(sh-1,y0+1),wy=fy-y0;
+  const r0=y0*sw,r1=y1*sw,rowOff=y*width*4;
+  for(let x=0;x<width;x++){
+   const fx=Math.min(sw-1.001,x/16),x0=fx|0,x1=Math.min(sw-1,x0+1),wx=fx-x0;
+   const b0=bg[r0+x0]*(1-wx)+bg[r0+x1]*wx;
+   const b1=bg[r1+x0]*(1-wx)+bg[r1+x1]*wx;
+   const localBg=Math.max(125,b0*(1-wy)+b1*wy);
+   const off=rowOff+x*4;
+   const r=data[off],g=data[off+1],b=data[off+2];
+   const chroma=Math.max(r,g,b)-Math.min(r,g,b);
+   const scale=chroma>42?Math.min(1.18,248/localBg):Math.min(1.65,248/localBg);
+   data[off]=Math.min(255,(r*scale)|0);
+   data[off+1]=Math.min(255,(g*scale)|0);
+   data[off+2]=Math.min(255,(b*scale)|0);
+  }
+ }
+ ctx.putImageData(img,0,0);
+}
+
+// Deduplicate boundary lines produced by overlapping local vision tiles.
+function mergeOverlappingBlocks(blocks){
+ const norm=s=>s.replace(/[\s\p{P}]+/gu,'').toLowerCase();
+ const similar=(a,b)=>{
+  const x=norm(a),y=norm(b);
+  if(!x||!y)return false;
+  if(x===y)return true;
+  return x.length>=6&&y.length>=6&&(x.includes(y)||y.includes(x));
+ };
+ const out=[];
+ for(const raw of blocks){
+  const lines=String(raw||'').split(/\r?\n/);
+  if(!out.length){out.push(...lines);continue;}
+  let cut=0;
+  const maxCheck=Math.min(8,out.length,lines.length);
+  for(let k=maxCheck;k>=1;k--){
+   let ok=true;
+   for(let i=0;i<k;i++){
+    if(!similar(out[out.length-k+i],lines[i])){ok=false;break;}
+   }
+   if(ok){cut=k;break;}
+  }
+  out.push(...lines.slice(cut));
+ }
+ return out.join('\n');
 }
