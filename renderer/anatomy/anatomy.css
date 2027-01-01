@@ -1,0 +1,184 @@
+
+*{box-sizing:border-box}
+.anatomy .locator {
+ position:absolute;
+ top:7px;
+ left:8px;
+ z-index:2;
+ display:flex;
+ gap:7px;
+ align-items:baseline;
+ max-width:calc(100% - 16px);
+ padding:4px 9px;
+ background:var(--paper);
+ color:var(--ink);
+ border-radius:8px;
+ pointer-events:none;
+ font-size:13px;
+ line-height:1.5;
+}
+#region {white-space:nowrap}
+#regionHint {font-size:12px;overflow-wrap:anywhere;color:var(--muted)}
+@media(max-width:760px){
+ .anatomy .locator {top:5px;left:6px;gap:5px;font-size:12px;padding:4px 7px}
+}
+
+
+html,body {margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+html {overscroll-behavior-x:none}
+html:has(dialog[open]) {overflow:hidden}
+body.anatomy {font:15px/1.6 var(--ui-font,"Microsoft YaHei",sans-serif);-webkit-tap-highlight-color:transparent}
+.anatomy [hidden] {display:none!important}
+.anatomy main {max-width:1540px;margin:auto;padding:16px 20px}
+.anatomy header,.anatomy .nav,.anatomy .bar,.anatomy .label-tools {display:flex;align-items:center;gap:8px}
+.anatomy header {justify-content:space-between;margin-bottom:14px}
+.anatomy h1 {font-size:clamp(20px,2vw,25px);margin:3px 0 0;line-height:1.35}
+.anatomy h3 {font-size:16px;margin:14px 0 7px}
+.anatomy small,.anatomy footer {color:var(--muted)}
+.anatomy a {color:var(--brand);text-decoration:none}
+.anatomy button,.anatomy select {font:inherit;line-height:1.45;font-size:14px;cursor:pointer;background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 12px;min-height:38px;white-space:nowrap}
+.anatomy button:hover {background:var(--soft)}
+.anatomy button:disabled {opacity:.45;cursor:default}
+.anatomy button.active,.anatomy button.active:hover,.anatomy #expand {background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.anatomy .list-link {font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.anatomy .list-link::before {content:"‹";font-size:22px;line-height:1}
+.anatomy .nav select {max-width:310px;text-overflow:ellipsis;min-width:0}
+.anatomy footer {font-size:12px;margin:16px 0}
+.anatomy summary {cursor:pointer}
+.anatomy .study-grid {display:grid;grid-template-columns:minmax(300px, .85fr) minmax(0,1.3fr);align-items:start;gap:16px}
+.anatomy :is(#preview,#info,dialog) {background:var(--paper);border:1px solid var(--line);border-radius:15px;color:var(--ink)}
+.anatomy #info {min-width:0;padding:16px}
+.anatomy #prompt {font-size:clamp(16px,1.2vw,19px);line-height:1.55;margin:0}
+.anatomy #thumbs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.anatomy #thumbs button,.anatomy #answerButton {padding:0;overflow:hidden;border-radius:8px;background:white;display:block;width:100%;cursor:zoom-in}
+.anatomy #thumbs img,.anatomy #answer {width:100%;height:auto;display:block}
+.anatomy #preview {position:sticky;top:14px;height:clamp(390px,calc(100vh - 155px),920px);overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.anatomy .preview-tools {display:flex;gap:6px;padding:9px 12px 12px}
+.anatomy .preview-tools button {padding:5px 11px;min-height:40px}
+.anatomy #expand {flex:1;font-weight:600}
+.anatomy #previewIn,.anatomy #previewOut {font-size:20px;line-height:1;min-width:40px}
+.anatomy #stage {position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--field),var(--soft))}
+.anatomy #stage canvas {display:block;width:100%;height:100%;touch-action:none}
+.anatomy #stage canvas {cursor:grab}
+.anatomy #stage canvas:active {cursor:grabbing}
+.anatomy #preview #status,.anatomy #scene:has(.locator:not([hidden])) #status {display:none}
+.anatomy #loading {position:absolute;inset:0;background:var(--paper);z-index:5;border:0;color:var(--muted);font-size:15px}
+.anatomy #stage :is(#status,#labels span) {background:var(--paper);color:var(--ink);border-color:var(--line)}
+.anatomy #status {position:absolute;top:8px;left:8px;padding:4px 8px;font-size:13px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.anatomy #status:empty {display:none}
+.anatomy #labels,.anatomy #labels svg {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.anatomy #labels span {position:absolute;transform:translateY(-50%);white-space:nowrap;font-family:"Microsoft YaHei",sans-serif;font-weight:600;padding:0 3px;text-align:center;width:max-content;border-radius:5px;box-shadow:0 1px 3px #1b32272b}
+.anatomy #stage #labels span.exam {background:#fff2da;color:#803107}
+.anatomy #stage #labels span.current {background:#146763;color:#fff}
+.anatomy dialog {margin:auto;padding:0;max-height:94vh;width:min(96vw,1120px);overflow:auto}
+.anatomy dialog::backdrop {background:#11292cbf}
+.anatomy dialog header {background:var(--paper);color:var(--ink);z-index:2;padding:8px 14px;margin:0}
+.anatomy #orig[open] {display:flex;flex-direction:column;overflow:hidden}
+.anatomy #orig #close {position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(17,41,44,.72);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);backdrop-filter:blur(4px)}
+.anatomy #orig #close:hover {background:rgba(17,41,44,.9)}
+.anatomy #orig #reading {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;background:white}
+.anatomy #orig #plate {max-width:none;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.anatomy #orig #plate.zoomed {cursor:zoom-out}
+.anatomy #plate {width:100%;height:auto;display:block}
+.anatomy #model {position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;margin:0;overflow:hidden;overscroll-behavior:contain}
+.anatomy #model[open] {display:grid;grid-template-rows:auto minmax(0,1fr)}
+.anatomy #sheet {height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.anatomy #sheet::-webkit-scrollbar {display:none}
+.anatomy #workspace {height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.anatomy #fullAnswer {max-width:960px;margin:auto;padding:12px 14px max(24px,env(safe-area-inset-bottom))}
+.anatomy .answer-heading {display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.anatomy #fullAnswerButton {width:100%;display:block;padding:0;overflow:hidden;background:white;border-radius:8px;cursor:zoom-in}
+.anatomy #answerImage {display:block;width:100%;height:auto}
+.anatomy #scene {position:relative}
+.anatomy #stage #moreNames {position:absolute;bottom:5px;left:50%;transform:translateX(-50%);min-height:30px;padding:4px 9px;border-radius:16px;font-size:12px;background:var(--paper);color:var(--brand);border-color:var(--brand)}
+.anatomy #stage #moreNames.side {left:6px;transform:none}
+.anatomy #stage #status {white-space:normal;overflow-wrap:anywhere;max-width:55%}
+.anatomy #model header {padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+.anatomy #modelTitle {font-size:clamp(15px,1.5vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anatomy #viewport {display:flex;min-height:0;min-width:0;overflow:hidden}
+.anatomy #scene {flex:1;min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr)}
+.anatomy #drawer {width:clamp(260px,28vw,380px);border-left:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+.anatomy #structures {min-height:0;display:flex;flex-direction:column;height:100%}
+.anatomy .label-tools {padding:10px 8px;gap:6px;flex-shrink:0}
+.anatomy .label-tools button {flex:1;min-width:0;padding:5px;font-size:13px}
+.anatomy #parts {min-height:0;flex:1;overflow:auto;padding:0 8px 8px;overscroll-behavior:contain}
+.anatomy #parts div {display:flex;align-items:center;gap:7px;min-height:41px;border-bottom:1px solid var(--line);padding:3px 4px}
+.anatomy #parts button {min-height:33px;background:transparent;white-space:normal;padding:4px 0;border:0;text-align:left;flex:1;min-width:0}
+.anatomy #parts button:hover {color:var(--brand)}
+.anatomy #parts .pin {flex:none;white-space:nowrap;color:var(--muted);font-size:12px;padding:4px 7px;border:1px solid var(--line)}
+.anatomy #parts .pin[aria-pressed=true] {color:var(--on-brand);background:var(--brand);border-color:var(--brand)}
+.anatomy #parts .exam button:not(.pin)::after {content:"考点";font-size:11px;color:#a43c10;background:#fff0d9;border-radius:4px;margin-left:5px;padding:1px 4px;white-space:nowrap}
+.anatomy #parts .selected {background:var(--soft);border-radius:7px}
+.anatomy #parts .selected button {font-weight:bold}
+.anatomy #parts i {width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.anatomy input {accent-color:var(--brand);width:18px;height:18px;margin:0;flex-shrink:0}
+.anatomy .controls {display:flex;touch-action:pan-y;user-select:none;gap:8px;align-items:center;justify-content:center;padding:10px 12px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.anatomy #layers {display:flex;gap:6px}
+.anatomy #layers button {white-space:normal;line-height:1.35;padding:6px 10px}
+.anatomy .bar {gap:6px}
+.anatomy .bar button {padding:6px 10px}
+
+.anatomy.desk-shell main {max-width:1680px;padding:18px clamp(14px,1.8vw,30px)}
+.anatomy.desk-shell #preview {top:calc(var(--desk-topbar-h,58px) + 14px);height:clamp(360px,calc(100vh - var(--desk-topbar-h,58px) - 145px),1000px)}
+:root[data-theme=dark] .anatomy #stage {background:radial-gradient(ellipse at 50% 45%,#263337,#151c20)}
+:root[data-theme=dark] .anatomy #labels svg polyline,:root[data-theme=dark] .anatomy #landmarks svg path {stroke:#b7d9db}
+@media(max-width:1000px){
+ .anatomy .controls {flex-wrap:wrap;padding:7px 10px;gap:6px}
+ .anatomy #layers,.anatomy .bar {flex:1 1 100%;justify-content:center}
+ .anatomy #layers button,.anatomy .bar button {flex:1;max-width:150px;padding:5px 2px;min-width:0;font-size:13px}
+ .anatomy .bar button:nth-last-child(-n+2) {flex:1.5}
+ .anatomy #arcuate,.anatomy #walls,.anatomy #scapula {flex:1 1 100%;min-height:32px;font-size:13px}
+ .anatomy .study-grid {grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr)}
+ .anatomy #info {padding:12px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .anatomy #viewport {flex-direction:column}
+ .anatomy #drawer {width:100%;height:min(38%,320px);border:0;border-top:1px solid var(--line)}
+ .anatomy .label-tools {padding:6px 8px}
+ .anatomy #parts div {min-height:38px}
+ .anatomy #parts button {font-size:14px}
+ .anatomy .controls {padding-bottom:max(7px,env(safe-area-inset-bottom))}
+}
+@media(max-width:760px){
+ .anatomy main {padding:10px 12px 20px}
+ .anatomy .question {align-items:stretch;flex-direction:column;gap:10px;margin-bottom:10px}
+ .anatomy .nav {display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:5px}
+ .anatomy .nav button,.anatomy .nav select {font-size:13px;padding:7px 4px;max-width:none}
+ .anatomy .study-grid {grid-template-columns:1fr;gap:10px}
+ .anatomy #preview,.anatomy.desk-shell #preview {position:relative;top:0;height:clamp(250px,42vh,405px)}
+ .anatomy .preview-tools {padding:7px 9px 9px;gap:5px}
+ .anatomy .preview-tools button {padding:5px 8px}
+ .anatomy #previewIn,.anatomy #previewOut {min-width:36px}
+ .anatomy #info {padding:10px}
+ .anatomy #thumbs {gap:10px}
+ .anatomy #model header {padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top))}
+ .anatomy #model header button {padding:6px 9px}
+ .anatomy #orig {width:100%;max-width:100%;max-height:96vh}
+ .anatomy #orig #close {top:8px;right:8px;width:34px;height:34px;min-height:34px;font-size:20px}
+ .anatomy #model #layers button,.anatomy #model .bar button {font-size:13px}
+ .anatomy #model .bar button {min-width:0}
+ .anatomy #fullAnswer {padding:10px 10px 22px}
+}
+@media(max-width:600px){
+ .anatomy #thumbs {grid-template-columns:1fr}
+ .anatomy #prompt {font-size:16px}
+ .anatomy #model .bar,.anatomy #model #layers {gap:4px}
+ .anatomy #model #layers button,.anatomy #model .bar button {font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .anatomy #model header {padding:4px 10px}
+ .anatomy #model header button {min-height:30px;padding:3px 8px;font-size:13px}
+ .anatomy #model .controls {padding:4px 8px;gap:5px}
+ .anatomy #model .controls:has(#walls:not([hidden])) #walls {flex:0 0 100px;max-width:100px}
+ .anatomy #model .controls:has(#walls:not([hidden])) #layers,.anatomy #model .controls:has(#walls:not([hidden])) .bar {flex:1 1 32%}
+ .anatomy #model #layers,.anatomy #model .bar {flex:1 1 45%;gap:4px}
+ .anatomy #model .controls button,.anatomy #model .controls select {font-size:12px;padding:4px;min-height:32px}
+ .anatomy #drawer {width:min(36vw,285px)}
+ .anatomy #drawer .label-tools {padding:4px;gap:4px}
+ .anatomy #drawer .label-tools button {font-size:12px;min-height:33px;padding:2px}
+ .anatomy #drawer #parts div {min-height:33px;padding:1px 2px;gap:4px}
+ .anatomy #model .bar button {white-space:nowrap}
+ .anatomy #preview {height:clamp(235px,65vh,340px)}
+ .anatomy .study-grid {grid-template-columns:minmax(210px,1fr) minmax(0,1.5fr)}
+ .anatomy #thumbs {grid-template-columns:repeat(2,minmax(0,1fr))}
+}

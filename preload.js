@@ -264,7 +264,7 @@ window.addEventListener('mouseup', e => { if (e.button === 3) history.back(); el
     startModel:(index,vision)=>action('start',Number(index),!!vision), stopModel:()=>action('stop'),
     finish:()=>action('finish'), choose:index=>ipcRenderer.invoke('local-ai:choose',Number(index)),
     run:(index,id,prompt)=>ipcRenderer.send('local-ai:run',Number(index),String(id),String(prompt),null),
-    readImage:(index,id,image)=>ipcRenderer.send('local-ai:run',Number(index),String(id),'',String(image)),
+    readImage:(index,id,image,prompt='')=>ipcRenderer.send('local-ai:run',Number(index),String(id),String(prompt||''),String(image)),
     onReply:callback=>{localReply=callback;},
     settings:()=>ipcRenderer.invoke('local-ai:settings'),
     configure:value=>ipcRenderer.invoke('local-ai:configure',value)

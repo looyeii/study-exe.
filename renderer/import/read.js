@@ -74,27 +74,40 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
   }
   async function scan(canvas,label,lastPage=true,report=()=>{}){
     const localVision=!!vision&&!cloud;
-    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    let working=localVision?autoDeskewCanvas(canvas):canvas;
+    const ctx=working.getContext('2d',{willReadFrequently:true});
     const blocks=[];
     let dark=0;
     const sample=document.createElement('canvas');sample.width=sample.height=32;
-    const sc=sample.getContext('2d');sc.drawImage(canvas,0,0,32,32);
+    const sc=sample.getContext('2d');sc.drawImage(working,0,0,32,32);
     const rgb=sc.getImageData(0,0,32,32).data;
     for(let i=0;i<rgb.length;i+=4)if(rgb[i]+rgb[i+1]+rgb[i+2]<255)dark++;
     if(dark>700&&!cloud&&!localVision){
       ctx.globalCompositeOperation='difference';ctx.fillStyle='white';
-      ctx.fillRect(0,0,canvas.width,canvas.height);ctx.globalCompositeOperation='source-over';
+      ctx.fillRect(0,0,working.width,working.height);ctx.globalCompositeOperation='source-over';
     }
-    const columns=localVision?splitTwoColumns(canvas):[canvas];
+    const rawColumns=localVision?splitTwoColumns(working):[working];
+    const columns=localVision?rawColumns.map(col=>{
+      const trimmed=trimPageMargins(col);
+      if(trimmed!==col&&col!==working)col.width=1;
+      return trimmed;
+    }).filter(Boolean):rawColumns;
+    if(!columns.length){if(working!==canvas)working.width=1;canvas.width=1;return '';}
     let doneHeight=0;
     const totalHeight=columns.reduce((sum,col)=>sum+col.height,0)||1;
     for(let colIndex=0;colIndex<columns.length;colIndex++){
       const col=columns[colIndex];
       const colCtx=col.getContext('2d',{willReadFrequently:true});
-      const scale=vision?Math.min(1,(cloud?1450:1024)/col.width):1;
+      const targetW=localVision?adaptiveVisionWidth(col,1024):1450;
+      const scale=vision?Math.min(1,(cloud?1450:targetW)/col.width):1;
       const stride=vision?Math.floor((cloud?900:680)/scale):1920;
+      const pageFigures=localVision?detectPageFigures(colCtx,col.width,col.height):[];
+      const usedFigures=new Set();
       let previousPad=0;
+      const approxBlocks=Math.max(1,Math.ceil(col.height/stride));
+      let blockIdx=0;
       for(let y=0;y<col.height;){
+        blockIdx++;
         let crowded=false;
         let end=Math.min(col.height,y+stride);
         if(end<col.height){
@@ -112,22 +125,37 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
           crowded=best>0;
         }
         const pct=Math.floor(100*(doneHeight+y)/totalHeight);
-        status(label+(columns.length>1?(colIndex?' · 右栏':' · 左栏'):'')+(vision?' · AI 读图 ':' · 识别文字 ')+pct+'%');
+        const colTag=columns.length>1?(colIndex?' · 右栏':' · 左栏'):'';
+        status(label+colTag+(vision?' · AI 读图 ('+blockIdx+'/'+Math.max(blockIdx,approxBlocks)+'块) ':' · OCR 识别 ')+pct+'%');
         const tile=document.createElement('canvas');
         const pad=vision&&crowded?Math.ceil((cloud?100:72)/scale):!vision&&crowded?Math.ceil(col.width*.035):0;
         const start=Math.max(0,y-previousPad),stop=Math.min(col.height,end+pad);
         previousPad=pad;
         tile.width=Math.max(1,Math.round(col.width*scale));tile.height=Math.max(1,Math.round((stop-start)*scale));
         tile.getContext('2d').drawImage(col,0,start,col.width,stop-start,0,0,tile.width,tile.height);
-        if(localVision)enhanceForLocalVision(tile);
-        const isLastTile=lastPage&&colIndex===columns.length-1&&end===col.height;
-        blocks.push(vision?await vision(tile,{last:isLastTile}):await recognize(tile,y-start,end-start));
+        if(localVision){
+          const ink=tileInkStats(tile);
+          if(!ink.hasInk){tile.width=1;y=end;report((doneHeight+y)/totalHeight);continue;}
+          enhanceForLocalVision(tile);
+          const tileFigs=[];
+          for(let fi=0;fi<pageFigures.length;fi++){
+            if(usedFigures.has(fi))continue;
+            const fig=pageFigures[fi],mid=(fig.top+fig.bottom)/2;
+            if(mid>=start&&mid<=stop){usedFigures.add(fi);tileFigs.push(fig.data);}
+          }
+          const isLastTile=lastPage&&colIndex===columns.length-1&&end===col.height;
+          blocks.push(await vision(tile,{last:isLastTile,hasColor:ink.hasColor,figures:tileFigs}));
+        }else{
+          const isLastTile=lastPage&&colIndex===columns.length-1&&end===col.height;
+          blocks.push(vision?await vision(tile,{last:isLastTile}):await recognize(tile,y-start,end-start));
+        }
         tile.width=1;
         y=end;report((doneHeight+y)/totalHeight);
       }
       doneHeight+=col.height;
-      if(col!==canvas)col.width=1;
+      if(col!==working&&col!==canvas)col.width=1;
     }
+    if(working!==canvas)working.width=1;
     canvas.width=1;
     // Constrain OCR glyph repairs to explicit chemical, temperature, and microbiological contexts.
     let out=(localVision?mergeOverlappingBlocks(blocks):blocks.join('\n'))
@@ -175,7 +203,7 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
         if(cached){pages.push(cached);progress(n-start+1,total);continue;}
         const p=await pdf.getPage(n), lines=[];
         let prev;
-        if(!force&&!vision)for(const it of (await p.getTextContent()).items){
+        if(!force&&!cloud)for(const it of (await p.getTextContent()).items){
           if(!it.str?.trim())continue;
           const [x,y]=it.transform.slice(4);
           if(!prev||Math.abs(prev.y-y)>Math.max(2,it.height*.5)||x<prev.x-3)lines.push('');
@@ -184,7 +212,9 @@ async function readDocument(file, status, range='', force=false, vision=null, cl
           prev={x,y,end:x+it.width};
         }
         let text=lines.join('\n');
-        const ocr=!!vision||force||text.replace(/[\s\d\W]/g,'').length+(text.match(/[一-龥]/g)||[]).length<10;
+        const cleanNative=!force&&!cloud&&isCleanNativePdfText(text);
+        if(cleanNative)status(label+' · 原生文字层秒提');
+        const ocr=!cleanNative&&(!!vision||force||text.replace(/[\s\d\W]/g,'').length+(text.match(/[一-龥]/g)||[]).length<10);
         if(ocr){
           const v=p.getViewport({scale:1});
           const scale=Math.min(cloud?4:3,(cloud?2400:2160)/v.width,Math.sqrt((cloud?8500000:6500000)/(v.width*v.height)));
@@ -479,4 +509,197 @@ function mergeOverlappingBlocks(blocks){
   out.push(...lines.slice(cut));
  }
  return out.join('\n');
+}
+
+// Check if native PDF text layer is clean and complete enough to skip vision rasterization.
+function isCleanNativePdfText(text){
+ if(!text||/[\uE000-\uF8FF\uFFFD]/.test(text))return false;
+ const compact=text.replace(/\s+/g,'');
+ if(compact.length<30)return false;
+ const cjkOrAlpha=(compact.match(/[一-龥A-Za-z]/g)||[]).length;
+ if(cjkOrAlpha<26)return false;
+ const readable=(compact.match(/[一-龥A-Za-z0-9.,;:!?()[\]{}<>'"“”‘’、，。；：！？（）【】《》＋－±×÷=/%°℃—\-_]/g)||[]).length;
+ return readable/compact.length>=0.72;
+}
+
+// Fast projection-based deskew (-5.5 to +5.5 deg) for tilted camera photos.
+function autoDeskewCanvas(canvas){
+ const w=canvas.width,h=canvas.height;
+ if(w<320||h<320)return canvas;
+ const sw=Math.min(220,w),scale=sw/w,sh=Math.max(64,Math.round(h*scale));
+ if(sh>900)return canvas;
+ const small=document.createElement('canvas');
+ small.width=sw;small.height=sh;
+ const sctx=small.getContext('2d',{willReadFrequently:true});
+ sctx.drawImage(canvas,0,0,sw,sh);
+ const rgba=sctx.getImageData(0,0,sw,sh).data;
+ small.width=1;
+ const pts=[];
+ for(let y=4;y<sh-4;y+=2){
+  const row=y*sw;
+  for(let x=4;x<sw-4;x+=2){
+   const off=(row+x)*4;
+   if(((rgba[off]+2*rgba[off+1]+rgba[off+2])>>2)<165)pts.push(x-sw/2,y-sh/2);
+  }
+ }
+ if(pts.length<160||pts.length>sw*sh)return canvas;
+ const evalAngle=deg=>{
+  const rad=deg*Math.PI/180,sin=Math.sin(rad),cos=Math.cos(rad);
+  const hist=new Int32Array(sh);
+  const half=sh>>1;
+  for(let i=0;i<pts.length;i+=2){
+   const ry=Math.round(-pts[i]*sin+pts[i+1]*cos)+half;
+   if(ry>=0&&ry<sh)hist[ry]++;
+  }
+  let energy=0;
+  for(let i=1;i<sh;i++){const d=hist[i]-hist[i-1];energy+=d*d;}
+  return energy;
+ };
+ const baseScore=evalAngle(0);
+ if(baseScore<=0)return canvas;
+ let bestAngle=0,bestScore=baseScore;
+ for(let deg=-5.5;deg<=5.5;deg+=0.5){
+  if(deg===0)continue;
+  const s=evalAngle(deg);
+  if(s>bestScore){bestScore=s;bestAngle=deg;}
+ }
+ if(Math.abs(bestAngle)<1||bestScore<baseScore*1.22)return canvas;
+ const out=document.createElement('canvas');
+ out.width=w;out.height=h;
+ const octx=out.getContext('2d',{willReadFrequently:true});
+ octx.fillStyle='white';octx.fillRect(0,0,w,h);
+ octx.save();
+ octx.translate(w/2,h/2);
+ octx.rotate(-bestAngle*Math.PI/180);
+ octx.drawImage(canvas,-w/2,-h/2);
+ octx.restore();
+ return out;
+}
+
+// Tightly crop outer blank margins to speed up ViT encoding and sharpen glyphs; returns null on blank pages.
+function trimPageMargins(canvas){
+ const w=canvas.width,h=canvas.height;
+ if(w<120||h<120)return canvas;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const data=ctx.getImageData(0,0,w,h).data;
+ let minX=w,minY=h,maxX=-1,maxY=-1,hits=0;
+ const step=Math.max(2,Math.min(6,Math.floor(Math.min(w,h)/180)));
+ for(let y=0;y<h;y+=step){
+  const row=y*w;
+  for(let x=0;x<w;x+=step){
+   const off=(row+x)*4,r=data[off],g=data[off+1],b=data[off+2];
+   const luma=(r+2*g+b)>>2,chroma=Math.max(r,g,b)-Math.min(r,g,b);
+   if(luma<220||chroma>38){
+    hits++;
+    if(x<minX)minX=x;if(x>maxX)maxX=x;
+    if(y<minY)minY=y;if(y>maxY)maxY=y;
+   }
+  }
+ }
+ if(hits<6||maxX<minX||maxY<minY)return null;
+ const pad=16;
+ const x0=Math.max(0,minX-pad),y0=Math.max(0,minY-pad);
+ const x1=Math.min(w,maxX+pad),y1=Math.min(h,maxY+pad);
+ const cw=x1-x0,ch=y1-y0;
+ if(cw>=w*.94&&ch>=h*.94)return canvas;
+ if(cw<48||ch<32)return canvas;
+ const out=document.createElement('canvas');
+ out.width=cw;out.height=ch;
+ const octx=out.getContext('2d',{willReadFrequently:true});
+ octx.fillStyle='white';octx.fillRect(0,0,cw,ch);
+ octx.drawImage(canvas,x0,y0,cw,ch,0,0,cw,ch);
+ return out;
+}
+
+// Lower vision target width on large-font single-question screenshots to halve ViT tokens without losing clarity.
+function adaptiveVisionWidth(canvas,maxW){
+ const w=canvas.width,h=canvas.height;
+ if(w<=768)return maxW;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const sampleH=Math.min(h,900),data=ctx.getImageData(0,0,w,sampleH).data;
+ const runs=[];
+ let run=0;
+ const minRowHits=Math.max(3,Math.floor(w/160));
+ for(let y=0;y<sampleH;y+=2){
+  let rowHits=0;
+  const row=y*w;
+  for(let x=8;x<w-8;x+=6){
+   const off=(row+x)*4;
+   if(((data[off]+2*data[off+1]+data[off+2])>>2)<175)rowHits++;
+  }
+  if(rowHits>=minRowHits)run+=2;
+  else if(run>0){if(run>=8&&run<=120)runs.push(run);run=0;}
+ }
+ if(runs.length>=2){
+  runs.sort((a,b)=>a-b);
+  const med=runs[runs.length>>1];
+  if(med/w>=0.036)return Math.min(maxW,768);
+ }
+ return maxW;
+}
+
+// Measure ink presence (to skip blank tiles) and color marks (to switch between zero-hint and color-answer prompt).
+function tileInkStats(canvas){
+ const w=canvas.width,h=canvas.height;
+ const data=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+ let ink=0,color=0,samples=0;
+ for(let i=0;i<data.length;i+=32){
+  const r=data[i],g=data[i+1],b=data[i+2];
+  const luma=(r+2*g+b)>>2,mx=Math.max(r,g,b),mn=Math.min(r,g,b),ch=mx-mn;
+  samples++;
+  if(luma<215||ch>38)ink++;
+  if((ch>=48&&luma<175&&ch*100>=mx*30)||(ch>=42&&luma>=165&&mx>=185))color++;
+ }
+ return {hasInk:samples>0&&ink>=Math.max(5,samples*0.0012),hasColor:color>=Math.max(6,samples*0.0008)};
+}
+
+// 2D bounding-box figure detector for medical diagrams/charts (avoids full-width banner cuts and highlight lines).
+function detectPageFigures(ctx,w,h){
+ try{
+  if(w<180||h<180)return [];
+  const bh=12,nb=Math.ceil(h/bh),step=4;
+  const data=ctx.getImageData(0,0,w,h).data;
+  const colorRow=new Uint32Array(nb),toneRow=new Uint32Array(nb);
+  const minXBand=new Int32Array(nb).fill(w),maxXBand=new Int32Array(nb).fill(-1);
+  for(let y=0;y<h;y+=step){
+   const b=Math.min(nb-1,(y/bh)|0),row=y*w;
+   for(let x=0;x<w;x+=step){
+    const i=(row+x)<<2,r=data[i],g=data[i+1],bl=data[i+2];
+    const mx=Math.max(r,g,bl),mn=Math.min(r,g,bl),ch=mx-mn,luma=(r+2*g+bl)>>2;
+    const isGraphicColor=ch>55&&luma<225&&!(luma>185&&g>200&&r>200&&bl<140);
+    const isMidTone=ch<=55&&luma>=75&&luma<=195;
+    if(isGraphicColor||isMidTone){
+     if(isGraphicColor)colorRow[b]++;else toneRow[b]++;
+     if(x<minXBand[b])minXBand[b]=x;
+     if(x>maxXBand[b])maxXBand[b]=x;
+    }
+   }
+  }
+  const rowSamples=(w/step)*(bh/step);
+  const figs=[];
+  let s=-1;
+  for(let b=0;b<=nb;b++){
+   const hit=b<nb&&(colorRow[b]>rowSamples*0.09||toneRow[b]>rowSamples*0.22);
+   if(hit&&s<0)s=b;
+   else if(!hit&&s>=0){
+    const top=Math.max(0,s*bh-6),bottom=Math.min(h,b*bh+6),fh=bottom-top;
+    if(fh>=58&&fh<=h*0.68){
+     let lx=w,rx=-1;
+     for(let k=s;k<b;k++){if(minXBand[k]<lx)lx=minXBand[k];if(maxXBand[k]>rx)rx=maxXBand[k];}
+     lx=Math.max(0,lx-10);rx=Math.min(w,rx+10);
+     const fw=rx-lx;
+     if(fw>=72&&fw/fh<=6.5){
+      const scale=Math.min(1,768/fw);
+      const c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(fw*scale));c.height=Math.max(1,Math.round(fh*scale));
+      c.getContext('2d').drawImage(ctx.canvas,lx,top,fw,fh,0,0,c.width,c.height);
+      figs.push({top,bottom,data:c.toDataURL('image/jpeg',0.86)});
+      c.width=1;
+     }
+    }
+    s=-1;
+   }
+  }
+  return figs.slice(0,8);
+ }catch{return [];}
 }

@@ -167,10 +167,11 @@ async function review(plan,items,file,text,action){
 
  function mount(area){
   let p=savedProvider('import-cloud-provider');
-  area.insertAdjacentHTML('beforeend','<div id="cloud" hidden><small id="fee"></small><label>服务平台<select id="provider">'+profiles.map(v=>'<option>'+v[0]+'</option>').join('')+'</select></label><label>模型 ID<input id="remoteModel" autocomplete="off"></label><button type="button" id="keyEdit"></button><details id="keyHelp"><summary id="keyTitle"></summary><ol id="guide"></ol><a id="apply">前往官方申请页面 ↗</a></details></div>');
+  area.insertAdjacentHTML('beforeend','<div id="cloud" hidden><small id="fee"></small><label>服务平台<select id="provider">'+profiles.map(v=>'<option>'+v[0]+'</option>').join('')+'</select></label><label>模型 ID<input id="remoteModel" autocomplete="off"></label><button type="button" id="keyEdit"></button><details id="keyHelp"><summary id="keyTitle"></summary><ol id="guide"></ol><a id="apply">前往官方申请页面 ↗</a></details></div>'+
+    '<details id="cloudAddons" class="compact-details"><summary>可选云端增强（云端复核 / AI 解析）</summary><div id="cloudAddonsBody"><label class="inline-check"><input type="checkbox" id="aiExplain"> 生成 AI 解析</label><small id="explainHint">勾选后用云端模型核对答案并生成解析（会发送识别后的题目与答案，可能计费）。</small></div></details>');
+  const addonsBody=$('#cloudAddonsBody');
   $('#cloud').insertAdjacentHTML('beforeend','<div id="retryConfig"><label><input type="checkbox" id="retryParts" checked> 异常题自动重识别</label><small>每题或图块最多重试一次，可能收费。</small></div>');
   $('#cloud').insertAdjacentHTML('afterbegin','<small id="directHint" hidden>图片和 PDF 直接发送给云端视觉模型，请选择支持读图的模型。</small>');
-  $('#cloud').insertAdjacentHTML('beforebegin','<label><input type="checkbox" id="aiExplain"> AI 解析</label><small id="explainHint">默认跳过原文解析。勾选后用下方云端模型核对答案并生成解析。本地识别也会上传题干、选项和答案，可能收费。原答案保留。</small>');
   $('#aiExplain').onchange=sync;
   $('#file')?.addEventListener('change',sync);
   $('#cloud').insertAdjacentHTML('beforeend','<div id="deepseekThink"><label><input type="checkbox" id="useThinking"> 深度思考</label><small>适用于识别和 AI 解析，可能增加耗时及费用。</small></div>');
@@ -199,7 +200,8 @@ async function review(plan,items,file,text,action){
    if(p!==2)localStorage.setItem('import-general-provider',String(p));
    update()};
   field.oninput=()=>{models[p]=field.value.trim();localStorage.setItem('import-model-'+p,models[p])};
-  $('#keyEdit').onclick=()=>CloudImport.edit(p);update();mountReview(area);
+  $('#keyEdit').onclick=()=>CloudImport.edit(p);update();mountReview(addonsBody||area);
+  if($('#cloudAddons')&&(localStorage.getItem('import-audit-on')==='1'||$('#aiExplain')?.checked))$('#cloudAddons').open=true;
  }
  function isVisual(){
    const file=$('#file')?.files[0];

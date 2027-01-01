@@ -3,8 +3,9 @@ const recognitionAbout=(()=>{
  function mount(root){
    const footer=root.querySelector('#privacy');
    if(!footer)return;
+   const btnTarget=footer.querySelector('#privacyHead')||footer;
+   btnTarget.insertAdjacentHTML('beforeend','<button type="button" id="recognitionAbout" class="about-entry">识别架构与原理</button>');
    footer.insertAdjacentHTML('beforeend',
-    '<button type="button" id="recognitionAbout" class="about-entry">关于识别架构与原理</button>'+
     '<dialog id="recognitionDialog" class="recognition-dialog"><div class="about-header"><h2>关于识别架构与原理</h2><button type="button" id="closeRecognition" aria-label="关闭">×</button></div>'+
     '<h3>运行架构</h3><div class="architecture" role="img" aria-label="文档在电脑预处理，分别进入本地识别或者云端识别，结果在电脑合并并保存">'+
     '<div class="arch-box arch-main">文件、网页或粘贴文字</div><div class="arch-arrow">↓</div><div class="arch-box">文字提取 · PDF 渲染 · 高清分块</div><div class="arch-arrow">↓</div>'+

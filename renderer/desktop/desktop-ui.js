@@ -30,6 +30,7 @@
     psychWrong: '/medpsych/bank.html?mode=mistakes',
     geneCheck: '/genetics/checklist.html',
     geneRecall: '/genetics/recall.html',
+    anatomyCheck: '/anatomy/checklist.html',
     englishCheck: '/medenglish/checklist.html',
     englishClass: '/medenglish/b-class.html'
   };
@@ -62,6 +63,13 @@
       links: [
         { key: 'checklist', label: '复习清单', href: PATH.geneCheck, hint: '26 级讲义' },
         { key: 'recall', label: '往年回忆题', href: PATH.geneRecall, hint: '130 题' }
+      ]
+    },
+    anatomy: {
+      key: 'anatomy', name: '局部解剖学', en: 'Regional Anatomy',
+      accent: 'var(--brand)', hub: PATH.checklist,
+      links: [
+        { key: 'checklist', label: '标本指认', href: PATH.anatomyCheck, hint: '39 题' }
       ]
     },
     english: {
@@ -126,6 +134,10 @@
       courseKey = 'gene';
       if (path.includes('recall')) { key = 'recall'; navKey = 'checklist'; courseLink = 'recall'; label = '往年回忆题'; group = '医学遗传学'; }
       else { key = 'checklist'; navKey = 'checklist'; courseLink = 'checklist'; label = '复习清单'; group = '医学遗传学'; }
+    } else if (path.includes('/anatomy/')) {
+      courseKey = 'anatomy';
+      key = 'checklist'; navKey = 'checklist'; courseLink = 'checklist';
+      label = '标本指认'; group = '局部解剖学';
     } else if (path.includes('/medenglish/')) {
       courseKey = 'english';
       key = 'checklist'; navKey = 'checklist'; group = '医学英语';
@@ -441,6 +453,7 @@
       { group: '医学心理学', label: '错题集', sub: '重做医学心理学错题', href: PATH.psychWrong, icon: 'mistakes', kw: 'xinli 心理学 错题 重做' },
       { group: '医学遗传学', label: '复习清单', sub: '26 级自学讲义', href: PATH.geneCheck, icon: 'checklist', kw: 'yichuan 遗传学 医学遗传学 讲义 复习' },
       { group: '医学遗传学', label: '往年回忆题', sub: '130 道按考法合并', href: PATH.geneRecall, icon: 'bank', kw: 'yichuan 遗传学 回忆题 往年' },
+      { group: '局部解剖学', label: '标本指认', sub: '39 题 · 三维图解', href: PATH.anatomyCheck, icon: 'checklist', kw: 'anatomy jiejie 局解 局部解剖学 标本 指认 三维 3D' },
       { group: '医学英语', label: '大二上B班', sub: '词汇 · 构词法', href: PATH.englishClass, icon: 'checklist', kw: 'medical english yingyu 医学英语 大二上B班 单词 词汇 构词法' },
       { group: '操作', label: resolvedTheme() === 'dark' ? '切换至浅色外观' : '切换至深色外观', sub: '切换明暗主题', action: 'theme', icon: resolvedTheme() === 'dark' ? 'sun' : 'moon', kw: 'theme zhuti 主题 深色 浅色 外观 夜间' },
       { group: '操作', label: '收起 / 展开侧栏', sub: 'Ctrl + B', action: 'sidebar', icon: 'panel', kw: 'sidebar 侧栏 侧边栏 折叠 收起' },

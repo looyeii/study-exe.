@@ -40,7 +40,7 @@ async function downloadWebImages(imageUrls,media,onProgress){
  await Promise.all(workers);
  return {ok,failed};
 }
-let db,book,progress,idx=0,view=[],session=[],attempts={},clearedInSession=new Set(),pointer=0,choices=[],redo=false,recite=false,shuffled=false,token='',source='',method='file',preferWebCapture=false;
+let db,book,progress,idx=0,view=[],session=[],attempts={},clearedInSession=new Set(),pointer=0,choices=[],redo=false,recite=false,shuffled=false,token='',source='',method='file';
 const path=id=>'/local.html?id='+encodeURIComponent(id);
 const key=id=>'bank-run:'+id;
 const saved=id=>JSON.parse(localStorage.getItem(key(id))||'{}');
@@ -470,33 +470,104 @@ function adoptJsonBook(obj,media){
  });
  return normalizeQuestions(items);
 }
+function attachVisionFigures(rawFigures,media){
+ if(!Array.isArray(rawFigures)||!rawFigures.length)return [];
+ return rawFigures.filter(isImageUrl).map(data=>{
+   const id=nextImageTag(media);
+   media[id]=data;
+   return {id,data};
+ });
+}
+function normalizeVisionTranscript(rawText){
+ let s=String(rawText||'')
+   .replace(/[Ａ-Ｈ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0))
+   .replace(/(^|\s)([A-H])．/gm,'$1$2. ')
+   .replace(/([ \t]{2,}|\t)([B-H][.、)）]\s*)/g,'\n$2')
+   .replace(/([^\n])\s+([B-H]\.\s+)/g,'$1\n$2');
+ const CIRC='①②③④⑤⑥⑦⑧',LET='ABCDEFGH';
+ const blocks=s.split(/\n{2,}/).map(block=>{
+   if(/(?:^|\n)\s*[A-E][.、)）:：]/m.test(block))return block;
+   const hits=block.match(/[①-⑧]/g)||[];
+   if(hits.length<2||!block.includes('①')||!block.includes('②'))return block;
+   let out=block;
+   for(let i=0;i<CIRC.length;i++){
+     out=out.replace(new RegExp('(?:^|\\s+)'+CIRC[i]+'\\s*','gm'),(_,off)=>off===0?LET[i]+'. ':'\n'+LET[i]+'. ');
+   }
+   return out;
+ });
+ return blocks.join('\n\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function refineVisionItems(items,rawVisionText){
+ if(!Array.isArray(items)||!items.length)return;
+ const tailLine=String(rawVisionText||'').split(/\r?\n/).map(v=>v.trim()).filter(Boolean).pop()||'';
+ if(items.length>=2&&items.filter(q=>q.answer).length===1&&items[items.length-1].answer&&/^(?:参考|正确)?答案[：:\s]*[A-Ha-h对错√×]+[。.]?$/.test(tailLine)){
+   items[items.length-1].answer='';
+   items[items.length-1].check=['读图疑似补写答案已清除',items[items.length-1].check].filter(Boolean).join(' · ');
+ }
+ for(const q of items){
+   if(q.options?.length>=2&&!q.answer&&q.stem){
+     const maxCode=64+Math.min(8,q.options.length);
+     const validAns=raw=>{
+       const up=raw.toUpperCase().replace(/\s+/g,'');
+       if(!up||up.length>q.options.length)return '';
+       const uniq=[...new Set(up.split(''))].sort();
+       return uniq.every(ch=>ch.charCodeAt(0)>=65&&ch.charCodeAt(0)<=maxCode)?uniq.join(''):'';
+     };
+     let extracted='';
+     const nextStem=q.stem
+       .replace(/([（(])\s*([A-Ha-h]{1,6})\s*([)）])/g,(m,l,ans,r)=>{
+         const ok=!extracted&&validAns(ans);
+         if(!ok)return m;
+         extracted=ok;return l+' '+r;
+       })
+       .replace(/_{2,}\s*([A-Ha-h]{1,6})\s*_{2,}/g,(m,ans)=>{
+         const ok=!extracted&&validAns(ans);
+         if(!ok)return m;
+         extracted=ok;return '______';
+       });
+     if(extracted){
+       q.stem=clean(nextStem);
+       q.answer=extracted;
+       if(extracted.length>1&&q.type===types[0])q.type=types[1];
+     }
+   }
+   if(q.answer&&!q.check)q.check='读图答案请核对';
+ }
+}
+function isAutoPlaceholderTitle(title){
+ const t=clean(title);
+ return !t||/^(?:截图-\d+|wechat-\d+|image|img[_-]?\d+|批量导入题库|scan[_-]?\d+)$/i.test(t);
+}
 function importForm(){
  const template=JSON.parse(localStorage.getItem('import-format')||'{}');
+ const hasCustomRule=!!(template.delim||template.marker);
  page(back+'<h1>导入题库</h1><div class="row tabs">'+['文件','网址','粘贴'].map((s,i)=>btn('via'+i,s,method===['file','url','paste'][i])).join('')+
- '</div><section class="pane">'+(method==='file'?'<label class="pick" id="fileDrop">'+(desktopImport?'选择或拖入题库文件':'选择题库文件')+'<input type="file" id="file" '+(desktopImport?'multiple ':'')+'accept=".doc,.docx,.json,.txt,.pdf,application/pdf,image/*"></label><small>Word (.doc / .docx) · PDF · 图片 · TXT · JSON'+(desktopImport?' · 支持多选':'')+'</small>'+(desktopImport?'<div class="row"><button type="button" id="clipImage">导入剪贴板截图</button></div>':'')+'<small id="fileCount"></small><details id="pdfOptions" hidden><summary>PDF 页码</summary><label>页码范围<input id="pages" placeholder="默认全部，如 1-5"></label><label><input type="checkbox" id="force"> 忽略 PDF 文字层，按图片识别</label></details>':
- method==='url'?'<label>'+(window.FojiaoCache?'网址、公众号链接或分享链接':'公开网址或公众号文章链接')+'<input id="url" type="text" inputmode="url" placeholder="'+(window.FojiaoCache?'https://、微信公众号链接或分享链接':'https:// 公开网址或微信公众号文章链接')+'"></label><div id="wxUrlBox" class="wx-url-box" hidden><small id="wxUrlStatus">已识别微信公众号文章链接，支持正文、表格答案、隐藏答案与题图自动提取。</small>'+(window.BankFiles?.capturePage?'<button type="button" id="wxCaptureBtn">在内置页面打开并提取</button>':'')+'</div>':
- '<label>题目原文<textarea id="raw" rows="10" placeholder="1. 下列哪项正确？&#10;A. 选项一&#10;B. 选项二&#10;答案：A&#10;">'+esc(source)+'</textarea></label>')+
- '<div id="models"></div>'+input('题库名称','name',book.title)+'<details><summary>自定义识别规则</summary>'+(method==='url'?'<label><input type="checkbox" id="webFilter" checked> 过滤导航和推广</label>':'')+input('题目分隔符','delimiter',template.delim)+input('答案标记','marker',template.marker)+'<label><input type="checkbox" id="remember" '+(template.delim||template.marker?'checked':'')+'> 记住这组规则</label></details>'+
- btn('preview','解析并预览',true)+'<small id="ocrBackendStatus" role="status"></small></section><footer id="privacy"><section><h2>本地识别</h2><p>标准识别（PaddleOCR）在本机运行，自动选择可用计算设备。本地 Qwen 支持按需下载文字及视觉模型，也可选择自定义 GGUF 或本机 AI 服务。安装所需组件后可以离线识别本地 Word、TXT、PDF 与图片。未启用云端服务时，题目、图片和识别结果不会上传至模型服务商，未登录或暂停同步时，题库保存在本机。开启账号自动同步后，已保存的题库内容（含图片）将通过个人云题库在设备之间同步。导入网址、下载模型、检查更新和云端识别需联网。</p></section><section><h2>云端识别</h2><p>云端识别、复核和 AI 解析直连官方接口或所选自定义服务。经你确认后，应用会将相关文字、图片或所选 PDF 页面发送至所选服务平台。使用魔搭、OpenRouter 等平台时，平台可能将内容转交实际模型提供方。每轮复核都会重新发送材料，数据处理和计费以服务商公布的规则为准。</p></section><section><h2>特别声明</h2><p>请妥善保管设备、密钥和导出文件，上传前移除个人信息及其他敏感内容。仅使用有权处理的资料，遵守所在地法律法规及本校有关考试、学术诚信和资料保密的规定。不得在未获许可的考试中使用本应用，也不得擅自上传或传播保密试题。识别结果仅供学习参考，请对照原文核实。</p></section></footer>');
+ '</div><section class="pane">'+(method==='file'?'<div class="file-pick-wrap"><label class="pick" id="fileDrop">'+(desktopImport?'选择或拖入题库文件':'选择题库文件')+'<input type="file" id="file" '+(desktopImport?'multiple ':'')+'accept=".doc,.docx,.json,.txt,.pdf,application/pdf,image/*"></label><div class="file-pick-bar"><small>Word · PDF · 图片 · TXT · JSON'+(desktopImport?'（可多选）':'')+'</small>'+(desktopImport?'<button type="button" id="clipImage">粘贴剪贴板截图</button>':'')+'</div><small id="fileCount"></small><div id="pdfOptions" class="pdf-inline-bar" hidden><label>PDF 页码<input id="pages" placeholder="全部，如 1-5"></label><label><input type="checkbox" id="force"> 强制按图片扫描</label></div></div>':
+ method==='url'?'<label>'+(window.FojiaoCache?'网址、公众号链接或分享链接':'公开网址或公众号文章链接')+'<input id="url" type="text" inputmode="url" placeholder="'+(window.FojiaoCache?'https://、微信公众号链接或分享链接':'https:// 公开网址或微信公众号文章链接')+'"></label><small id="wxUrlStatus" class="url-hint" hidden></small>':
+ '<label>题目原文<textarea id="raw" rows="9" placeholder="1. 下列哪项正确？&#10;A. 选项一&#10;B. 选项二&#10;答案：A&#10;">'+esc(source)+'</textarea></label>')+
+ '<div id="models"></div><label>题库名称<input id="name" value="'+esc(book.title)+'" placeholder="留空自动按文件名或题目内容命名"></label><details id="ruleDetails" class="compact-details"'+(hasCustomRule?' open':'')+'><summary>自定义分隔符与过滤规则（可选）</summary>'+(method==='url'?'<label class="inline-check"><input type="checkbox" id="webFilter" checked> 自动过滤网页导航和推广</label>':'')+'<div class="rule-grid">'+input('题目分隔符','delimiter',template.delim)+input('答案标记','marker',template.marker)+'</div><label class="inline-check"><input type="checkbox" id="remember" '+(hasCustomRule?'checked':'')+'> 记住这组规则</label></details>'+
+ btn('preview','解析并预览',true)+'<small id="ocrBackendStatus" role="status"></small></section><footer id="privacy"><div id="privacyHead" class="privacy-head"><p class="privacy-summary">本地识别全程离线运行，题目与图片不上传第三方；启用云端服务或云题库同步时按所选平台传输。</p></div><details class="privacy-more"><summary>隐私、云端计费与使用声明</summary><section><h2>本地识别</h2><p>标准识别（PaddleOCR）在本机运行，自动选择可用计算设备。本地 Qwen 支持按需下载文字及视觉模型，也可选择自定义 GGUF 或本机 AI 服务。安装所需组件后可以离线识别本地 Word、TXT、PDF 与图片。未启用云端服务时，题目、图片和识别结果不会上传至模型服务商，未登录或暂停同步时，题库保存在本机。开启账号自动同步后，已保存的题库内容（含图片）将通过个人云题库在设备之间同步。导入网址、下载模型、检查更新和云端识别需联网。</p></section><section><h2>云端识别</h2><p>云端识别、复核和 AI 解析直连官方接口或所选自定义服务。经你确认后，应用会将相关文字、图片或所选 PDF 页面发送至所选服务平台。使用魔搭、OpenRouter 等平台时，平台可能将内容转交实际模型提供方。每轮复核都会重新发送材料，数据处理和计费以服务商公布的规则为准。</p></section><section><h2>特别声明</h2><p>请妥善保管设备、密钥和导出文件，上传前移除个人信息及其他敏感内容。仅使用有权处理的资料，遵守所在地法律法规及本校有关考试、学术诚信和资料保密的规定。不得在未获许可的考试中使用本应用，也不得擅自上传或传播保密试题。识别结果仅供学习参考，请对照原文核实。</p></section></details></footer>');
  aiMessage='';modelPanel.mount();recognitionAbout.mount(root);
  const fojiaoUrl=method==='url'&&window.FojiaoCache?mountFojiaoUrl():null;
  if(method==='url'&&$('#url')){
-   const urlInput=$('#url'),wxBox=$('#wxUrlBox'),wxStatus=$('#wxUrlStatus');
+   const urlInput=$('#url'),wxStatus=$('#wxUrlStatus');
    const syncWx=()=>{
      const cleaned=normalizeImportUrl(urlInput.value);
      const isWx=isWeChatUrl(cleaned),isHttp=/^https:\/\/\S+$/i.test(cleaned);
-     if(wxBox)wxBox.hidden=!isHttp||!!fojiaoUrl?.matches();
-     if(wxStatus)wxStatus.textContent=isWx?'已识别微信公众号文章链接，支持正文、表格答案、隐藏答案与题图自动提取。':'已识别网页链接；如遇动态加载、登录或验证页面，可点「在内置页面打开并提取」。';
+     if(wxStatus){
+       wxStatus.hidden=!isHttp||!!fojiaoUrl?.matches();
+       wxStatus.classList.toggle('is-wx',isWx);
+       wxStatus.textContent=isWx?'✓ 已识别微信公众号文章链接，点「解析并预览」将自动提取正文、隐藏答案与题图（遇验证自动弹出内置页面）。':'已识别网页链接；点「解析并预览」自动抓取，遇动态加载或验证页面将自动打开内置页面提取。';
+     }
    };
    urlInput.addEventListener('input',syncWx);syncWx();
-   if($('#wxCaptureBtn'))$('#wxCaptureBtn').onclick=()=>{preferWebCapture=true;$('#preview').click()};
  }
  ['file','url','paste'].forEach((m,i)=>$('#via'+i).onclick=()=>{if(method===m)return;
    book.title=$('#name').value;keepDraft();method=m;
    if(!restoreDraft(m))importForm()});
  if($('#file')){
    const input=$('#file'),drop=$('#fileDrop');
-   input.onchange=()=>{const files=[...input.files],f=files[0];$('#pdfOptions').hidden=!files.some(v=>/\.pdf$/i.test(v.name)||v.type==='application/pdf');$('#fileCount').textContent=files.length>1?'已选 '+files.length+' 个文件，将合并为一个题库。':f?.name||'';if(f&&!$('#name').value)$('#name').value=files.length>1?'批量导入题库':f.name.replace(/\.[^.]+$/,'');};
+   input.onchange=()=>{const files=[...input.files],f=files[0];$('#pdfOptions').hidden=!files.some(v=>/\.pdf$/i.test(v.name)||v.type==='application/pdf');$('#fileCount').textContent=files.length>1?'已选 '+files.length+' 个文件，将合并为一个题库':(f?'已选：'+f.name:'');if(f&&!$('#name').value&&!/^截图-\d+\.png$/i.test(f.name))$('#name').value=files.length>1?'批量导入题库':f.name.replace(/\.[^.]+$/,'');};
    function setFiles(files){const transfer=new DataTransfer();for(const file of files)transfer.items.add(file);input.files=transfer.files;input.dispatchEvent(new Event('change',{bubbles:true}));}
    drop.ondragover=e=>{e.preventDefault();drop.classList.add('is-dragging');};drop.ondragleave=()=>drop.classList.remove('is-dragging');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('is-dragging');if(!input.disabled)setFiles(e.dataTransfer.files);};
     if($('#clipImage'))$('#clipImage').onclick=async()=>{if(input.disabled)return;try{const url=await BankFiles.screenshot();if(!url){notify('剪贴板没有图片。请先使用 Windows 截图工具或复制图片。');return;}const blob=await (await fetch(url)).blob();setFiles([new File([blob],'截图-'+Date.now()+'.png',{type:'image/png'})]);}catch(e){notify(e.message);}};
@@ -506,15 +577,17 @@ function importForm(){
    keepDraft();const action=$('#preview');action.disabled=true;
    const controls=[...root.querySelectorAll('input,textarea,select,.tabs button,#models button')];
    const locked=controls.map(c=>c.disabled);controls.forEach(c=>c.disabled=true);action.textContent='正在识别…';
-   let completed=false;
+   let completed=false,usedLocalModel=false;
    try{
      let engine=modelPanel.selected(),vision=modelPanel.direct(),legacy=false,removed=0;
+     usedLocalModel=engine>=0;
      const cloud=engine===-2;
      let explain=window.CloudImport?cloudPanel.explainPlan():null;
      let plan=window.CloudImport?cloudPanel.reviewPlan():null;
      const files=[...($('#file')?.files||[])],originalFile=files.length===1?files[0]:null,word=/\.docx?$/i.test(originalFile?.name||'');
-     const deepUrlVision=method==='url'&&cloud&&cloudPanel.isDeepSeek()&&!!window.BankFiles?.capturePageImages&&!preferWebCapture;
-     const visualFile=deepUrlVision||(!!originalFile&&(/\.(pdf|png|jpe?g|webp|bmp)$/i.test(originalFile.name)||/^(image\/|application\/pdf)/.test(originalFile.type)));
+     const deepUrlVision=method==='url'&&cloud&&cloudPanel.isDeepSeek()&&!!window.BankFiles?.capturePageImages;
+     const isVis=f=>!!f&&(/\.(pdf|png|jpe?g|webp|bmp)$/i.test(f.name)||/^(image\/|application\/pdf)/.test(f.type));
+     const visualFile=deepUrlVision||(files.length?files.some(isVis):false);
      // Obtain all cloud approvals while the user is still at the import screen.
      // No new confirmation blocks an already running background task.
      if(window.CloudImport)plan=cloudPanel.preflight(cloud&&!/\.json$/i.test(originalFile?.name||''),plan,visualFile);
@@ -522,10 +595,11 @@ function importForm(){
        if(confirm('AI 解析将向 '+explain.name+' 发送识别完成的题目、选项、答案及关联图片，可能收费。原答案保留。继续吗？'))explain.approved=true;
        else explain=null;
      }
-      importProgress.start(action,{refine:engine>=0||cloud&&!visualFile&&!cloudPanel.isDeepSeek(),review:plan?.times||0,explain:!!explain});
-      let reviewText='',chunks=[],importWarnings=[];
-      const batchItems=[];
-      let text='',title=clean($('#name').value),media={},items,ocr=false;
+     const pipeMode=cloud?(cloudPanel.isDeepSeek()?'deepseek':'cloud'):engine>=0?(visualFile?'local-vision':'local-text'):'ocr';
+     importProgress.start(action,{mode:pipeMode,method,refine:engine>=0||cloud&&!visualFile&&!cloudPanel.isDeepSeek(),review:plan?.times||0,explain:!!explain});
+     let reviewText='',chunks=[],importWarnings=[],localVisionUsed=false;
+     const batchItems=[];
+     let text='',title=clean($('#name').value),media={},items,ocr=false;
      const delim=$('#delimiter').value,marker=$('#marker').value;
      if($('#remember').checked)localStorage.setItem('import-format',JSON.stringify({delim,marker}));
      else localStorage.removeItem('import-format');
@@ -535,45 +609,56 @@ function importForm(){
         if(!file||files.some(f=>f.size>maxFileMB*1024*1024))throw Error('请选择每个不超过 '+maxFileMB+' MB 的文件。');
        if(files.length>1){
          const pieces=[];let count=0,stopped=false;
-         const cancel=document.createElement('button');cancel.type='button';cancel.textContent='停止批量导入';cancel.onclick=()=>{stopped=true;cancel.disabled=true;cloudPanel.cancelPending?.();};action.after(cancel);
-         const directBatch=vision||cloud&&files.every(f=>/\.(pdf|png|jpe?g|webp|bmp)$/i.test(f.name)||/^(image\/|application\/pdf)/.test(f.type));
+         const cancel=document.createElement('button');cancel.type='button';cancel.textContent='停止批量导入';cancel.onclick=()=>{stopped=true;cancel.disabled=true;if(cloud)cloudPanel.cancelPending?.();else if(engine>=0)LocalQwen.stopModel();};action.after(cancel);
+         const directBatch=vision||cloud&&files.every(isVis);
          const remote=cloud&&directBatch?cloudPanel.begin(true,plan):null;
          const deep=remote&&cloudPanel.isDeepSeek()?cloudPanel.newDeepState():null;
+         importProgress.complete('prepare');
          try{for(const f of files){if(stopped)break;let value='',images={};
-           const guard=()=>{if(stopped||!action.isConnected)throw Error('已停止导入');};
+           const guard=msg=>{if(stopped||!action.isConnected)throw Error('已停止导入');if(msg)importProgress.setStage('recognition',f.name+' · '+msg);};
+           importProgress.setStage('recognition','正在处理 '+(count+1)+'/'+files.length+'：'+f.name);
            try{
              if(/\.doc$/i.test(f.name))({text:value,media:images}=await legacyWord(f));
              else if(/\.docx$/i.test(f.name))({text:value,media:images}=await docx(f));
              else if(/\.txt$/i.test(f.name))value=await f.text();
               else if(/\.json$/i.test(f.name)){const obj=JSON.parse(await f.text());batchItems.push(...adoptJsonBook(obj,media));}
-             else if(/\.(pdf|png|jpe?g|webp|bmp)$/i.test(f.name)||/^(image\/|application\/pdf)/.test(f.type)){
-               const pages=await readDocument(f,guard,$('#pages').value,$('#force').checked,directBatch?async(tile,meta)=>{if(remote){const result=await cloudPanel.readTile(remote,tile,()=>!stopped,media,deep,meta);chunks.push(...result);return result.join('\n');}return modelPanel.readTile(tile,engine);}:null,!!remote,(done,total)=>importProgress.report('recognition',count+done/total,files.length));value=medical.stitch(pages);ocr=ocr||pages.some(p=>p.ocr);
+             else if(isVis(f)){
+               const pages=await readDocument(f,guard,$('#pages').value,$('#force').checked,directBatch?async(tile,meta)=>{
+                 if(remote){const result=await cloudPanel.readTile(remote,tile,()=>!stopped,media,deep,meta);chunks.push(...result);return result.join('\n');}
+                 localVisionUsed=true;
+                 const figs=attachVisionFigures(meta?.figures,media);
+                 return modelPanel.readTile(tile,engine,{...meta,figures:figs});
+               }:null,!!remote,(done,total)=>importProgress.report('recognition',(count+done/Math.max(1,total))/files.length,1));
+               value=medical.stitch(pages);ocr=ocr||pages.some(p=>p.ocr);
              }else throw Error('不支持此文件格式');
               const names={};for(const [key,url] of Object.entries(images)){const next=nextImageTag(media);names[key]=next;media[next]=url;}
              pieces.push(value.replace(/\[图\d+\]/g,key=>names[key]||key));
            }catch(error){importWarnings.push(f.name+'：'+error.message);if(stopped)break;}
            count++;importProgress.report('recognition',count,files.length);
-         }}finally{cancel.remove();if(directBatch&&!remote)modelPanel.finish();}
+         }}finally{cancel.remove();}
          if(deep?.pending){const result=cloudPanel.flushImagePending(deep,media);if(result)chunks.push(result);}
-         vision=!!remote||directBatch&&!cloud;text=pieces.join('\n\n');if(stopped)importWarnings.push('批量导入已停止，保留已处理内容。');
+         vision=!!remote||localVisionUsed;text=pieces.join('\n\n');if(stopped)importWarnings.push('批量导入已停止，保留已处理内容。');
        }else{
-       if(/\.doc$/i.test(file.name)){({text,media}=await legacyWord(file));legacy=true}
-       else if(/\.docx$/i.test(file.name))({text,media}=await docx(file));
+       importProgress.setStage('prepare','正在解析文件：'+file.name);
+       if(/\.doc$/i.test(file.name)){importProgress.complete('prepare');importProgress.setStage('recognition','提取 Word 文档文字…');({text,media}=await legacyWord(file));legacy=true}
+       else if(/\.docx$/i.test(file.name)){importProgress.complete('prepare');importProgress.setStage('recognition','提取 Word 文档文字与配图…');({text,media}=await docx(file));}
         else if(/\.json$/i.test(file.name)){
+          importProgress.complete('prepare');importProgress.setStage('recognition','读取题库 JSON…');
           const obj=JSON.parse(await file.text());
           if(!title||title===file.name.replace(/\.[^.]+$/,''))title=clean(obj.title);
           items=adoptJsonBook(obj,media);
-       }else if(/\.txt$/i.test(file.name))text=await file.text();
-       else if(/\.(pdf|png|jpe?g|webp|bmp)$/i.test(file.name)||/^(image\/|application\/pdf)/.test(file.type)){
+       }else if(/\.txt$/i.test(file.name)){importProgress.complete('prepare');importProgress.setStage('recognition','读取纯文本…');text=await file.text();}
+       else if(isVis(file)){
          let pages,stopped=false,cancel;
          if(cloud)vision=true;
          const remote=cloud&&vision?cloudPanel.begin(true,plan):null;
          const deepState=remote&&cloudPanel.isDeepSeek()?cloudPanel.newDeepState():null;
          importProgress.complete('prepare');
+         if(vision&&!remote)importProgress.setStage('recognition','准备本地多模态模型 '+modelPanel.nameOf(engine)+'…');
          cancel=document.createElement('button');cancel.type='button';cancel.textContent='停止识别';
          cancel.onclick=()=>{stopped=true;cancel.disabled=true;cancel.textContent='正在停止';if(remote)cloudPanel.cancelPending?.();else if(vision)LocalQwen.stopModel();};action.after(cancel);
          try{
-           pages=await readDocument(file,()=>{if(stopped||!action.isConnected)throw Error('已停止读图')},$('#pages').value,!cloud&&$('#force').checked,vision?async (tile,meta)=>{
+           pages=await readDocument(file,msg=>{if(stopped||!action.isConnected)throw Error('已停止读图');if(msg)importProgress.setStage('recognition',msg);},$('#pages').value,!cloud&&$('#force').checked,vision?async (tile,meta)=>{
              if(remote){
                try{
                  const result=await cloudPanel.readTile(remote,tile,()=>!stopped&&action.isConnected,media,deepState,meta);
@@ -585,43 +670,48 @@ function importForm(){
                  importWarnings.push('图片分块识别失败：'+error.message);return '';
                }
              }
-             return await modelPanel.readTile(tile,engine);
+             localVisionUsed=true;
+             const figs=attachVisionFigures(meta?.figures,media);
+             return await modelPanel.readTile(tile,engine,{...meta,figures:figs});
            }:null,!!remote,(done,total)=>importProgress.report('recognition',done,total));
          }catch(error){
            if(!remote||!chunks.length)throw error;
            importWarnings.push('图片识别提前停止：'+error.message);pages=[];
-         }finally{cancel.remove();if(vision&&!remote)modelPanel.finish()}
+         }finally{cancel.remove();}
          if(deepState?.pending){const draft=cloudPanel.flushImagePending(deepState,media);if(draft)chunks.push(draft);}
          ocr=pages.some(p=>p.ocr);
+         if(!ocr&&vision&&!remote){vision=false;localVisionUsed=false;}
          text=remote?'':medical.stitch(pages);
        }else throw Error('不支持此文件，请选择 Word (.doc / .docx)、PDF、图片、TXT 或题库 JSON。')
        }
      }else if(method==='url'){
-       const forceCapture=preferWebCapture;preferWebCapture=false;
        const url=normalizeImportUrl($('#url').value);
        if(!/^https:\/\/\S+$/i.test(url))throw Error('请输入公开的 https:// 网址或微信公众号文章链接。');
        const statusEl=$('#ocrBackendStatus');
        let handledByDeepVision=false;
-       if(cloud&&cloudPanel.isDeepSeek()&&!forceCapture&&window.BankFiles?.capturePageImages){
-         importProgress.setStage('后台静默渲染网页…');
-         if(statusEl)statusEl.textContent='正在后台静默渲染网页并切分高清图块（无需跳转）…';
-         const cap=await window.BankFiles.capturePageImages(url);
-         if(cap?.needsVerify)throw Error('该网页触发了安全或人机验证，无法后台静默识别。请点「在内置页面打开并提取」手动完成验证，或复制正文后粘贴导入。');
-         if(cap?.tiles?.length){
+       if(cloud&&cloudPanel.isDeepSeek()&&window.BankFiles?.capturePageImages){
+         importProgress.setStage('prepare','正在后台静默渲染网页…');
+         if(statusEl)statusEl.textContent='正在后台静默渲染网页并切分高清图块…';
+         let cap=null;
+         try{cap=await window.BankFiles.capturePageImages(url);}catch{cap=null;}
+         if(cap?.needsVerify&&!window.BankFiles?.capturePage){
+           throw Error('该网页触发了安全或人机验证，无法静默识别。请复制网页正文后切换到「粘贴」导入。');
+         }
+         if(!cap?.needsVerify&&cap?.tiles?.length){
            handledByDeepVision=true;
            if(!title&&cap.title)title=cap.title;
            vision=true;
            cloudPanel.begin(true,plan);
            let stopped=false;
            importProgress.complete('prepare');
-           importProgress.setStage('DeepSeek 多模态并发识别 0 / '+cap.tiles.length+' 块');
+           importProgress.setStage('recognition','DeepSeek 多模态并发识别 0 / '+cap.tiles.length+' 块');
            const cancel=document.createElement('button');cancel.type='button';cancel.textContent='停止识别';
            cancel.onclick=()=>{stopped=true;cancel.disabled=true;cancel.textContent='正在停止';cloudPanel.cancelPending?.();};
            action.after(cancel);
            try{
              if(statusEl)statusEl.textContent='DeepSeek 多模态正在 3 路并发识别（共 '+cap.tiles.length+' 块）…';
              const batch=await cloudPanel.readImageBatch(cap.tiles,()=>!stopped&&action.isConnected,media,(done,total)=>{
-               importProgress.setStage('DeepSeek 多模态并发识别 '+done+' / '+total+' 块');
+               importProgress.setStage('recognition','DeepSeek 多模态并发识别 '+done+' / '+total+' 块');
                importProgress.report('recognition',done,total);
              },3);
              chunks.push(...batch.chunks);
@@ -637,67 +727,83 @@ function importForm(){
          }
        }
        if(!handledByDeepVision){
-       let rawHtml='';
-       if(forceCapture&&window.BankFiles?.capturePage){
-         if(statusEl)statusEl.textContent='请在内置页面中等待正文加载完成后点击「提取本页题目」…';
-         rawHtml=await captureWebHtml(url);
-       }else{
-         rawHtml=await readWebHtml(url);
-       }
-       let web=extractWebPage(rawHtml,url);
-       if(web.needsCapture&&!forceCapture&&window.BankFiles?.capturePage){
-         if(statusEl)statusEl.textContent='该页面需浏览器环境加载或安全验证，正在打开内置采集页…';
-         rawHtml=await captureWebHtml(url);
-         web=extractWebPage(rawHtml,url);
-       }
-       if(web.needsCapture)throw Error(window.BankFiles?.capturePage?'该页面需要浏览器环境或人工验证，请点「在内置页面打开并提取」确认后再提取。':'该页面需浏览器环境或验证，暂无法直接抓取，请复制网页正文后切换到「粘贴」导入。');
-       if(!title&&web.title)title=web.title;
-       const imgTotal=Object.keys(web.imageUrls).length;
-       if(imgTotal){
-         if(statusEl)statusEl.textContent='正在下载网页题图 0 / '+imgTotal+' …';
-         const dl=await downloadWebImages(web.imageUrls,media,(d,t)=>{if(statusEl)statusEl.textContent='正在下载网页题图 '+d+' / '+t+' …'});
-         if(dl.failed)importWarnings.push('网页有 '+dl.failed+' 张图片未能下载，请在预览页核对。');
-         if(statusEl)statusEl.textContent='';
-       }
-       const plainBody=clean(web.text.replace(/\[图\d+\]/g,''));
-       const downloadedTags=Object.keys(media);
-       const hasQuestionCue=/(?:^|\n)\s*(?:\d+[.、．)）]|第\s*\d+\s*题|[A-E][.、．)）:：]|答案[：:])/m.test(plainBody);
-       const imageOnlyWeb=downloadedTags.length&&(plainBody.length<30||(downloadedTags.length>=2&&plainBody.length<400&&!hasQuestionCue));
-       if(imageOnlyWeb){
-         // Pure-image / 小绿书 WeChat quiz post -> pipe downloaded images through existing OCR/Vision
-         if(engine>=0&&!modelPanel.visionReady(engine))throw Error('此网页为纯图片题目，请先下载对应的视觉组件，或切回标准识别。');
-         const imgFiles=[];
-         for(let i=0;i<downloadedTags.length;i++){
-           const blob=await (await fetch(media[downloadedTags[i]])).blob();
-           imgFiles.push(new File([blob],'wechat-'+(i+1)+'.png',{type:blob.type||'image/png'}));
-         }
-         const pieces=[];let doneImgs=0;
-         const directBatch=vision||cloud||engine>=0;
-         const remote=cloud?cloudPanel.begin(true,plan):null;
-         const deep=remote&&cloudPanel.isDeepSeek()?cloudPanel.newDeepState():null;
+         importProgress.setStage('prepare','正在获取网页正文…');
+         let rawHtml='',web=null;
          try{
+           rawHtml=await readWebHtml(url);
+           web=extractWebPage(rawHtml,url);
+         }catch(fetchErr){
+           if(!window.BankFiles?.capturePage)throw fetchErr;
+           web={needsCapture:true};
+         }
+         if(web.needsCapture&&window.BankFiles?.capturePage){
+           importProgress.setStage('prepare','请在弹出的内置页面等待加载/完成验证后点「提取本页题目」…');
+           if(statusEl)statusEl.textContent='已自动打开内置网页采集窗口，待正文显示后点顶部「提取本页题目」即可…';
+           rawHtml=await captureWebHtml(url);
+           if(statusEl)statusEl.textContent='';
+           web=extractWebPage(rawHtml,url);
+         }
+         if(web.needsCapture)throw Error('未能从该页面提取到有效正文，请确认页面已加载完成，或复制正文切换到「粘贴」导入。');
+         if(!title&&web.title)title=web.title;
+         const imgTotal=Object.keys(web.imageUrls).length;
+         if(imgTotal){
+           importProgress.setStage('prepare','正在下载网页题图 0 / '+imgTotal+' …');
+           const dl=await downloadWebImages(web.imageUrls,media,(d,t)=>{
+             importProgress.setStage('prepare','正在下载网页题图 '+d+' / '+t+' …');
+             if(statusEl)statusEl.textContent='正在下载网页题图 '+d+' / '+t+' …';
+           });
+           if(dl.failed)importWarnings.push('网页有 '+dl.failed+' 张图片未能下载，请在预览页核对。');
+           if(statusEl)statusEl.textContent='';
+         }
+         importProgress.complete('prepare');
+         const plainBody=clean(web.text.replace(/\[图\d+\]/g,''));
+         const downloadedTags=Object.keys(media);
+         const hasQuestionCue=/(?:^|\n)\s*(?:\d+[.、．)）]|第\s*\d+\s*题|[A-E][.、．)）:：]|答案[：:])/m.test(plainBody);
+         const imageOnlyWeb=downloadedTags.length&&(plainBody.length<30||(downloadedTags.length>=2&&plainBody.length<400&&!hasQuestionCue));
+         if(imageOnlyWeb){
+           // Pure-image / 小绿书 WeChat quiz post -> pipe downloaded images through existing OCR/Vision
+           if(engine>=0&&!modelPanel.visionReady(engine))throw Error('此网页为纯图片题目，请先下载对应的视觉组件，或切回标准识别。');
+           const imgFiles=[];
+           for(let i=0;i<downloadedTags.length;i++){
+             const blob=await (await fetch(media[downloadedTags[i]])).blob();
+             imgFiles.push(new File([blob],'wechat-'+(i+1)+'.png',{type:blob.type||'image/png'}));
+           }
+           const pieces=[];let doneImgs=0;
+           const directBatch=vision||cloud||engine>=0;
+           const remote=cloud?cloudPanel.begin(true,plan):null;
+           const deep=remote&&cloudPanel.isDeepSeek()?cloudPanel.newDeepState():null;
            for(const imgFile of imgFiles){
-             const pages=await readDocument(imgFile,()=>{if(!action.isConnected)throw Error('已停止识别')},'',true,directBatch?async(tile,meta)=>{
+             const pages=await readDocument(imgFile,msg=>{if(!action.isConnected)throw Error('已停止识别');if(msg)importProgress.setStage('recognition','网页图片 '+(doneImgs+1)+'/'+imgFiles.length+' · '+msg);},'',true,directBatch?async(tile,meta)=>{
                if(remote){const r=await cloudPanel.readTile(remote,tile,()=>action.isConnected,media,deep,meta);chunks.push(...r);return r.join('\n')}
-               return modelPanel.readTile(tile,engine);
-             }:null,!!remote,(d,t)=>importProgress.report('recognition',doneImgs+d/t,imgFiles.length));
+               localVisionUsed=true;
+               const figs=attachVisionFigures(meta?.figures,media);
+               return modelPanel.readTile(tile,engine,{...meta,figures:figs});
+             }:null,!!remote,(d,t)=>importProgress.report('recognition',doneImgs+d/Math.max(1,t),imgFiles.length));
              pieces.push(medical.stitch(pages));ocr=ocr||pages.some(p=>p.ocr);
              doneImgs++;importProgress.report('recognition',doneImgs,imgFiles.length);
            }
-         }finally{if(directBatch&&!remote)modelPanel.finish()}
-         if(deep?.pending){const r=cloudPanel.flushImagePending(deep,media);if(r)chunks.push(r)}
-         vision=!!remote||directBatch&&!cloud;
-         text=remote?'':pieces.join('\n\n');
-       }else{
-         text=web.text;
+           if(deep?.pending){const r=cloudPanel.flushImagePending(deep,media);if(r)chunks.push(r)}
+           vision=!!remote||localVisionUsed;
+           text=remote?'':pieces.join('\n\n');
+         }else{
+           importProgress.setStage('recognition','提取网页正文完成');
+           importProgress.complete('recognition');
+           text=web.text;
+         }
+         if(web.isWeChat&&$('#webFilter'))$('#webFilter').dataset.skipWechat='1';
        }
-       if(web.isWeChat&&$('#webFilter'))$('#webFilter').dataset.skipWechat='1';
-       }
-     }else text=$('#raw').value;
+     }else{
+       importProgress.complete('prepare');
+       importProgress.setStage('recognition','读取粘贴文本…');
+       text=$('#raw').value;
+     }
      if(!action.isConnected)return;
      importProgress.complete('prepare');
+     importProgress.complete('recognition');
+     importProgress.setStage('structure','本地分题与版式质检…');
      if(!items&&batchItems.length&&!text.trim())items=batchItems;
      if(!items){
+       if(localVisionUsed)text=normalizeVisionTranscript(text);
        source=text;
        if(method==='url'&&$('#webFilter')?.checked&&$('#webFilter').dataset.skipWechat!=='1'){
          const filtered=filterWeb(text);text=filtered.text;removed=filtered.removed;
@@ -729,7 +835,6 @@ function importForm(){
          if(markedAnswers.size)for(const q of items){
            if(!q.answer&&q.stem){const ans=markedAnswers.get(sameText(q.stem));if(ans)q.answer=ans;}
          }
-         importProgress.complete('recognition');
          if(!vision&&!cloudPanel.isDeepSeek())await cloudPanel.repair(items,text,action);
        }else{
          if(legacy&&!marker&&!delim)items=wordSections(text);
@@ -739,6 +844,16 @@ function importForm(){
          if(q.check)q.check=q.check.split(' · ').filter(v=>v!=='选项数量偏少'&&(!word||v!=='选项重复')).join(' · ');
        }
        if(!cloud&&!items.length&&removed){items=parse(source);removed=0}
+       if(!cloud&&!items.length&&engine>=0&&text.trim()){
+         const arranged=await modelPanel.arrangeRawText(text,engine,action);
+         if(arranged){
+           let retried=arranged;
+           try{retried=await boundaries.split(retried)}catch{}
+           items=medical.local(retried);
+           if(!items.length)items=parse(retried);
+           if(items.length)aiMessage+='无题号文本已由本地模型分块标准化整理。';
+         }
+       }
        if(cloud&&!items.length)throw Error('未识别出完整题目，请检查所选范围。');
        if(!items.length&&text.trim()&&method!=='paste'){
          method='paste';book.title=title;importForm();notify('已提取文字，未找到题号。请修改后重新解析。');return;
@@ -748,19 +863,25 @@ function importForm(){
      items=normalizeQuestions(items||[]);
      medical.inspect(items);
      aiNotes.clear(items);
+     if(localVisionUsed)refineVisionItems(items,text);
      if(ocr&&!cloud&&!vision)for(const r of items)r.check=['OCR',r.check].filter(Boolean).join(' · ');
-     importProgress.complete('recognition');
+     importProgress.complete('structure');
      if(!items.length||items.length>5000)throw Error('未识别到题目或超过 5000 题，请检查题号、分隔符或分卷导入。');
-     aiMessage=removed?'轻量 AI 已过滤 '+removed+' 行，可重新导入查看原文。':'';
+     aiMessage=(removed?'轻量 AI 已过滤 '+removed+' 行，可重新导入查看原文。':'')+aiMessage;
      if(cloud)aiMessage+=/\.json$/i.test($('#file')?.files[0]?.name||'')?'题库 JSON 已在本机直接读取。':'';
-     else if(vision){
-       aiMessage+='本地大模型直接读图完成。';
-       if(items.some(medical.broken))aiMessage+=await modelPanel.review(items,engine,action);
+     else if(localVisionUsed){
+       aiMessage+='本地大模型直接读图完成。'+await modelPanel.review(items,engine,action);
      }
      else if(engine>=0)aiMessage+=await modelPanel.review(items,engine,action);
      importProgress.complete('refine');
      if(!action.isConnected)return;
+     if(engine>=0&&isAutoPlaceholderTitle(title)){
+       importProgress.setStage('finalize','正在生成题库标题…');
+       const suggested=await modelPanel.suggestTitle(items,text,engine);
+       if(suggested){title=suggested;aiMessage+=' 题库名已自动生成。';}
+     }
      if(plan){
+       importProgress.setStage('review','正在进行云端复核…');
        const selected=!cloud&&plan.suspectsOnly?items.filter(q=>medical.broken(q)||q.check||q.beforeAI):items;
        const selective=selected!==items;
        if(!reviewText||selective)reviewText=selected.map((q,i)=>[(q.no||i+1)+'. '+q.stem,...q.options.map((s,k)=>letters[k]+'. '+s),q.answer?'答案：'+q.answer:''].join('\n')).join('\n');
@@ -771,7 +892,10 @@ function importForm(){
      if(!/\.json$/i.test(originalFile?.name||""))aiNotes.separate(items);
      aiNotes.cleanWarnings(items);
      if(importWarnings.length)aiMessage+='导入存在 '+importWarnings.length+' 项异常。'+importWarnings.join('；')+'。';
-     if(explain&&action.isConnected)aiMessage+=await aiNotes.generate(items,explain,action,media);
+     if(explain&&action.isConnected){
+       importProgress.setStage('explain','正在生成 AI 解析…');
+       aiMessage+=await aiNotes.generate(items,explain,action,media);
+     }
      importProgress.complete('explain');
      if(!action.isConnected)return;
      book={title:title||'我的题库',importWarnings,items:items.map(r=>({...r,id:uid()})),media};
@@ -780,7 +904,7 @@ function importForm(){
      importProgress.complete('finalize');completed=true;
      previousEdit='';idx=0;editor();
    }catch(e){if(action.isConnected)notify(e.message||'解析失败，请检查文件格式。')}
-   finally{importProgress.finish(completed);controls.forEach((c,i)=>c.disabled=locked[i]);action.disabled=false;action.textContent='解析并预览'}
+   finally{if(usedLocalModel)modelPanel.finish();importProgress.finish(completed);controls.forEach((c,i)=>c.disabled=locked[i]);action.disabled=false;action.textContent='解析并预览'}
  }
 }
 function render(value){
