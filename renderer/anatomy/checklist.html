@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>局部解剖学 · 标本指认</title>
+<link rel="stylesheet" href="/physiology/themes.css">
+<script src="/preferences.js"></script>
+<link rel="stylesheet" href="/desktop/desktop.css"><script src="/desktop/desktop-ui.js"></script>
+<link rel="stylesheet" href="anatomy.css"></head><body class="anatomy desk-shell d-ap"><main class="desk-main">
+<header class="question">
+ <div><a class="list-link" href="/checklist.html">复习清单</a><h1 id="title"></h1></div>
+ <div class="nav"><button id="prev">上一题</button><select id="select" aria-label="选择题目"></select><button id="next">下一题</button></div>
+</header>
+<section class="study-grid">
+ <div id="preview">
+  <div id="stage"><button id="loading">正在载入模型…</button>
+   <div id="labels"></div><span id="status"></span>
+   <button id="moreNames" hidden></button>
+  </div>
+  <div class="preview-tools">
+   <button id="previewOut" aria-label="缩小模型">−</button><button id="previewReset">复位</button><button id="previewIn" aria-label="放大模型">＋</button>
+   <button id="expand" aria-haspopup="dialog">全屏查看</button>
+  </div>
+ </div>
+ <article id="info">
+  <h2 id="prompt"></h2>
+  <div class="figures"><h3>图解</h3>
+   <div id="thumbs"><button aria-label="放大图解 1"><img alt="图解 1"></button><button aria-label="放大图解 2"><img alt="图解 2"></button></div>
+  </div>
+  <h3>参考答案</h3>
+  <button id="answerButton" aria-label="放大参考答案"><img id="answer" alt="参考答案"></button>
+ </article>
+</section>
+<footer>模型改编自 <a href="https://marrow-atlas.netlify.app/downloads/">Marrow</a>，源自 Z-Anatomy 和 BodyParts3D（© DBCLS）。三维模型及补绘按 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> 共享。原图与答案来自第 3 版标本指认阅读版。<details><summary>模型来源及渲染库许可</summary><div style="overflow-wrap:anywhere">Marrow · 右侧及双侧分区模型，骨骼定位图由同一套骨骼网格绘制。</div><pre style="white-space:pre-wrap">The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details></footer></main>
+<dialog id="model" aria-labelledby="modelTitle">
+ <header><b id="modelTitle"></b><button id="exit" autofocus>退出全屏</button></header>
+ <div id="sheet">
+ <div id="workspace">
+ <div id="viewport">
+  <div id="scene"><div class="locator" hidden aria-label="区域定位">
+ <b id="region"></b><span id="regionHint"></span>
+</div>
+</div>
+  <aside id="drawer" hidden>
+   <div id="structures" hidden>
+    <div class="label-tools"><button id="showLabels" aria-pressed="true">去除标名</button><button id="onlyExam" aria-pressed="false">只标考点</button><button id="allNames" aria-pressed="false">全部标名</button></div>
+    <div id="parts"></div>
+   </div>
+  </aside>
+ </div>
+ <div class="controls">
+  <div id="layers"><button>重点结构</button><button>深层</button><button>示意层</button><button>全部结构</button></div>
+  <button id="arcuate" hidden>弓状线以下</button>
+  <button id="scapula" hidden>肩胛骨前移</button>
+  <select id="walls" hidden aria-label="腋窝观察方向"><option value="">腋窝全景</option><option value="前壁">前壁</option><option value="后壁">后壁</option><option value="内侧壁">内侧壁</option><option value="外侧壁">外侧壁</option></select>
+  <div class="bar">
+   <button id="back">缩小</button><button id="reset">复位</button><button id="zoom">放大</button>
+   <button id="location" aria-pressed="true">关闭定位</button><button id="choose" aria-expanded="false">选择结构</button>
+  </div>
+ </div>
+ </div>
+ <div id="fullAnswer">
+  <div class="answer-heading"><b>参考答案</b><button id="returnModel">回到模型</button></div>
+  <button id="fullAnswerButton" aria-label="放大参考答案"><img id="answerImage" alt="参考答案"></button>
+ </div>
+ </div>
+</dialog>
+<dialog id="orig"><button id="close" aria-label="关闭">×</button><div id="reading"><img id="plate" alt="原讲义图解"></div></dialog>
+<script src="viewer.js"></script></body></html>

@@ -180,7 +180,8 @@ class LocalAI {
   async prepare(index,vision,signal) {
     if(index===3&&this.config.external){this.state.resident=index+(vision?4:0);this.state.backend='external';this.state.engineStatus='本机 API 服务 · '+(this.config.externalModel||'默认模型');return {external:true,url:this.config.external,model:this.config.externalModel||'local'};}
     const desired=index+(vision?4:0);
-    if(this.session&&this.state.resident===desired&&this.server&&!this.server.killed)return this.session;
+    const compatible=this.state.resident===desired||(!vision&&this.state.resident===index+4);
+    if(this.session&&compatible&&this.server&&!this.server.killed)return this.session;
     this.unload();
     if(!this.ready(index)||vision&&!this.ready(index+4))throw Error('请先下载所需模型组件');
     const needs=sizeOf(this.pathFor(index))+(vision?sizeOf(this.pathFor(index+4)):0)+650*1024*1024;
@@ -193,7 +194,7 @@ class LocalAI {
         const exe=await this.runtime(backend,signal),port=await freePort(),key=crypto.randomBytes(24).toString('hex');
         const workingDirectory=path.dirname(exe),model=await this.modelArgument(this.pathFor(index),workingDirectory);
         const threads=Math.max(1,Math.min(this.hardware.threads-1,this.config.profile==='eco'?2:this.config.profile==='performance'?16:8));
-        const args=['-m',model,'--host','127.0.0.1','--port',String(port),'--api-key',key,'-c',vision?'4096':'2048','-np','1','-t',String(threads),'-ngl',cpu?'0':'auto'];
+        const args=['-m',model,'--host','127.0.0.1','--port',String(port),'--api-key',key,'-c',vision?'4096':'2048','-b','512','-ub','256','-np','1','-t',String(threads),'-ngl',cpu?'0':'auto'];
         if(vision){args.push('--mmproj',await this.modelArgument(this.pathFor(index+4),workingDirectory));if(!visionGpu)args.push('--no-mmproj-offload');}
         else args.push('--no-mmproj');
         this.state.engineStatus=`正在加载模型 · ${backend}`;
@@ -220,7 +221,9 @@ class LocalAI {
     try {
       const connection=await this.prepare(index,!!image,signal);
       const chat=!!image||connection.external;
-      const user=image?[{type:'text',text:'逐字抄写图片中的所有试题题干、选项、原有答案和解析。保留题号，题干与每个选项各占一行（选项格式为 A. 原文）。若某选项有红字、高亮底色、打勾或画圈标记，保持选项原文不变，并在该题末尾单独写一行“答案：X”；无标记则不要写答案。不要解答问题、不要补写或解释、不要输出代码块。'},{type:'image_url',image_url:{url:image}}]:String(prompt).replace(/<\|im_(?:start|end)\|>/g,'').replace(/<\/?think>/g,'');
+      const defaultVisionPrompt='请按从上到下、从左到右的顺序，逐行原样抄写图片中真实可见的全部试题文字。保留题号、选项字母、上下标和公式；题干与每个选项各占一行（选项格式为 A. 原文）。只输出图片中真实印出的文字，图片中没有的文字一律不要输出，严禁回答问题、严禁猜测或补写答案、不要输出代码块。';
+      const visionPrompt=(prompt&&String(prompt).trim())||defaultVisionPrompt;
+      const user=image?[{type:'text',text:visionPrompt},{type:'image_url',image_url:{url:image}}]:String(prompt).replace(/<\|im_(?:start|end)\|>/g,'').replace(/<\/?think>/g,'');
       const body=chat?{model:connection.model||'local',messages:[{role:'user',content:user}],temperature:0,repeat_penalty:1.07,repeat_last_n:128,max_tokens:image?1536:512,stream:false,chat_template_kwargs:{enable_thinking:false}}:{prompt,temperature:0,repeat_penalty:1.05,repeat_last_n:128,n_predict:512,stop:['<|im_end|>','<|endoftext|>'],cache_prompt:true};
       const url=connection.url+(connection.external?(connection.url.endsWith('/v1')?'':'/v1')+'/chat/completions':chat?'/v1/chat/completions':'/completion');
       const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...connection.headers},body:JSON.stringify(body),signal:AbortSignal.any([signal,AbortSignal.timeout(image?600000:240000)])});

@@ -1374,9 +1374,9 @@ body.d-import .desk-main { padding-top: 28px; }
 #local details > summary::before { content: "›"; font-size: 15px; line-height: 1; color: var(--muted); transition: transform .15s ease; }
 #local details[open] > summary::before { transform: rotate(90deg); }
 #local details > summary + * { margin-top: 6px; }
-#local #pdfOptions:not([hidden]) { display: block; }
-#local #pdfOptions label { display: inline-block; margin: 0 12px 0 0 !important; }
-#local #pdfOptions input[type=text], #local #pdfOptions input:not([type]) { display: inline-block; width: 150px; margin-left: 6px; }
+#local #pdfOptions:not([hidden]) { display: flex; }
+#local #pdfOptions label { display: inline-flex; margin: 0 !important; }
+#local #pdfOptions input[type=text], #local #pdfOptions input:not([type]) { display: inline-block; width: 140px; margin-left: 6px; }
 #local input[type=checkbox] { display: inline-block; width: 15px; height: 15px; margin: 0 5px 0 0; min-height: 0; accent-color: var(--brand); vertical-align: -2px; }
 #local #remember { vertical-align: -1px; }
 
@@ -1445,7 +1445,9 @@ body.d-import .desk-main { padding-top: 28px; }
 #local #privacy section + section { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line); }
 #local #privacy h2 { margin: 0 0 5px !important; font-family: var(--ui-font); font-size: 12px !important; font-weight: 700 !important; color: var(--ink) !important; letter-spacing: .01em; }
 #local #privacy p { margin: 0; font-size: 11.5px; line-height: 1.78; white-space: normal; color: var(--muted); }
-#local #privacy .about-entry { margin-top: 13px; min-height: 34px; font-size: 12px; background: var(--field); color: var(--brand); border-color: var(--line); }
+#local #privacy .about-entry { margin: 0; min-height: 32px; font-size: 12px; background: var(--field); color: var(--brand); border-color: var(--line); }
+#local #privacy .privacy-head { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+#local #privacy .privacy-head .about-entry { width: 100%; }
 
 #local #notice {
   position: sticky; bottom: 12px; z-index: 30; margin: 10px 0 0; padding: 11px 42px 11px 12px !important;
