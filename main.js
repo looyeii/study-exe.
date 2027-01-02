@@ -300,13 +300,15 @@ const PAGES = [
   ['physio-wrong', P('生理学题库.html') + '?mode=wrong&map=1'],
   ['medpsy-checklist', '/medpsych/checklist.html'], ['medpsy-bank', '/medpsych/bank.html'], ['medpsy-mistakes', '/medpsych/bank.html?mode=mistakes'],
   ['genetics-checklist', '/genetics/checklist.html'], ['genetics-recall', '/genetics/recall.html'],
+  ['genetics-bank', '/genetics/bank.html'], ['genetics-wrong', '/genetics/bank.html?mode=wrong'],
   ['english-checklist', '/medenglish/checklist.html'], ['english-b-class', '/medenglish/b-class.html'],
   ['settings', '/settings.html'], ['local-import', '/local.html']
 ];
 const RESOURCES = ['/physiology/themes.css', '/physiology/android.css', '/physiology/study-sans.woff2',
   '/desktop/desktop.css', '/desktop/desktop-ui.js', '/desktop/home.js', '/desktop/settings.js',
   '/desktop/course.css', '/desktop/course.js', '/desktop/cloud-bridge.js', '/desktop/cloud.css',
-  '/import/local.js', '/medpsych/mobile-bank.js', '/genetics/reader.js', '/genetics/reader.css'];
+  '/import/local.js', '/medpsych/mobile-bank.js', '/genetics/reader.js', '/genetics/reader.css',
+  '/genetics/genetics_bank.js', '/genetics/genetics_study.js'];
 const GENERIC = `(() => { const top = document.querySelector('.desk-topbar'); const cs = top && getComputedStyle(top);
   const side = document.querySelector('.desk-sidebar');
   return { url: location.pathname + location.search, title: document.title,
