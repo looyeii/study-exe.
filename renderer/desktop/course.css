@@ -2413,35 +2413,15 @@ body.desk-shell.genetics .reader .map-root p {
   font-size: 13.5px;
   line-height: 1.6;
 }
-body.desk-shell.genetics .reader .exam-blueprint {
-  margin: 16px 0 0;
-  padding: 15px 18px;
-  border: 1px solid var(--cs-line);
-  border-radius: 15px;
-  background: var(--paper);
-}
-body.desk-shell.genetics .reader .exam-blueprint .bp-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
 body.desk-shell.genetics .reader .guide-search-bar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 152px auto;
-  align-items: center;
-  gap: 10px;
   margin: 16px 0 0;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
 }
-body.desk-shell.genetics .reader .guide-search-bar input[type=search],
-body.desk-shell.genetics .reader .guide-search-bar select {
-  min-height: 38px;
-  border-radius: 9px;
-  font-size: 13.5px;
+body.desk-shell.genetics .reader .guide-search-bar input[type=search] {
+  min-height: 40px;
+  border-radius: 11px;
+  border-color: var(--line);
+  font-size: 14px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
 }
 body.desk-shell.genetics .reader .guide-search-list {
   display: grid;
@@ -2472,7 +2452,7 @@ body.desk-shell.genetics .reader .branches li::after {
   display: none !important;
 }
 body.desk-shell.genetics .reader .branches li { min-width: 0; }
-body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches li:has(a[data-chapter-id="sprint"]) {
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .branches li:has(a[data-chapter-id="reference"]) {
   grid-column: 1 / -1;
 }
 body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .map-node,
@@ -2492,9 +2472,9 @@ body.desk-shell.genetics .reader[data-page=bank] #bank-map .map-node {
   box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
   transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease;
 }
-body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .map-node[data-chapter-id="sprint"] {
-  border-color: var(--g-warn-line);
-  background: linear-gradient(108deg, var(--g-warn-bg) 0%, color-mix(in srgb, var(--cs-soft) 32%, var(--paper)) 52%, var(--paper) 100%);
+body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .map-node[data-chapter-id="reference"] {
+  border-color: var(--cs-line);
+  background: linear-gradient(108deg, var(--paper) 0%, color-mix(in srgb, var(--cs-soft) 55%, var(--paper)) 100%);
 }
 body.desk-shell.genetics:not(.chapter-open) .reader[data-page=checklist] > nav .map-node::after,
 body.desk-shell.genetics .reader[data-page=bank] #bank-map .map-node::after {
@@ -2533,9 +2513,13 @@ body.desk-shell.genetics .reader .node-index {
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
-body.desk-shell.genetics .reader .map-node[data-chapter-id="sprint"] .node-index {
-  background: var(--g-warn-accent);
-  color: #fff;
+body.desk-shell.genetics .reader .map-node[data-chapter-id="reference"] .node-index {
+  background: var(--cs-accent);
+  color: var(--on-brand, #fff);
+}
+:root[data-theme=dark] body.desk-shell.genetics .reader .map-node[data-chapter-id="reference"] .node-index {
+  background: #a95f3a;
+  color: #fffaf5;
 }
 body.desk-shell.genetics .reader .node-body { display: grid; gap: 2px; flex: 1; min-width: 0; }
 body.desk-shell.genetics .reader .node-body strong {
@@ -2775,21 +2759,36 @@ body.desk-shell.genetics .genetics-rail .g-rail-cta:hover {
   color: var(--on-brand, #fff);
 }
 
-/* ---- 9.3 Chapter reading typography & scenario cards (Desktop polish) ---- */
+/* ---- 9.3 Chapter reading typography (Monochrome desktop polish) ---- */
 body.desk-shell.genetics .reader[data-page=checklist] .chapter-title {
-  margin: 0 0 20px;
-  padding: 22px 26px 22px;
-  border-radius: 18px;
+  margin: 0 0 18px;
+  padding: 20px 26px;
+  border: 1px solid var(--cs-line);
+  border-left: 4px solid var(--cs-accent);
+  border-radius: 16px;
+  background: linear-gradient(112deg, var(--cs-soft) 0%, color-mix(in srgb, var(--cs-soft) 35%, var(--paper)) 55%, var(--paper) 100%);
   box-shadow: var(--cs-shadow);
 }
 body.desk-shell.genetics .reader[data-page=checklist] .chapter-title small {
-  color: var(--g-chapter-note, #d4f0e8);
+  color: var(--cs-accent);
+  font-size: 12px;
+  font-weight: 680;
+  letter-spacing: .06em;
 }
 body.desk-shell.genetics .reader[data-page=checklist] .chapter-title h2 {
   font-family: var(--display-font, var(--mobile-font, "Microsoft YaHei", sans-serif));
-  font-size: clamp(23px, 2.1vw, 28px);
+  font-size: clamp(22px, 2vw, 27px);
   font-weight: 680;
-  color: #fbfffd;
+  color: var(--ink);
+  margin-top: 5px;
+}
+body.desk-shell.genetics .reader[data-page=checklist] .chapter-map a {
+  color: var(--cs-accent);
+  border-color: var(--cs-line);
+}
+body.desk-shell.genetics .reader[data-page=checklist] .chapter-map a:hover {
+  background: var(--cs-soft);
+  border-color: var(--cs-accent);
 }
 body.desk-shell.genetics .reader[data-page=checklist] .g-kp {
   margin: 0 0 18px;
@@ -2797,6 +2796,20 @@ body.desk-shell.genetics .reader[data-page=checklist] .g-kp {
   border-radius: 16px;
   box-shadow: var(--cs-shadow);
   scroll-margin-top: calc(var(--desk-topbar-h, 0px) + 18px);
+}
+body.desk-shell.genetics .reader[data-page=checklist] .g-kp-num {
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader[data-page=checklist] .g-kp-practice {
+  border-color: var(--cs-line);
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader[data-page=checklist] .g-kp-practice:hover {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand, #fff);
 }
 body.desk-shell.genetics .reader[data-page=checklist] .g-kp-head h3 {
   font-size: 19px;
@@ -2809,14 +2822,29 @@ body.desk-shell.genetics .reader[data-page=checklist] .g-kp-body {
 body.desk-shell.genetics .reader[data-page=checklist] .g-box {
   margin: 14px 0;
   padding: 13px 16px;
-  border-radius: 13px;
-}
-body.desk-shell.genetics .reader[data-page=checklist] .g-lead {
-  margin: 12px 0 14px;
-  padding: 12px 16px;
+  border-left-color: var(--cs-accent);
   border-radius: 12px;
-  font-size: 15px;
 }
+body.desk-shell.genetics .reader[data-page=checklist] .g-box-badge {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader[data-page=checklist] .g-box-title { color: var(--ink); }
+body.desk-shell.genetics .reader[data-page=checklist] .case {
+  border-left-color: var(--cs-accent);
+  background: color-mix(in srgb, var(--cs-soft) 45%, var(--paper));
+}
+body.desk-shell.genetics .reader[data-page=checklist] .example-label {
+  background: var(--cs-soft);
+  border-color: var(--cs-line);
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader th {
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader td:first-child { color: var(--cs-accent); }
 body.desk-shell.genetics .reader .illustration img {
   max-height: 66vh;
   object-fit: contain;
@@ -3021,7 +3049,39 @@ body.desk-shell.genetics .reader #bank-study .q-card-foot {
 body.desk-shell.genetics .reader #bank-study .q-kp-slot a.topic-jump-chip {
   min-height: 32px;
   padding: 4px 12px;
+  border-color: var(--cs-line);
+  background: var(--cs-soft);
+  color: var(--cs-accent);
   font-size: 12.5px;
+}
+body.desk-shell.genetics .reader #bank-study .q-kp-slot a.topic-jump-chip:hover {
+  border-color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader #bank-study .q-kp-slot .tjc-code {
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader #bank-study .q-foot-right .retry-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+}
+body.desk-shell.genetics .reader #bank-study .q .head .badge,
+body.desk-shell.genetics .reader #bank-study .q .choice-letter {
+  background: var(--cs-soft);
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader #bank-study .q .head h2,
+body.desk-shell.genetics .reader #bank-study .q details.mobile-explanation > summary,
+body.desk-shell.genetics .reader #bank-study .q details.mobile-explanation h3 {
+  color: var(--cs-accent);
+}
+body.desk-shell.genetics .reader #bank-study .q details.mobile-explanation h3 {
+  border-left-color: var(--cs-line);
+}
+body.desk-shell.genetics .reader #bank-study .q .self-mark button.primary-action {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+  color: var(--on-brand, #fff);
 }
 body.desk-shell.genetics .reader #bank-study footer.practice-pages {
   position: static;

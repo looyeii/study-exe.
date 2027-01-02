@@ -152,19 +152,6 @@
     const kpBody = kpCard.querySelector('.g-rail-body');
 
     if (pageType === 'checklist') {
-      const pendingBtn = document.createElement('button');
-      pendingBtn.type = 'button';
-      pendingBtn.className = 'g-rail-mini-btn';
-      pendingBtn.textContent = '仅未掌握';
-      pendingBtn.setAttribute('aria-pressed', 'false');
-      pendingBtn.onclick = () => {
-        if (typeof window.toggleGeneticsPending === 'function') {
-          const on = window.toggleGeneticsPending();
-          pendingBtn.setAttribute('aria-pressed', String(on));
-        }
-      };
-      kpHeadRow.append(pendingBtn);
-
       const navLinks = [...reader.querySelectorAll(':scope > nav a.map-node')];
       chBody.innerHTML = navLinks.map(a => {
         const href = a.getAttribute('href') || '#';
@@ -186,17 +173,14 @@
           kpBody.innerHTML = '';
           return;
         }
-        pendingBtn.setAttribute('aria-pressed', String(current.classList.contains('only-pending')));
         const kps = [...current.querySelectorAll('article.g-kp')];
         kpBody.innerHTML = kps.map(kp => {
           const num = kp.querySelector('.g-kp-num')?.textContent?.trim() || '';
           const t = kp.querySelector('.g-kp-head h3')?.textContent?.trim() || '';
-          const done = kp.classList.contains('is-done');
-          return `<button type="button" class="g-rail-kp${done ? ' is-done' : ''}" data-kp-target="${escHtml(kp.id)}">` +
+          return `<button type="button" class="g-rail-kp" data-kp-target="${escHtml(kp.id)}">` +
             `<span class="g-rail-kp-no">${escHtml(num)}</span>` +
-            `<span class="g-rail-txt">${escHtml(t)}</span>` +
-            `<span class="g-rail-dot" aria-hidden="true"></span></button>`;
-        }).join('') + (cid !== 'sprint'
+            `<span class="g-rail-txt">${escHtml(t)}</span></button>`;
+        }).join('') + (cid !== 'reference'
           ? `<a class="g-rail-cta" href="bank.html#${escHtml(cid)}">去练本章题库 →</a>`
           : `<a class="g-rail-cta" href="bank.html">进入遗传学题库 →</a>`);
       };

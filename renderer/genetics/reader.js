@@ -8,9 +8,10 @@
   const menu = reader.querySelectorAll(':scope > header,:scope > nav');
   const turn = reader.querySelector('.turn');
   const brand = document.querySelector('.course-switch');
-  const MASTERY_KEY = 'genetics-checklist-v2';
   let current;
   let recite = questions && new URLSearchParams(location.search).get('recite') === '1';
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   if (questions) {
     const bar = document.querySelector('.app-bar-inner');
@@ -35,83 +36,26 @@
     }
   }
 
-  /* ---- Mastery state for checklist.html ---- */
-  function readMastery() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(MASTERY_KEY) || '{}');
-      return raw && typeof raw === 'object' ? raw : {};
-    } catch { return {}; }
-  }
-  function saveMastery(map) {
-    try { localStorage.setItem(MASTERY_KEY, JSON.stringify(map)); } catch {}
-  }
-
-  let mastery = guide ? readMastery() : {};
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
-  /* ---- Guide-specific search, mastery sync & mobile edge-tool ---- */
+  /* ---- Mobile edge-tool (chapter TOC + top + directory, no reviewed state) ---- */
   let edgeTool = null;
-  let epTitle, epToc, epPending;
-  let onlyPendingChapter = false;
-
-  function syncMasteryUI() {
-    if (!guide) return;
-    const allKps = [...reader.querySelectorAll('main > section:not(#sprint) > article.g-kp')];
-    let totalDone = 0;
-    for (const kp of reader.querySelectorAll('article.g-kp')) {
-      const id = kp.id;
-      const done = Boolean(mastery[id]);
-      kp.classList.toggle('is-done', done);
-      const cb = kp.querySelector('input[data-kp]');
-      if (cb) cb.checked = done;
-      if (done && !kp.closest('#sprint')) totalDone++;
-    }
-    const rootEl = document.getElementById('guide-map-root');
-    if (rootEl) {
-      rootEl.dataset.progressDone = String(totalDone);
-      rootEl.dataset.progressTotal = String(allKps.length);
-      const p = rootEl.querySelector('p');
-      if (p) {
-        p.textContent = `16 章 · ${allKps.length} 个分标知识点 · 已掌握 ${totalDone} / ${allKps.length} · 融情景剖析、考频星标与易错勘误`;
-      }
-    }
-    // Update chapter card mastery counts in directory
-    for (const sec of nodes) {
-      const cid = sec.id;
-      if (cid === 'sprint') continue;
-      const secKps = [...sec.querySelectorAll('article.g-kp')];
-      const secDone = secKps.filter(k => Boolean(mastery[k.id])).length;
-      const navLink = reader.querySelector(`:scope > nav a[data-chapter-id="${cid}"]`);
-      if (navLink) {
-        navLink.dataset.progressDone = String(secDone);
-        navLink.dataset.progressTotal = String(secKps.length);
-        const sm = navLink.querySelector('small');
-        if (sm) {
-          const base = sm.dataset.baseText || sm.textContent;
-          sm.dataset.baseText = base;
-          sm.textContent = secDone > 0 ? `${base} · 已掌握 ${secDone}/${secKps.length}` : base;
-        }
-      }
-    }
-    if (current) refreshChapterToc();
-  }
+  let epTitle, epToc;
 
   function refreshChapterToc() {
-    if (!current || !epToc) return;
+    if (!current) return;
     const kps = [...current.querySelectorAll('article.g-kp')];
-    const doneCnt = kps.filter(k => Boolean(mastery[k.id])).length;
-    if (epTitle) epTitle.textContent = `本章已掌握 ${doneCnt} / ${kps.length}`;
-    epToc.innerHTML = kps.map(kp => {
-      const num = kp.querySelector('.g-kp-num')?.textContent?.trim() || '';
-      const title = kp.querySelector('.g-kp-head h3')?.textContent?.trim() || '';
-      const isDone = Boolean(mastery[kp.id]);
-      return `<button type="button" class="ep-toc-item${isDone ? ' is-done' : ''}" data-target="${esc(kp.id)}">` +
-        `<span class="ep-toc-code">${esc(num)}</span>` +
-        `<span class="ep-toc-label">${esc(title)}</span>` +
-        `<span class="ep-toc-dot" aria-hidden="true"></span></button>`;
-    }).join('');
-    // Also notify desktop right rail if mounted
-    window.dispatchEvent(new CustomEvent('genetics-chapter-updated', { detail: { chapter: current.id, onlyPending: onlyPendingChapter } }));
+    if (epTitle) {
+      epTitle.textContent = current.querySelector('.chapter-title h2')?.textContent?.trim() || '本章目录';
+    }
+    if (epToc) {
+      epToc.innerHTML = kps.map(kp => {
+        const num = kp.querySelector('.g-kp-num')?.textContent?.trim() || '';
+        const title = kp.querySelector('.g-kp-head h3')?.textContent?.trim() || '';
+        return `<button type="button" class="ep-toc-item" data-target="${esc(kp.id)}">` +
+          `<span class="ep-toc-code">${esc(num)}</span>` +
+          `<span class="ep-toc-label">${esc(title)}</span></button>`;
+      }).join('');
+    }
+    window.dispatchEvent(new CustomEvent('genetics-chapter-updated', { detail: { chapter: current.id } }));
   }
 
   function initEdgeTool() {
@@ -120,23 +64,19 @@
     edgeTool.className = 'edge-tool genetics-edge-tool';
     edgeTool.dataset.open = 'false';
     edgeTool.hidden = true;
-    edgeTool.setAttribute('aria-label', '本章阅读工具');
+    edgeTool.setAttribute('aria-label', '本章导航');
     edgeTool.innerHTML =
-      '<button type="button" class="edge-orb" aria-expanded="false" aria-label="展开阅读工具" title="展开阅读工具（可上下拖动）">' +
+      '<button type="button" class="edge-orb" aria-expanded="false" aria-label="展开本章导航">' +
         '<span class="edge-orb-ring"><span class="edge-orb-core"></span></span>' +
       '</button>' +
       '<div class="edge-panel" hidden>' +
         '<div class="ep-head">' +
           '<span class="ep-title"></span>' +
-          '<button type="button" class="ep-close" aria-label="收起工具">' +
+          '<button type="button" class="ep-close" aria-label="收起">' +
             '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           '</button>' +
         '</div>' +
         '<div class="ep-actions">' +
-          '<button type="button" class="ep-act ep-pending" aria-pressed="false">' +
-            '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.45"/><path d="M5.6 8.2 7.2 9.8 10.6 6.3" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-            '<span>仅未掌握</span>' +
-          '</button>' +
           '<button type="button" class="ep-act ep-top">' +
             '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 3.2 3.8 7.5M8 3.2l4.2 4.3M8 3.6v9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
             '<span>回顶部</span>' +
@@ -155,7 +95,6 @@
     const panelEl = edgeTool.querySelector('.edge-panel');
     epTitle = edgeTool.querySelector('.ep-title');
     const epClose = edgeTool.querySelector('.ep-close');
-    epPending = edgeTool.querySelector('.ep-pending');
     const epTop = edgeTool.querySelector('.ep-top');
     epToc = edgeTool.querySelector('.ep-toc');
 
@@ -194,7 +133,6 @@
       if (!current) return;
       let best = null, bestDist = Infinity;
       for (const kp of current.querySelectorAll('article.g-kp')) {
-        if (onlyPendingChapter && kp.classList.contains('is-done')) continue;
         const d = Math.abs(kp.getBoundingClientRect().top - 96);
         if (d < bestDist) { bestDist = d; best = kp.id; }
       }
@@ -249,12 +187,6 @@
       setOpen(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    epPending.addEventListener('click', () => {
-      onlyPendingChapter = !onlyPendingChapter;
-      epPending.setAttribute('aria-pressed', String(onlyPendingChapter));
-      if (current) current.classList.toggle('only-pending', onlyPendingChapter);
-      window.dispatchEvent(new CustomEvent('genetics-chapter-updated', { detail: { chapter: current?.id || '', onlyPending: onlyPendingChapter } }));
-    });
     epToc.addEventListener('click', e => {
       const btn = e.target.closest('.ep-toc-item');
       if (!btn) return;
@@ -275,8 +207,6 @@
     if (!guide) return;
     const dataEl = document.getElementById('kp-index-data');
     const searchInput = document.getElementById('guide-search');
-    const starFilter = document.getElementById('guide-star-filter');
-    const pendingToggle = document.getElementById('guide-only-pending');
     const resultBox = document.getElementById('guide-search-results');
     const navEl = reader.querySelector(':scope > nav');
     if (!dataEl || !searchInput || !resultBox) return;
@@ -284,46 +214,30 @@
     const indexData = JSON.parse(dataEl.textContent || '[]');
     function runSearch() {
       const kw = searchInput.value.trim().toLowerCase();
-      const minStars = Number(starFilter?.value || 0);
-      const onlyPend = Boolean(pendingToggle?.checked);
-      const active = Boolean(kw || minStars > 0 || onlyPend);
-      resultBox.hidden = !active;
-      if (navEl && !current) navEl.hidden = active;
-      if (!active) {
+      resultBox.hidden = !kw;
+      if (navEl && !current) navEl.hidden = Boolean(kw);
+      if (!kw) {
         resultBox.innerHTML = '';
         return;
       }
       const hits = indexData.filter(item => {
-        if (minStars > 0 && (item.stars || 0) < minStars) return false;
-        if (onlyPend && mastery[item.id]) return false;
-        if (kw) {
-          const hay = (item.num + ' ' + item.title + ' ' + item.chTitle + ' ' + item.tag + ' ' + item.text).toLowerCase();
-          if (!hay.includes(kw)) return false;
-        }
-        return true;
+        const hay = (item.num + ' ' + item.title + ' ' + item.chTitle + ' ' + item.text).toLowerCase();
+        return hay.includes(kw);
       });
       if (!hits.length) {
-        resultBox.innerHTML = '<p class="guide-search-empty">没有找到匹配的知识点，试试换个关键词（如 PAH、21三体、HWE、Ph）。</p>';
+        resultBox.innerHTML = '<p class="guide-search-empty">没有找到匹配的知识点。</p>';
         return;
       }
       resultBox.innerHTML =
-        `<div class="guide-search-count">找到 <b>${hits.length}</b> 个匹配知识点</div>` +
         '<div class="guide-search-list">' +
         hits.slice(0, 60).map(item =>
           `<a class="guide-hit" href="#${esc(item.id)}">` +
           `<span class="guide-hit-top"><span class="g-kp-num">${esc(item.num)}</span>` +
-          `<strong>${esc(item.title)}</strong>` +
-          (item.stars >= 2 ? `<span class="g-kp-stars">${'★'.repeat(item.stars)}</span>` : '') +
-          (mastery[item.id] ? '<span class="guide-hit-done">已掌握</span>' : '') +
-          `</span><small>${esc(item.chNum)} ${esc(item.chTitle)}${item.tag ? ' · ' + esc(item.tag) : ''}</small></a>`
+          `<strong>${esc(item.title)}</strong></span>` +
+          `<small>${esc(item.chNum)} ${esc(item.chTitle)}</small></a>`
         ).join('') + '</div>';
     }
     searchInput.addEventListener('input', runSearch);
-    starFilter?.addEventListener('change', runSearch);
-    pendingToggle?.addEventListener('change', runSearch);
-    reader.addEventListener('change', e => {
-      if (e.target.matches('input[data-kp]') && !resultBox.hidden) runSearch();
-    });
   }
 
   /* ---- Reading position save/restore ---- */
@@ -346,16 +260,6 @@
     window.addEventListener('scroll', scheduleSave, { passive: true });
     window.addEventListener('pagehide', savePosition);
     document.addEventListener('toggle', savePosition, true);
-    reader.addEventListener('change', e => {
-      const cb = e.target.closest('input[data-kp]');
-      if (!cb) return;
-      const id = cb.dataset.kp;
-      mastery = readMastery();
-      if (cb.checked) mastery[id] = 1;
-      else delete mastery[id];
-      saveMastery(mastery);
-      syncMasteryUI();
-    });
 
     for (const [i, node] of nodes.entries()) {
       const footer = node.querySelector(':scope > footer');
@@ -372,7 +276,6 @@
     }
     initEdgeTool();
     initGuideSearch();
-    syncMasteryUI();
   }
 
   function show() {
@@ -395,10 +298,8 @@
         edgeTool.querySelector('.edge-panel').hidden = true;
       }
       if (current) {
-        current.classList.toggle('only-pending', onlyPendingChapter);
         refreshChapterToc();
       } else {
-        // Re-apply search visibility if returning to directory
         const resBox = document.getElementById('guide-search-results');
         const navEl = reader.querySelector(':scope > nav');
         if (resBox && navEl && !resBox.hidden) navEl.hidden = true;
@@ -415,7 +316,7 @@
       } else {
         scrollTo(0, saved?.y || 0);
       }
-      window.dispatchEvent(new CustomEvent('genetics-chapter-updated', { detail: { chapter: current?.id || '', onlyPending: onlyPendingChapter } }));
+      window.dispatchEvent(new CustomEvent('genetics-chapter-updated', { detail: { chapter: current?.id || '' } }));
       return;
     }
 
@@ -466,20 +367,7 @@
     }
   }
 
-  window.toggleGeneticsPending = () => {
-    onlyPendingChapter = !onlyPendingChapter;
-    if (epPending) epPending.setAttribute('aria-pressed', String(onlyPendingChapter));
-    if (current) current.classList.toggle('only-pending', onlyPendingChapter);
-    window.dispatchEvent(new CustomEvent('genetics-chapter-updated', { detail: { chapter: current?.id || '', onlyPending: onlyPendingChapter } }));
-    return onlyPendingChapter;
-  };
   window.turnGeneticsPage = change;
   window.addEventListener('hashchange', show);
-  window.addEventListener('storage', e => {
-    if (e.key === MASTERY_KEY && guide) {
-      mastery = readMastery();
-      syncMasteryUI();
-    }
-  });
   show();
 })();
