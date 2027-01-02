@@ -205,16 +205,73 @@ function buildCloudEntry(){
 function syncBadge(id){
  return window.CourseSyncHost?'<span class="bank-sync-state" data-sync-book="'+esc(id)+'"></span>':'';
 }
+const BANK_META_KEY='course-bank-progress-meta-v1';
 const BUILTIN_BANKS={
  physiology:{key:'physiology-question-bank-v2',total:3515},
- medpsych:{key:'medpsych-bank-v1',total:273}
+ medpsych:{key:'medpsych-bank-v1',total:346},
+ genetics:{key:'genetics-site-bank-v1',total:407}
 };
+const discoveringBanks=new Set();
+function readBankMeta(){
+ try{
+   const parsed=JSON.parse(localStorage.getItem(BANK_META_KEY)||'{}');
+   return parsed&&typeof parsed==='object'?parsed:{};
+ }catch{return {}}
+}
+function saveBankMeta(slug,entry){
+ if(!slug||!entry||!(entry.total>0))return;
+ try{
+   const all=readBankMeta();
+   all[slug]={key:entry.key||all[slug]?.key||'',total:Number(entry.total)||0,done:Number(entry.done)||0,updatedAt:Date.now()};
+   localStorage.setItem(BANK_META_KEY,JSON.stringify(all));
+ }catch{}
+}
 function countBuiltinDone(storageKey,total){
+ if(!storageKey)return 0;
  try{
    const raw=JSON.parse(localStorage.getItem(storageKey)||'{}');
    if(!raw||typeof raw!=='object')return 0;
    return Math.min(total,Object.values(raw).filter(Boolean).length);
  }catch{return 0}
+}
+function resolveBuiltinProgress(slug,el){
+ const meta=readBankMeta()[slug];
+ const fallback=BUILTIN_BANKS[slug];
+ const key=el?.dataset?.bankKey||meta?.key||fallback?.key||'';
+ if(meta&&meta.scoped&&typeof meta.total==='number'&&meta.total>=0){
+   const total=Math.max(0,Number(meta.total)||0);
+   const done=Math.min(total,Math.max(0,Number(meta.done)||0));
+   return {key,done,total};
+ }
+ const attrTotal=Number(el?.dataset?.bankTotal)||0;
+ const total=meta?.total>0?meta.total:(attrTotal>0?attrTotal:(fallback?.total||0));
+ if(!(total>0))return null;
+ const done=key?countBuiltinDone(key,total):Math.min(total,Math.max(0,Number(meta?.done)||0));
+ return {key,done,total};
+}
+async function discoverBuiltinBank(slug,href){
+ if(!slug||!href||discoveringBanks.has(slug))return;
+ discoveringBanks.add(slug);
+ try{
+   const res=await fetch(href,{cache:'no-cache'});
+   if(!res.ok)return;
+   const html=await res.text();
+   const keyMatch=html.match(/data-bank-key="([^"]+)"/)||html.match(/progressKey\s*=\s*['"]([^'"]+)['"]/)||html.match(/const\s+key\s*=\s*['"]([^'"]+)['"]/);
+   const key=keyMatch?keyMatch[1]:'';
+   let total=0;
+   const totalAttr=html.match(/data-bank-total="(\d+)"/);
+   if(totalAttr)total=Number(totalAttr[1])||0;
+   if(!total){
+     const jsonMatch=html.match(/id="(?:question-data|data)"[^>]*>([\s\S]*?)<\/script>/);
+     if(jsonMatch){
+       try{const parsed=JSON.parse(jsonMatch[1]);if(Array.isArray(parsed))total=parsed.length;}catch{}
+     }
+   }
+   if(total>0){
+     saveBankMeta(slug,{key,total,done:countBuiltinDone(key,total)});
+     renderBuiltinProgress();
+   }
+ }catch{}
 }
 function progressInfo(done,total){
  const safeTotal=Math.max(0,Number(total)||0);
@@ -250,16 +307,31 @@ function mountPie(container,done,total){
 function renderBuiltinProgress(){
  if(location.pathname!=='/bank.html')return;
  for(const link of document.querySelectorAll('.course-choices a.tile')){
-   const cfg=BUILTIN_BANKS[link.pathname.split('/')[1]];
-   if(!cfg)continue;
-   link.classList.add('has-pie');
-   mountPie(link,countBuiltinDone(cfg.key,cfg.total),cfg.total);
+   const slug=link.dataset.bankProgress||link.pathname.split('/')[1];
+   if(!slug)continue;
+   const stat=resolveBuiltinProgress(slug,link);
+   if(stat){
+     link.classList.add('has-pie');
+     mountPie(link,stat.done,stat.total);
+   }else{
+     discoverBuiltinBank(slug,link.href);
+   }
  }
- for(const card of document.querySelectorAll('.d-hub-card[data-bank-progress]')){
-   const cfg=BUILTIN_BANKS[card.dataset.bankProgress];
-   const top=cfg&&card.querySelector('.d-hub-card-top');
-   if(!top)continue;
-   mountPie(top,countBuiltinDone(cfg.key,cfg.total),cfg.total);
+ const cards=new Set([
+   ...document.querySelectorAll('.d-hub-card[data-bank-progress]'),
+   ...document.querySelectorAll('section[aria-labelledby="builtin-banks-title"] .d-hub-card')
+ ]);
+ for(const card of cards){
+   const primaryLink=card.querySelector('.d-hub-foot a[href], a[href]');
+   const slug=card.dataset.bankProgress||(primaryLink?new URL(primaryLink.href,location.href).pathname.split('/')[1]:'');
+   const top=card.querySelector('.d-hub-card-top');
+   if(!slug||!top)continue;
+   const stat=resolveBuiltinProgress(slug,card);
+   if(stat){
+     mountPie(top,stat.done,stat.total);
+   }else if(primaryLink){
+     discoverBuiltinBank(slug,primaryLink.href);
+   }
  }
 }
 async function refreshSyncBadges(){
@@ -1130,7 +1202,13 @@ function start(list,retry,random,reciteMode=false){
  if(!list.length)return map();
  session=list.slice();redo=retry;recite=!!reciteMode;shuffled=!!random;attempts={};clearedInSession=new Set();pointer=0;
  if(random)for(let i=session.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[session[i],session[j]]=[session[j],session[i]]}
- else if(!redo&&!recite)pointer=Math.max(0,session.findIndex(q=>q.id===progress.last));
+ else if(!redo&&!recite){
+   const latest=saved(book.id);
+   const todo=[],finished=[];
+   for(const q of session){if(latest[q.id]?.done)finished.push(q);else todo.push(q)}
+   session=[...todo,...finished];
+   pointer=0;
+ }
  if(location.hash!=='#play')history.pushState(null,'','#play');
  document.body.dataset.screen='bank';play()
 }

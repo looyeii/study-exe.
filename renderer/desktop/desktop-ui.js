@@ -29,7 +29,8 @@
     psychBank: '/medpsych/bank.html',
     psychWrong: '/medpsych/bank.html?mode=mistakes',
     geneCheck: '/genetics/checklist.html',
-    geneRecall: '/genetics/recall.html',
+    geneBank: '/genetics/bank.html',
+    geneWrong: '/genetics/bank.html?mode=wrong',
     anatomyCheck: '/anatomy/checklist.html',
     englishCheck: '/medenglish/checklist.html',
     englishClass: '/medenglish/b-class.html'
@@ -61,8 +62,9 @@
       accent: 'var(--course-gene)',
       hub: PATH.checklist,
       links: [
-        { key: 'checklist', label: '复习清单', href: PATH.geneCheck, hint: '26 级讲义' },
-        { key: 'recall', label: '往年回忆题', href: PATH.geneRecall, hint: '130 题' }
+        { key: 'checklist', label: '复习清单', href: PATH.geneCheck, hint: '16 章' },
+        { key: 'bank', label: '题库', href: PATH.geneBank, hint: '407 题' },
+        { key: 'mistakes', label: '错题集', href: PATH.geneWrong, hint: '重做' }
       ]
     },
     anatomy: {
@@ -132,7 +134,12 @@
       }
     } else if (path.includes('/genetics/')) {
       courseKey = 'gene';
-      if (path.includes('recall')) { key = 'recall'; navKey = 'checklist'; courseLink = 'recall'; label = '往年回忆题'; group = '医学遗传学'; }
+      if (path.includes('bank.html')) {
+        key = navKey = courseLink = mode === 'wrong' ? 'mistakes' : 'bank';
+        label = mode === 'wrong' ? '错题集' : '题库';
+        group = '医学遗传学';
+      }
+      else if (path.includes('recall')) { key = 'recall'; navKey = 'checklist'; courseLink = 'checklist'; label = '往年回忆题'; group = '医学遗传学'; }
       else { key = 'checklist'; navKey = 'checklist'; courseLink = 'checklist'; label = '复习清单'; group = '医学遗传学'; }
     } else if (path.includes('/anatomy/')) {
       courseKey = 'anatomy';
@@ -452,7 +459,8 @@
       { group: '医学心理学', label: '题库', sub: '346 道题（含真题卷与总论小测）', href: PATH.psychBank, icon: 'bank', kw: 'xinli 心理学 医学心理学 题库 刷题 真题' },
       { group: '医学心理学', label: '错题集', sub: '重做医学心理学错题', href: PATH.psychWrong, icon: 'mistakes', kw: 'xinli 心理学 错题 重做' },
       { group: '医学遗传学', label: '复习清单', sub: '26 级自学讲义', href: PATH.geneCheck, icon: 'checklist', kw: 'yichuan 遗传学 医学遗传学 讲义 复习' },
-      { group: '医学遗传学', label: '往年回忆题', sub: '130 道按考法合并', href: PATH.geneRecall, icon: 'bank', kw: 'yichuan 遗传学 回忆题 往年' },
+      { group: '医学遗传学', label: '题库', sub: '按章节练习', href: PATH.geneBank, icon: 'bank', kw: 'yichuan 遗传学 题库 刷题' },
+      { group: '医学遗传学', label: '错题集', sub: '错题重做', href: PATH.geneWrong, icon: 'mistakes', kw: 'yichuan 遗传学 错题' },
       { group: '局部解剖学', label: '标本指认', sub: '39 题 · 三维图解', href: PATH.anatomyCheck, icon: 'checklist', kw: 'anatomy jiejie 局解 局部解剖学 标本 指认 三维 3D' },
       { group: '医学英语', label: '大二上B班', sub: '词汇 · 构词法', href: PATH.englishClass, icon: 'checklist', kw: 'medical english yingyu 医学英语 大二上B班 单词 词汇 构词法' },
       { group: '操作', label: resolvedTheme() === 'dark' ? '切换至浅色外观' : '切换至深色外观', sub: '切换明暗主题', action: 'theme', icon: resolvedTheme() === 'dark' ? 'sun' : 'moon', kw: 'theme zhuti 主题 深色 浅色 外观 夜间' },

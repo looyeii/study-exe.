@@ -120,27 +120,153 @@
   }
 
   /* ------------------------------------------------------------------------
-     Genetics checklist: mark the current chapter in the sticky TOC
+     Genetics (checklist + bank): right-side collapsible chapter & KP rail
+     Matches Physiology & Medical Psychology desktop rail architecture.
      ------------------------------------------------------------------------ */
   function initGeneticsToc() {
-    const reader = document.querySelector('body.genetics .reader');
-    if (!reader || reader.dataset.page !== 'checklist') return;
-    const nav = reader.querySelector(':scope > nav');
-    if (!nav) return;
-    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const reader = document.querySelector('body.desk-shell.genetics .reader');
+    if (!reader) return;
+    const pageType = reader.dataset.page;
+    if (pageType !== 'checklist' && pageType !== 'bank') return;
+    if (reader.querySelector(':scope > aside.genetics-rail')) return;
 
-    const sync = () => {
-      const current = [...reader.querySelectorAll('main > section')].find((section) => !section.hidden);
-      const id = current ? current.id : '';
-      for (const link of links) {
-        if (id && link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    };
+    const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    addEventListener('hashchange', () => requestAnimationFrame(sync));
-    requestAnimationFrame(sync);
-    sync();
+    const aside = document.createElement('aside');
+    aside.className = 'course-rail genetics-rail';
+    aside.setAttribute('aria-label', '章节与知识点导航');
+
+    const chCard = document.createElement('section');
+    chCard.className = 'g-rail-card g-rail-chapters';
+    chCard.innerHTML = '<h4 class="g-rail-head">章节目录</h4><div class="g-rail-body"></div>';
+
+    const kpCard = document.createElement('section');
+    kpCard.className = 'g-rail-card g-rail-kps';
+    kpCard.innerHTML = '<div class="g-rail-head-row"><h4 class="g-rail-head">本章知识点</h4></div><div class="g-rail-body"></div>';
+
+    aside.append(chCard, kpCard);
+    reader.append(aside);
+
+    const chBody = chCard.querySelector('.g-rail-body');
+    const kpHeadRow = kpCard.querySelector('.g-rail-head-row');
+    const kpBody = kpCard.querySelector('.g-rail-body');
+
+    if (pageType === 'checklist') {
+      const pendingBtn = document.createElement('button');
+      pendingBtn.type = 'button';
+      pendingBtn.className = 'g-rail-mini-btn';
+      pendingBtn.textContent = '仅未掌握';
+      pendingBtn.setAttribute('aria-pressed', 'false');
+      pendingBtn.onclick = () => {
+        if (typeof window.toggleGeneticsPending === 'function') {
+          const on = window.toggleGeneticsPending();
+          pendingBtn.setAttribute('aria-pressed', String(on));
+        }
+      };
+      kpHeadRow.append(pendingBtn);
+
+      const navLinks = [...reader.querySelectorAll(':scope > nav a.map-node')];
+      chBody.innerHTML = navLinks.map(a => {
+        const href = a.getAttribute('href') || '#';
+        const cid = a.dataset.chapterId || href.slice(1);
+        const idx = a.querySelector('.node-index')?.textContent?.trim() || '';
+        const title = a.querySelector('.node-body strong')?.textContent?.trim() || a.textContent.trim();
+        return `<a class="g-rail-link" href="${escHtml(href)}" data-chapter-id="${escHtml(cid)}"><span class="g-rail-idx">${escHtml(idx)}</span><span class="g-rail-txt">${escHtml(title)}</span></a>`;
+      }).join('');
+
+      const syncChecklist = () => {
+        const current = [...reader.querySelectorAll('main > section')].find(s => !s.hidden);
+        const cid = current ? current.id : '';
+        aside.hidden = !cid;
+        for (const a of chBody.querySelectorAll('.g-rail-link')) {
+          if (cid && a.dataset.chapterId === cid) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        }
+        if (!current) {
+          kpBody.innerHTML = '';
+          return;
+        }
+        pendingBtn.setAttribute('aria-pressed', String(current.classList.contains('only-pending')));
+        const kps = [...current.querySelectorAll('article.g-kp')];
+        kpBody.innerHTML = kps.map(kp => {
+          const num = kp.querySelector('.g-kp-num')?.textContent?.trim() || '';
+          const t = kp.querySelector('.g-kp-head h3')?.textContent?.trim() || '';
+          const done = kp.classList.contains('is-done');
+          return `<button type="button" class="g-rail-kp${done ? ' is-done' : ''}" data-kp-target="${escHtml(kp.id)}">` +
+            `<span class="g-rail-kp-no">${escHtml(num)}</span>` +
+            `<span class="g-rail-txt">${escHtml(t)}</span>` +
+            `<span class="g-rail-dot" aria-hidden="true"></span></button>`;
+        }).join('') + (cid !== 'sprint'
+          ? `<a class="g-rail-cta" href="bank.html#${escHtml(cid)}">去练本章题库 →</a>`
+          : `<a class="g-rail-cta" href="bank.html">进入遗传学题库 →</a>`);
+      };
+
+      kpBody.addEventListener('click', e => {
+        const btn = e.target.closest('.g-rail-kp');
+        if (!btn) return;
+        const target = document.getElementById(btn.dataset.kpTarget);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.classList.remove('is-kp-focus');
+          void target.offsetWidth;
+          target.classList.add('is-kp-focus');
+        }
+      });
+
+      addEventListener('hashchange', () => requestAnimationFrame(syncChecklist));
+      addEventListener('genetics-chapter-updated', syncChecklist);
+      requestAnimationFrame(syncChecklist);
+      syncChecklist();
+    } else if (pageType === 'bank') {
+      const pf = reader.querySelector('.practice-filters');
+      if (pf) pf.open = true;
+
+      const mapLinks = [...reader.querySelectorAll('#bank-map .branches a.map-node')];
+      chBody.innerHTML = mapLinks.map(a => {
+        const cid = a.dataset.chapterId || a.hash.slice(1);
+        const idx = a.querySelector('.node-index')?.textContent?.trim() || '';
+        const title = a.querySelector('.node-body strong')?.textContent?.trim() || '';
+        return `<a class="g-rail-link" href="#${escHtml(cid)}" data-chapter-id="${escHtml(cid)}"><span class="g-rail-idx">${escHtml(idx)}</span><span class="g-rail-txt">${escHtml(title)}</span></a>`;
+      }).join('');
+
+      const syncBank = (detail) => {
+        const inPractice = document.body.dataset.view === 'practice';
+        document.body.classList.toggle('bank-open', inPractice);
+        aside.hidden = !inPractice;
+        if (!inPractice) return;
+        const cid = detail?.chapter || '';
+        for (const a of chBody.querySelectorAll('.g-rail-link')) {
+          if (cid && a.dataset.chapterId === cid) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        }
+        const topics = Array.isArray(detail?.topics) ? detail.topics : [];
+        const activeTopic = detail?.topic || '';
+        const currentAnchor = detail?.currentAnchor || '';
+        kpBody.innerHTML =
+          `<button type="button" class="g-rail-kp${!activeTopic ? ' is-active' : ''}" data-bank-topic="">` +
+          `<span class="g-rail-kp-no">全</span><span class="g-rail-txt">全部知识点</span></button>` +
+          topics.map(([anc, heading]) => {
+            const m = String(heading || '').match(/^(\d+\.\d+)\s*(.*)$/);
+            const num = m ? m[1] : '';
+            const label = m ? m[2] : heading;
+            const on = activeTopic === anc;
+            const cur = !activeTopic && currentAnchor === anc;
+            return `<button type="button" class="g-rail-kp${on ? ' is-active' : ''}${cur ? ' is-current' : ''}" data-bank-topic="${escHtml(anc)}">` +
+              `<span class="g-rail-kp-no">${escHtml(num)}</span><span class="g-rail-txt">${escHtml(label)}</span></button>`;
+          }).join('');
+      };
+
+      kpBody.addEventListener('click', e => {
+        const btn = e.target.closest('[data-bank-topic]');
+        if (!btn) return;
+        if (typeof window.setGeneticsBankTopic === 'function') {
+          window.setGeneticsBankTopic(btn.dataset.bankTopic || '');
+        }
+      });
+
+      addEventListener('genetics-bank-updated', e => syncBank(e.detail));
+      syncBank(window.__geneticsBankState || {});
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -175,18 +301,47 @@
       return wrap.firstElementChild;
     }
 
+    const META_KEY = 'course-bank-progress-meta-v1';
+
+    function saveBankMeta(slug, storageKey, doneCount, totalCount, scoped = true) {
+      if (!slug || (!scoped && !(totalCount > 0))) return;
+      const safeTotal = Math.max(0, Number(totalCount) || 0);
+      const safeDone = Math.min(safeTotal, Math.max(0, Number(doneCount) || 0));
+      try {
+        const all = JSON.parse(localStorage.getItem(META_KEY) || '{}') || {};
+        all[slug] = {
+          key: storageKey || all[slug]?.key || '',
+          done: safeDone,
+          total: safeTotal,
+          scoped: Boolean(scoped),
+          updatedAt: Date.now()
+        };
+        localStorage.setItem(META_KEY, JSON.stringify(all));
+      } catch {}
+    }
+
     function applyMapProgress(mapRoot, doneCount, totalCount) {
       if (!mapRoot) return;
+      const state = `${doneCount}/${totalCount}`;
+      const existing = mapRoot.querySelector(':scope > .bank-pie');
+      if (existing && existing.dataset.pieState === state) return;
       mapRoot.classList.add('has-pie');
-      mapRoot.querySelector(':scope > .bank-pie')?.remove();
-      mapRoot.append(createPie(doneCount, totalCount, 'map-pie'));
+      existing?.remove();
+      const pie = createPie(doneCount, totalCount, 'map-pie');
+      pie.dataset.pieState = state;
+      mapRoot.append(pie);
     }
 
     function applyNodeProgress(nodeEl, doneCount, totalCount) {
       if (!nodeEl) return;
+      const state = `${doneCount}/${totalCount}`;
+      const existing = nodeEl.querySelector(':scope > .bank-pie');
+      if (existing && existing.dataset.pieState === state) return;
       nodeEl.classList.add('has-pie');
-      nodeEl.querySelector(':scope > .bank-pie')?.remove();
-      nodeEl.append(createPie(doneCount, totalCount, 'node-pie'));
+      existing?.remove();
+      const pie = createPie(doneCount, totalCount, 'node-pie');
+      pie.dataset.pieState = state;
+      nodeEl.append(pie);
     }
 
     // Physiology bank map
@@ -198,6 +353,7 @@
         if (!map) return;
         const scoped = DATA.filter(passesScope);
         const doneScoped = scoped.filter((q) => Boolean(done[q.id])).length;
+        saveBankMeta('physiology', typeof progressKey === 'string' ? progressKey : 'physiology-question-bank-v2', doneScoped, scoped.length, true);
         applyMapProgress(map.querySelector('.map-root'), doneScoped, scoped.length);
 
         const byChapter = new Map(CHAPTERS.map((ch) => [ch.id, { total: 0, done: 0 }]));
@@ -242,6 +398,7 @@
         if (!bankMap) return;
         const scoped = qs.filter(questionScope.matches);
         const doneScoped = scoped.filter((q) => Boolean(done[q.id])).length;
+        saveBankMeta('medpsych', typeof progressKey === 'string' ? progressKey : 'medpsych-bank-v1', doneScoped, scoped.length, true);
         const mapRoot = bankMap.querySelector('.map-root');
         if (mapRoot) {
           mapRoot.querySelector('p')?.remove();
@@ -271,7 +428,76 @@
         done = readStore(progressKey);
         paint();
       });
+      return;
     }
+
+    // Universal automatic bank map progress for any current or future question bank
+    const genericMap = document.querySelector('#bank-map, .study-map[data-bank-progress], [data-screen="bank"] .study-map');
+    if (!genericMap) return;
+
+    let painting = false;
+    const readNumber = (el, attr) => {
+      if (!el || !el.hasAttribute(attr)) return null;
+      const n = Number(el.getAttribute(attr));
+      return Number.isFinite(n) ? n : null;
+    };
+
+    const observeOpts = {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['data-progress-done', 'data-progress-total', 'data-overall-done', 'data-overall-total', 'data-progress-disabled']
+    };
+    const observer = new MutationObserver(() => {
+      if (!painting) paintGeneric();
+    });
+
+    const paintGeneric = () => {
+      if (painting) return;
+      painting = true;
+      observer.disconnect();
+      try {
+        const mode = new URLSearchParams(location.search).get('mode');
+        if (mode === 'wrong' || mode === 'mistakes' || genericMap.dataset.progressDisabled === 'true') {
+          genericMap.querySelectorAll('.bank-pie').forEach((el) => el.remove());
+          genericMap.querySelectorAll('.has-pie').forEach((el) => el.classList.remove('has-pie'));
+          return;
+        }
+        const mapRoot = genericMap.querySelector('.map-root');
+        const rootDone = readNumber(mapRoot, 'data-progress-done') ?? readNumber(genericMap, 'data-progress-done');
+        const rootTotal = readNumber(mapRoot, 'data-progress-total') ?? readNumber(genericMap, 'data-progress-total');
+        const overallDone = readNumber(genericMap, 'data-overall-done') ?? rootDone;
+        const overallTotal = readNumber(genericMap, 'data-overall-total') ?? rootTotal;
+        const slug = document.body.dataset.bankSlug || genericMap.dataset.bankSlug || location.pathname.split('/')[1] || '';
+        const bankKey = document.body.dataset.bankKey || genericMap.dataset.bankKey || '';
+
+        if (mapRoot && rootDone !== null && rootTotal !== null) {
+          applyMapProgress(mapRoot, rootDone, rootTotal);
+        }
+        if (slug && rootTotal !== null) {
+          saveBankMeta(slug, bankKey, rootDone ?? 0, rootTotal, true);
+        } else if (slug && overallTotal !== null && overallTotal > 0) {
+          saveBankMeta(slug, bankKey, overallDone ?? 0, overallTotal, false);
+        }
+
+        for (const nodeEl of genericMap.querySelectorAll('.branches .map-node')) {
+          const nDone = readNumber(nodeEl, 'data-progress-done');
+          const nTotal = readNumber(nodeEl, 'data-progress-total');
+          if (nDone !== null && nTotal !== null) {
+            applyNodeProgress(nodeEl, nDone, nTotal);
+          }
+        }
+      } finally {
+        observer.takeRecords();
+        observer.observe(genericMap, observeOpts);
+        painting = false;
+      }
+    };
+
+    paintGeneric();
+    addEventListener('pageshow', paintGeneric);
+    addEventListener('storage', paintGeneric);
+    addEventListener('course-practice-updated', paintGeneric);
   }
 
   /* ------------------------------------------------------------------------
@@ -282,7 +508,8 @@
     const rail =
       document.querySelector('body.desk-shell.bank-app > .bank-navigation') ||
       document.querySelector('body.desk-shell.checklist-app > aside.chapter-rail') ||
-      document.querySelector('body.desk-course:not(.android-app) .layout > .course-rail');
+      document.querySelector('body.desk-course:not(.android-app) .layout > .course-rail') ||
+      document.querySelector('body.desk-shell.genetics .reader > aside.genetics-rail');
     if (!rail || rail.querySelector('.rail-collapse-bar')) return;
 
     const STORAGE_KEY = 'course-right-rail-v1';
