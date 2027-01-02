@@ -36,7 +36,6 @@
   const defaultTypesList = allTypes.filter(t => DEFAULT_TYPES.has(t));
   const drafts = new Map();
   const revealed = new Set();
-  const retrying = new Set();
   const clearedWrongInSession = new Set();
   const shuffleIcon = '<svg class="map-btn-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
   let results = {};
@@ -45,7 +44,6 @@
   let queue = [];
   let index = 0;
   let chapter = '';
-  let resetNotice = '';
   let pendingTopicFilter = initialTopicParam;
 
   document.body.dataset.screen = 'bank';
@@ -133,6 +131,12 @@
     }
   }
 
+  function writeResults() {
+    try {
+      localStorage.setItem(key, JSON.stringify(results));
+    } catch {}
+  }
+
   function readFavs() {
     try {
       const parsed = JSON.parse(localStorage.getItem(favKey) || '{}');
@@ -178,46 +182,51 @@
     const summary = el('summary');
     const selection = el('span', '', 'filter-selection');
     summary.append(el('span', labelText), selection);
+
     const panel = el('div', '', 'filter-panel');
     const tools = el('div', '', 'filter-tools');
     const optionsBox = el('div', '', 'filter-options');
 
-    function updateLabel() {
-      if (setObj.size === allItems.length) selection.textContent = '全部';
-      else if (setObj.size === 0) selection.textContent = '未选择';
-      else if (setObj.size <= 2) selection.textContent = [...setObj].join('、');
-      else selection.textContent = `已选 ${setObj.size} 项`;
+    function updateSummary() {
+      const selected = allItems.filter(item => setObj.has(item));
+      if (!selected.length) selection.textContent = '未选择';
+      else if (selected.length === allItems.length) selection.textContent = '全部';
+      else if (selected.length <= 3) selection.textContent = selected.join('、');
+      else selection.textContent = `已选 ${selected.length} 项`;
     }
 
-    const boxes = new Map();
+    const inputs = [];
     for (const item of allItems) {
-      const label = el('label');
+      const row = el('label', '', 'filter-option');
       const cb = document.createElement('input');
       cb.type = 'checkbox';
+      cb.value = item;
       cb.checked = setObj.has(item);
       cb.onchange = () => {
         if (cb.checked) setObj.add(item);
         else setObj.delete(item);
         saveScope();
-        updateLabel();
+        updateSummary();
         updateMap();
       };
-      boxes.set(item, cb);
-      label.append(cb, el('span', `${item}（${counterFn(item)}）`));
-      optionsBox.append(label);
+      const nameSpan = el('span', item, 'filter-name');
+      const countSpan = el('span', String(counterFn(item)), 'filter-count');
+      row.append(cb, nameSpan, countSpan);
+      optionsBox.append(row);
+      inputs.push(cb);
     }
 
-    const setValues = list => {
+    const setValues = subset => {
       setObj.clear();
-      for (const item of list) setObj.add(item);
-      for (const [k, cb] of boxes.entries()) cb.checked = setObj.has(k);
+      for (const item of subset) setObj.add(item);
+      for (const cb of inputs) cb.checked = setObj.has(cb.value);
       saveScope();
-      updateLabel();
+      updateSummary();
       updateMap();
     };
 
     if (defaultSubset) {
-      tools.append(button('默认（选/判/图）', () => setValues(defaultSubset)));
+      tools.append(button('默认', () => setValues(defaultSubset)));
     }
     tools.append(
       button('全选', () => setValues(allItems)),
@@ -225,7 +234,7 @@
     );
     panel.append(tools, optionsBox);
     details.append(summary, panel);
-    updateLabel();
+    updateSummary();
     return details;
   }
 
@@ -234,42 +243,33 @@
   scopeSection.append(sourceFilter, typeFilter);
   map.before(scopeSection);
 
-  // Close open scope dropdown when clicking outside
-  document.addEventListener('pointerdown', event => {
-    for (const d of [sourceFilter, typeFilter]) {
-      if (d.open && !d.contains(event.target)) d.open = false;
-    }
-  });
+  // Mind map actions container
+  const mapRoot = map.querySelector('.map-root');
+  const mapActionsHost = el('div', '', 'map-actions-host');
+  mapRoot.after(mapActionsHost);
 
-  // Map actions container
-  const mapRoot = map.querySelector('.map-root') || map.querySelector('header');
-  if (mapRoot && !mapRoot.classList.contains('map-root')) mapRoot.classList.add('map-root');
-  const mapActionsWrap = el('div', '', 'map-actions-wrap');
-  mapRoot.after(mapActionsWrap);
-
-  // Reset practice confirmation dialog
-  const resetDialog = el('dialog', '', 'reset-practice');
+  // Reset confirmation dialog
+  const resetDialog = document.createElement('dialog');
+  resetDialog.className = 'reset-practice';
+  resetDialog.setAttribute('aria-labelledby', 'reset-question');
   resetDialog.innerHTML =
     '<form method="dialog">' +
-    '<h2>确认一键重做？</h2>' +
-    '<p>医学遗传学题库的全部答题记录会恢复为未完成，错题集也会同时清空。收藏与讲义阅读记录会保留。</p>' +
-    '<div class="dialog-actions"><button value="cancel" autofocus>取消</button><button type="button" id="confirm-reset" data-confirm-reset>确认重做</button></div>' +
-    '</form>';
+    '<p id="reset-question">确认要一键重做吗？所有题目将重置为未完成状态。</p>' +
+    '<div class="reset-actions">' +
+    '<button value="cancel" autofocus>取消</button>' +
+    '<button type="button" data-confirm-reset>确认</button>' +
+    '</div></form>';
   document.body.append(resetDialog);
-  resetDialog.querySelector('#confirm-reset').onclick = () => {
+  resetDialog.querySelector('[data-confirm-reset]').onclick = () => {
     try {
       localStorage.removeItem(key);
       results = {};
       drafts.clear();
       revealed.clear();
-      retrying.clear();
       clearedWrongInSession.clear();
-      resetNotice = '已重置全部题目，可以重新作答。';
       syncProgressMeta();
       window.dispatchEvent(new CustomEvent('course-practice-updated', { detail: key }));
-    } catch {
-      resetNotice = '重置失败，请重试。';
-    }
+    } catch {}
     resetDialog.close();
     updateMap();
     map.querySelector('#reset-practice')?.focus({ preventScroll: true });
@@ -296,9 +296,7 @@
 
     const countEl = map.querySelector('#bank-count');
     if (countEl) {
-      if (wrongOnly) countEl.textContent = mistakes.length ? `共 ${mistakes.length} 道错题` : '';
-      else if (favOnly) countEl.textContent = favList.length ? `共 ${favList.length} 道收藏` : '';
-      else countEl.textContent = `${scoped.length} 道题（${[...scopeState.types].join(' / ') || '未选题型'}）`;
+      countEl.textContent = pool.length ? `${pool.length} 道题` : '';
     }
 
     map.dataset.overallDone = String(doneScoped);
@@ -325,28 +323,22 @@
       ? `<a class="bank-mode" href="bank.html">返回题库</a>`
       : `<a class="bank-mode" href="${bankLink({ wrong: true })}">错题集 <span>${mistakes.length}</span></a>` +
         `<a class="fav-entry" href="${bankLink({ fav: true })}">收藏 <span>${favList.length}</span></a>` +
-        `<a class="guide-entry" href="checklist.html">复习讲义</a>` +
         `<button type="button" id="reset-practice" data-reset-practice>一键重做</button>`;
 
-    const emptyMsg = wrongOnly
-      ? '目前没有错题。'
-      : favOnly
-        ? '暂无收藏题目，做题时点击「☆ 收藏」即可加入。'
-        : '当前选定范围没有题目，请在上方「题源与题型」调整筛选。';
+    const emptyMsg = wrongOnly ? '暂无错题' : favOnly ? '暂无收藏题目' : '暂无匹配题目';
 
-    mapActionsWrap.innerHTML =
-      `<div class="map-actions">${startGroup}${secondaryActions}</div>` +
-      (!pool.length ? `<p class="map-empty">${emptyMsg}</p>` : '') +
-      (!wrongOnly && !favOnly && resetNotice ? `<p class="reset-notice" role="status">${resetNotice}</p>` : '');
+    mapActionsHost.innerHTML =
+      `<nav class="map-actions" aria-label="刷题入口">${startGroup}${secondaryActions}</nav>` +
+      (!hasStart ? `<p class="map-empty">${emptyMsg}</p>` : '');
 
     for (const node of links) {
       const cid = node.dataset.chapterId || node.hash.slice(1);
       const items = scoped.filter(q => q.chapter === cid);
+      const wrongCount = items.filter(q => results[q.id]?.correct === false).length;
+      const favCount = items.filter(q => Boolean(favs[q.id])).length;
       const completed = items.filter(q => Boolean(results[q.id])).length;
-      const chMistakes = items.filter(q => results[q.id]?.correct === false).length;
-      const chFavs = items.filter(q => Boolean(favs[q.id])).length;
-      const visibleCount = wrongOnly ? chMistakes : favOnly ? chFavs : items.length;
-      node.parentElement.hidden = (wrongOnly && !chMistakes) || (favOnly && !chFavs) || (!wrongOnly && !favOnly && !items.length);
+      const visibleCount = wrongOnly ? wrongCount : favOnly ? favCount : items.length;
+      node.parentElement.hidden = visibleCount === 0;
       const metaEl = node.querySelector('.node-body small') || node.querySelector('small');
       if (metaEl) metaEl.textContent = `${visibleCount} 道题`;
       if (!wrongOnly && !favOnly) {
@@ -364,7 +356,7 @@
     }
   }
 
-  /* ---- Practice view structure (aligned with MedPsych & Physiology) ---- */
+  /* ---- Practice view structure (aligned with Medical Psychology) ---- */
   const practiceScope = el('div', '', 'practice-scope');
   const backLink = link('‹ 题库导图', 'bank.html');
   const scopeTitle = el('span', '', 'context');
@@ -404,7 +396,7 @@
     };
   }
 
-  // MedPsych-style compact search & filter mini-interface (collapsed by default on APK, open on EXE)
+  // Compact MedPsych-style search & filter interface (collapsed on APK, open on EXE)
   const filterDetails = el('details', '', 'practice-filters');
   if (document.body.classList.contains('desk-shell')) filterDetails.open = true;
   filterDetails.append(el('summary', '搜索与筛选'));
@@ -449,12 +441,8 @@
   filters.append(search, topicLabel, typeLabel, stateLabel, clearBtn);
   filterDetails.append(filters);
 
-  const statusLine = el('p', '', 'status bank-status');
-  statusLine.setAttribute('role', 'status');
-
   const card = el('article', '', 'bank-card q');
   const actions = el('div', '', 'bank-actions');
-  const notice = el('small', '', 'bank-notice');
   const previous = button('‹ 上一题', () => move(-1));
   previous.id = 'prev';
   const jumpSelect = el('select');
@@ -471,30 +459,32 @@
   next.id = 'next';
   const footer = el('footer', '', 'practice-pages');
   footer.append(previous, jumpSelect, next);
-  study.append(practiceScope, filterDetails, statusLine, card, notice, actions, footer);
+  study.append(practiceScope, filterDetails, card, actions, footer);
 
   function record(q, result) {
     const wasWrong = results[q.id]?.correct === false;
-    retrying.delete(q.id);
     results[q.id] = result;
     if (result.correct && wasWrong) clearedWrongInSession.add(q.id);
     else if (!result.correct) clearedWrongInSession.delete(q.id);
-    try {
-      const latest = JSON.parse(localStorage.getItem(key)) || {};
-      latest[q.id] = result;
-      localStorage.setItem(key, JSON.stringify(latest));
-    } catch {
-      notice.textContent = '本次答题记录仅在当前页面有效。';
-    }
+    writeResults();
     syncProgressMeta();
     window.dispatchEvent(new CustomEvent('course-practice-updated', { detail: key }));
     render();
   }
 
-  function retry(q) {
+  // Strict reset: clicking "重做本题" immediately classifies the question as incomplete
+  // (removes its record from localStorage; cannot be manually toggled back without re-answering).
+  function resetQuestion(q) {
     drafts.delete(q.id);
     revealed.delete(q.id);
-    retrying.add(q.id);
+    clearedWrongInSession.delete(q.id);
+    if (results[q.id]) {
+      delete results[q.id];
+      writeResults();
+      syncProgressMeta();
+      window.dispatchEvent(new CustomEvent('course-practice-updated', { detail: key }));
+    }
+    render();
   }
 
   function splitHeading(heading) {
@@ -502,203 +492,240 @@
     return m ? { code: m[1], title: m[2] } : { code: '', title: String(heading || '') };
   }
 
-  function renderCardFooter(q, result) {
-    // Bottom bar of question card: KNOWLEDGE POINT PINNED AT BOTTOM-LEFT!
+  function renderCardFooter(q, hasRecord) {
     const cardFoot = el('footer', '', 'q-card-foot');
 
-    // Bottom-left: clickable knowledge point chip
+    // Bottom-left: knowledge point chip
     const kpSlot = el('div', '', 'q-kp-slot');
     const mode = wrongOnly ? '&mode=wrong' : favOnly ? '&fav=1' : '';
     const { code, title } = splitHeading(q.heading);
     const kpChip = link('', 'checklist.html?from=' + q.id + mode + '#' + q.anchor, 'topic-jump-chip');
-    kpChip.title = '跳转到讲义对应知识点：' + q.heading;
+    kpChip.title = q.heading;
     if (code) kpChip.append(el('span', code, 'tjc-code'));
     kpChip.append(el('span', title, 'tjc-title'), el('span', '↗', 'tjc-sub'));
     kpSlot.append(kpChip);
 
-    // Bottom-right: compact source details / keep-mistake button
+    // Bottom-right: retry button when answered (strictly resets to 未完成)
     const rightSlot = el('div', '', 'q-foot-right');
-    if (!reciteMode && result && result.correct && clearedWrongInSession.has(q.id)) {
-      const kept = results[q.id]?.correct === false;
-      const keepBtn = button(kept ? '✓ 已保留错题' : '保留错题', () => {
-        const nextWrong = results[q.id]?.correct !== false;
-        results[q.id] = { ...results[q.id], correct: !nextWrong };
-        try {
-          const latest = JSON.parse(localStorage.getItem(key)) || {};
-          latest[q.id] = results[q.id];
-          localStorage.setItem(key, JSON.stringify(latest));
-        } catch {}
-        syncProgressMeta();
-        render();
-      }, 'keep-wrong-btn' + (kept ? ' is-kept' : ''));
-      keepBtn.setAttribute('aria-pressed', String(kept));
-      rightSlot.append(keepBtn);
+    if (hasRecord && !reciteMode) {
+      rightSlot.append(button('重做本题', () => resetQuestion(q), 'retry-btn'));
     }
 
-    const srcChip = el('span', q.sourceGroup, 'q-foot-source');
-    srcChip.title = q.source || '';
-    rightSlot.append(srcChip);
-
     cardFoot.append(kpSlot, rightSlot);
-    card.append(cardFoot);
+    return cardFoot;
+  }
+
+  // Image zoom dialog
+  const zoomDialog = document.createElement('dialog');
+  zoomDialog.className = 'mobile-zoom';
+  zoomDialog.innerHTML =
+    '<div class="dialog-actions"><button type="button" id="g-zoom-close">关闭</button></div>' +
+    '<div class="dialog-image"><img alt=""></div>';
+  document.body.append(zoomDialog);
+  zoomDialog.querySelector('#g-zoom-close').onclick = () => zoomDialog.close();
+  zoomDialog.addEventListener('click', e => { if (e.target === zoomDialog) zoomDialog.close(); });
+
+  function buildExplanationBox(q, answerLabel, badgeText, badgeResult, openDefault) {
+    const box = document.createElement('details');
+    box.className = 'answer mobile-explanation';
+    box.open = Boolean(openDefault);
+
+    const sum = document.createElement('summary');
+    const badge = el('span', badgeText || '', 'attempt-badge');
+    if (badgeResult) badge.dataset.result = badgeResult;
+    if (badgeText) sum.append(badge, document.createTextNode(' · 答案与解析'));
+    else sum.textContent = '答案与解析';
+    box.append(sum);
+
+    if (answerLabel) {
+      box.append(el('h3', '参考答案'), el('p', answerLabel));
+    }
+    if (q.explanation) {
+      box.append(el('h3', answerLabel ? '解析' : '参考答案'));
+      for (const line of q.explanation.split(/\n+/)) {
+        if (line.trim()) box.append(el('p', line.trim()));
+      }
+    }
+    return box;
   }
 
   function renderQuestion(q) {
-    const result = reciteMode ? null : (retrying.has(q.id) ? null : results[q.id]);
-    card.replaceChildren();
+    card.innerHTML = '';
+    const result = results[q.id];
+    const answered = Boolean(result) && !reciteMode;
     card.classList.toggle('done', Boolean(result));
 
-    // Card header (matches Physiology & MedPsych .q > header)
-    const head = el('header', '', 'q-head');
-    const headTitle = el('h3', `${q.type} · 第 ${index + 1} / ${queue.length} 题`);
-    const headBadges = el('div', '', 'q-head-badges');
-    headBadges.append(el('span', q.sourceGroup, 'source-badge'));
-    if (reciteMode) headBadges.append(el('span', '背题', 'status-pill is-recite'));
-    else if (result) headBadges.append(el('span', result.correct ? '已掌握' : '需重练', 'status-pill ' + (result.correct ? 'is-good' : 'is-bad')));
-    head.append(headTitle, headBadges);
+    // Card header (matches MedPsych .head)
+    const head = el('header', '', 'head q-head');
+    const h2 = el('h2');
+    h2.append(el('span', q.type, 'badge'), document.createTextNode(` 第 ${index + 1} 题`));
+    head.append(h2);
+
+    // Optional keep-wrong toggle in header when relevant
+    const showKeepWrong = Boolean(
+      !reciteMode && (
+        wrongOnly ||
+        result?.correct === false ||
+        clearedWrongInSession.has(q.id)
+      )
+    );
+    if (showKeepWrong) {
+      const kept = results[q.id]?.correct === false;
+      const keepBtn = button(kept ? '已保留错题' : '保留错题', () => {
+        if (results[q.id]?.correct === false) {
+          clearedWrongInSession.add(q.id);
+          results[q.id] = { ...(results[q.id] || {}), correct: true, keptWrong: false };
+        } else {
+          clearedWrongInSession.delete(q.id);
+          results[q.id] = { ...(results[q.id] || {}), correct: false, keptWrong: true };
+        }
+        writeResults();
+        syncProgressMeta();
+        window.dispatchEvent(new CustomEvent('course-practice-updated', { detail: key }));
+        render();
+      }, 'keep-wrong-btn' + (kept ? ' is-kept' : ''));
+      keepBtn.setAttribute('aria-pressed', String(kept));
+      head.append(keepBtn);
+    }
+
     card.append(head);
 
-    for (const src of q.images || []) {
-      const image = el('img');
-      image.src = src;
-      image.alt = '题图，点击查看大图';
-      const zoom = link('', src, 'figure-link');
-      zoom.onclick = event => {
-        event.preventDefault();
-        const dialog = el('dialog', '', 'figure-dialog');
-        const large = image.cloneNode();
-        large.alt = '读图题原图';
-        dialog.append(button('关闭', () => dialog.close()), large);
-        dialog.onclose = () => dialog.remove();
-        document.body.append(dialog);
-        dialog.showModal();
-      };
-      zoom.append(image);
-      card.append(zoom);
+    if (q.images?.length) {
+      const figure = el('figure', '', 'bank-figure');
+      for (const name of q.images) {
+        const img = document.createElement('img');
+        img.src = name;
+        img.alt = q.caption || q.heading;
+        img.style.cursor = 'zoom-in';
+        img.onclick = () => {
+          zoomDialog.querySelector('img').src = name;
+          zoomDialog.showModal();
+        };
+        figure.append(img);
+      }
+      if (q.caption) figure.append(el('figcaption', q.caption));
+      card.append(figure);
     }
 
     card.append(el('p', q.prompt, 'stem question-prompt'));
 
-    let waitingForAnswer = false;
     if (q.options) {
-      const optList = el('div', '', 'choice-list');
-      q.options.forEach((text, i) => {
-        const choice = button('', () => {
-          if (!reciteMode) record(q, { choice: i, correct: i === q.answer });
-        }, 'choice');
-        const letter = el('span', q.type === '选择' ? String.fromCharCode(65 + i) : (i === 0 ? '对' : '错'), 'choice-letter');
-        const body = el('span', text, 'choice-text');
-        choice.append(letter, body);
+      const chosen = answered ? result.choice : null;
+      const list = el('div', '', 'choice-list');
+      const letters = q.options.length === 2 && q.options[0] === '正确' ? ['✓', '✕'] : ['A', 'B', 'C', 'D', 'E', 'F'];
+      q.options.forEach((option, i) => {
+        const item = el('button', '', 'choice');
+        item.type = 'button';
+        item.append(el('span', letters[i] || String(i + 1), 'choice-letter'), el('span', option, 'choice-text'));
+        const markSpan = el('span', '', 'choice-mark');
+        item.append(markSpan);
         if (reciteMode) {
-          choice.disabled = true;
-          if (q.answer === i) {
-            choice.classList.add('right');
-            choice.append(el('span', '正确答案', 'choice-badge'));
+          item.disabled = true;
+          item.setAttribute('aria-disabled', 'true');
+          if (i === q.answer) {
+            item.dataset.result = 'correct';
+            markSpan.textContent = '正确';
           }
-        } else if (result) {
-          choice.disabled = true;
-          if (q.answer === i) {
-            choice.classList.add('right');
-            choice.append(el('span', result.choice === i ? '选对' : '正确答案', 'choice-badge'));
-          } else if (result.choice === i && !result.correct) {
-            choice.classList.add('wrong');
-            choice.append(el('span', '你的选择', 'choice-badge'));
+        } else if (answered) {
+          item.disabled = true;
+          item.setAttribute('aria-disabled', 'true');
+          if (i === q.answer) {
+            item.dataset.result = 'correct';
+            markSpan.textContent = i === chosen ? '选对' : '正确答案';
+          } else if (i === chosen) {
+            item.dataset.result = 'wrong';
+            markSpan.textContent = '所选';
           }
-        }
-        optList.append(choice);
-      });
-      card.append(optList);
-      if (!result && !reciteMode) waitingForAnswer = true;
-    } else if (!q.inline && !reciteMode) {
-      const input = el('textarea');
-      input.rows = q.type === '简答' || q.type === '读图' ? 5 : 3;
-      input.value = drafts.get(q.id) || '';
-      input.readOnly = Boolean(result || revealed.has(q.id));
-      input.placeholder = '默写答案，或在纸上作答后对照';
-      input.setAttribute('aria-label', '默写答案');
-      input.oninput = () => drafts.set(q.id, input.value);
-      card.append(input);
-      if (!result && !revealed.has(q.id)) {
-        const actRow = el('div', '', 'practice-actions');
-        actRow.append(button('完成作答，查看答案', () => {
-          revealed.add(q.id);
-          renderQuestion(q);
-        }, 'primary-action'));
-        card.append(actRow);
-        waitingForAnswer = true;
-      }
-    }
-
-    if (!waitingForAnswer) {
-      // Collapsible answer & explanation panel
-      const answerBox = el('details', '', 'answer feedback mobile-explanation');
-      answerBox.open = true;
-      const summary = el('summary');
-      const badgeText = reciteMode ? '背题模式' : (result ? (result.correct ? '已掌握' : '需重练') : '核对答案');
-      const badgeEl = el('span', badgeText, 'attempt-badge ' + (result ? (result.correct ? 'is-good' : 'is-bad') : ''));
-      summary.append(badgeEl, document.createTextNode(' · 答案与解析'));
-      answerBox.append(summary);
-
-      const bodyWrap = el('div', '', 'answer-body');
-      if (q.options) {
-        const prefix = q.type === '选择' ? String.fromCharCode(65 + q.answer) + '　' : '';
-        bodyWrap.append(el('h4', '参考答案'), el('p', prefix + q.options[q.answer]));
-      }
-      if (q.explanation) {
-        bodyWrap.append(el('h4', q.options ? '解析' : '参考答案与解析'), el('p', q.explanation));
-      }
-      if (q.note) bodyWrap.append(el('p', '讲义校注　' + q.note, 'course-note'));
-      if (q.caption) bodyWrap.append(el('small', q.caption));
-      answerBox.append(bodyWrap);
-      card.append(answerBox);
-
-      if (!reciteMode) {
-        const actRow = el('div', '', 'practice-actions');
-        if (result) {
-          actRow.append(button('重做本题', () => {
-            retry(q);
-            render();
-          }));
         } else {
-          actRow.append(
-            button('已掌握', () => record(q, { correct: true }), 'primary-action'),
-            button('需重练', () => record(q, { correct: false }))
-          );
+          item.onclick = () => record(q, { correct: i === q.answer, choice: i });
         }
-        card.append(actRow);
+        list.append(item);
+      });
+      card.append(list);
+
+      if (answered || reciteMode) {
+        const ansLabel = `${letters[q.answer] || ''} ${q.options[q.answer]}`.trim();
+        const badgeText = reciteMode ? '背题模式' : (result.correct ? '正确' : '错误');
+        const badgeRes = reciteMode || result.correct ? 'correct' : 'wrong';
+        card.append(buildExplanationBox(q, ansLabel, badgeText, badgeRes, true));
       }
+      card.append(renderCardFooter(q, answered));
+      return;
     }
 
-    // ALWAYS render bottom-left knowledge point footer during practice!
-    renderCardFooter(q, result);
+    // Subjective / image / definition / recall card
+    if (reciteMode) {
+      card.append(buildExplanationBox(q, '', '背题模式', 'correct', true));
+      card.append(renderCardFooter(q, false));
+      return;
+    }
+
+    if (q.inline && !q.explanation) {
+      if (!answered) {
+        const row = el('div', '', 'self-mark practice-actions');
+        row.append(
+          button('已记住', () => record(q, { correct: true }), 'primary-action'),
+          button('需重练', () => record(q, { correct: false }))
+        );
+        card.append(row);
+      } else {
+        card.append(el('p', result.correct ? '已标记为记住' : '已加入错题集', 'self-result'));
+      }
+      card.append(renderCardFooter(q, answered));
+      return;
+    }
+
+    const input = document.createElement('textarea');
+    input.rows = 3;
+    input.placeholder = '先写下要点，再对照答案';
+    input.setAttribute('aria-label', '作答要点');
+    input.value = drafts.get(q.id) ?? (answered ? result.draft || '' : '');
+    input.disabled = answered;
+    input.oninput = () => drafts.set(q.id, input.value);
+    card.append(input);
+
+    const open = revealed.has(q.id) || answered;
+    if (!open) {
+      const row = el('div', '', 'self-mark practice-actions');
+      row.append(button('查看答案与解析', () => {
+        revealed.add(q.id);
+        render();
+      }, 'primary-action'));
+      card.append(row);
+      card.append(renderCardFooter(q, false));
+      return;
+    }
+
+    const badgeText = answered ? (result.correct ? '正确' : '错误') : '';
+    const badgeRes = answered ? (result.correct ? 'correct' : 'wrong') : '';
+    card.append(buildExplanationBox(q, '', badgeText, badgeRes, true));
+
+    if (!answered) {
+      const row = el('div', '', 'self-mark practice-actions');
+      row.append(
+        button('答对了', () => record(q, { correct: true, draft: input.value.trim() }), 'primary-action'),
+        button('未答出（记入错题）', () => record(q, { correct: false, draft: input.value.trim() }))
+      );
+      card.append(row);
+    }
+
+    card.append(renderCardFooter(q, answered));
   }
 
-  let lastQueueIds = '';
-
   function render() {
+    actions.innerHTML = '';
     const q = queue[index];
-    actions.replaceChildren();
     previous.disabled = index <= 0;
     next.disabled = index >= queue.length - 1;
-
-    const doneInQueue = queue.filter(item => Boolean(results[item.id])).length;
-    statusLine.textContent = queue.length
-      ? `共 ${queue.length} 题 · 已完成 ${doneInQueue} 题`
-      : '当前筛选范围内没有题目';
-
-    const ids = queue.map(item => item.id).join(',');
-    if (ids !== lastQueueIds || !jumpSelect.options.length) {
-      jumpSelect.innerHTML = queue.length
-        ? queue.map((item, i) => `<option value="${i}">${i + 1} / ${queue.length} · ${item.type}</option>`).join('')
-        : '<option>暂无题目</option>';
-      lastQueueIds = ids;
-    }
+    jumpSelect.innerHTML = queue.length
+      ? queue.map((_, i) => `<option value="${i}">${i + 1} / ${queue.length}</option>`).join('')
+      : '<option>暂无题目</option>';
     jumpSelect.disabled = !queue.length;
     if (queue.length) jumpSelect.value = String(index);
 
     if (!q) {
       syncFavUI('');
-      card.replaceChildren(el('p', '当前筛选范围内没有题目，可清空关键词或点击「重置筛选」。', 'empty'));
+      card.replaceChildren(el('p', '当前筛选范围内没有题目。', 'empty'));
       const emptyDetail = {
         chapter,
         topic: topic.value,
@@ -709,14 +736,15 @@
       window.dispatchEvent(new CustomEvent('genetics-bank-updated', { detail: emptyDetail }));
       return;
     }
+
     syncFavUI(q.id);
     renderQuestion(q);
-    if (!reciteMode && index === queue.length - 1 && queue.every(item => results[item.id] && !retrying.has(item.id))) {
+
+    if (!reciteMode && index === queue.length - 1 && queue.every(item => results[item.id])) {
       const mistakes = queue.filter(item => !results[item.id].correct).length;
-      actions.append(el('p', '本组已完成，需重练 ' + mistakes + ' 题。'));
       if (mistakes) {
         const target = chapter ? bankLink({ wrong: true, hash: '#' + chapter }) : bankLink({ wrong: true, play: true });
-        actions.append(link('重练错题', target));
+        actions.append(link(`重练本组错题（${mistakes}）`, target));
       }
     }
 
@@ -794,7 +822,7 @@
       : questions.filter(passesScope);
 
     // If user jumped from checklist via ?topic=xxx and scoped pool has 0 items for that topic,
-    // widen to all types in that chapter so the jump never lands on an empty screen!
+    // widen to all types in that chapter so the jump never lands on an empty screen.
     if (pendingTopicFilter && !basePool.some(q => q.anchor === pendingTopicFilter)) {
       basePool = questions.filter(q => (!entry || q.chapter === chapter) && q.anchor === pendingTopicFilter);
     }
@@ -810,8 +838,6 @@
     } else if (!wrongOnly && !reciteMode) {
       group = orderUnansweredFirst(group);
     }
-
-    if (wrongOnly && !requested && !reciteMode) group.forEach(retry);
 
     backLink.textContent = wrongOnly ? '‹ 错题集' : favOnly ? '‹ 收藏集' : '‹ 题库导图';
     backLink.href = wrongOnly ? bankLink({ wrong: true }) : favOnly ? bankLink({ fav: true }) : 'bank.html';
@@ -837,7 +863,6 @@
     window.scrollTo(0, 0);
   }
 
-  // Expose programmatic topic selection for EXE right-side rail
   window.setGeneticsBankTopic = anc => {
     topic.value = anc || '';
     filter();
